@@ -19,6 +19,6 @@ format:
       - preambles/_fft.qmd
       - preambles/_tsr.qmd
     theme:
-      - flatly
+      - minty
       - thesis.scss
     reference-location: margin

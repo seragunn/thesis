@@ -1,5 +1,4 @@
 ---
-title: Preface
 authors:
   - name: Sera Gunn
     affiliation:
@@ -14,7 +13,7 @@ authors:
 
 # Preface
 
-My PhD thesis translated from the original LaTeX source into Quarto. The content here is the intellectual property of myself and/or my coauthors.
+My PhD thesis: translated from the original LaTeX source into Quarto. The content here is the intellectual property of myself and/or my coauthors.
 The translation project is to achieve a couple goals:
 
 1. To make the content accessible to a wider audience, in particular to meet organizational requirements for Web Content Accessibility Guidelines (WCAG).

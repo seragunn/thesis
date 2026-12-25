@@ -1,6 +1,12 @@
 /*-- scss:defaults --*/
+$primary: #550088;
+$secondary: #bb0044;
+$main-font-color: #333;
+$quote-font-color: #666;
 
 /*-- scss:rules --*/
+@import url('https://fonts.googleapis.com/css2?family=Homemade+Apple');
+
 .mjx-bigboxplus {
     display: inline-block;
     transform: scale(1.8);
@@ -10,4 +16,37 @@
         top: 0.3rem;
         bottom: 0.3rem;
     }
+}
+
+.w-50 {
+    width: 80% !important;
+}
+
+blockquote.epigraph {
+    border-left: none;
+    font-family: 'Homemade Apple', cursive;
+    font-size: 1.2rem;
+    color: $quote-font-color;
+}
+
+.breadcrumb {
+    background-color: initial;
+}
+
+div[id^="fn"] {
+    border-left: 2px solid #555;
+    padding-left: 0.5rem;
+}
+
+// A11y colour changes
+body {
+    color: $main-font-color;
+}
+
+.header-section-number {
+    color: $secondary;
+}
+
+div.column-margin div[id^="fn"] :is(p, sup) {
+    color: $quote-font-color;
 }
