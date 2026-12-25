@@ -3,6 +3,7 @@ window.MathJax = {
   loader: { load: ['[tex]/mathtools'] },
   tex: {
     packages: { '[+]': ['mathtools'] },
+    tags: 'ams',
     macros: {
       vf: '\\varphi',
       abs: ['\\left\\lvert #1 \\right\\rvert', 1],

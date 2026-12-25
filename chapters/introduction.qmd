@@ -36,9 +36,9 @@ Given a complicated polynomial, such as
 $$
 f(x, y) = p^3 + px + py + px^2 + xy + py^2 + p^3x^3 + px^2y + pxy^2 + p^3y^3,
 $$
-it is harder to use `\eqref{eq:def-trop}`{=latex} to draw the tropicalization.
+it is harder to use \eqref{eq:def-trop} to draw the tropicalization.
 Fortunately, there is a trick! First, plot the points $(i, j)$ for $(i, j) \in \supp(f)$ and imagine lifting them to a height of $v_p(c_{i,j}) \in \R^3$, where $c_{i,j}$ is the coefficient of $x^iy^j$. Then, imagine wrapping those points from the bottom in plastic. Keep track of the edges and faces created in this process and use those to construct a subdivision of the Newton polygon $\conv(\supp(f)) \subset \R^2$. This subdivision is called the Newton complex, denoted $\Newt(f)$. The tropicalization, $\Trop(V(f))$, is dual to $\Newt(f)$, after rotating $180^\circ$. This is a *tropical elliptic
-curve* (`\autoref{fig:trop-elliptic}`{=latex}). The vertices of the tropical curve correspond to maximal cells in the Newton complex. To get the coordinates of a vertex, the quantities $v_p(c_{i,j}) + ix + jy$ should be equal (and minimal) for all $(i, j)$ in that maximal cell.
+curve* (@fig-trop-elliptic). The vertices of the tropical curve correspond to maximal cells in the Newton complex. To get the coordinates of a vertex, the quantities $v_p(c_{i,j}) + ix + jy$ should be equal (and minimal) for all $(i, j)$ in that maximal cell.
 
 ::: {#fig-trop-elliptic}
 <iframe src="../figures/intro-extended-newton.html" width="600" height="450" frameborder="0"></iframe>
@@ -54,11 +54,11 @@ Tropical curves also have a balancing condition. For each cell $\sigma$ in the N
 
 ## Faithful and fully-faithful tropicalization
 
-A metric graph is a graph where every edge has a length. In the context of tropicalization, edges will have infinite length if and only if they connect to a leaf vertex. This is an abstraction of the tropical curves as pictured in `\autoref{fig:trop-elliptic}`{=latex} where the lengths are given by the lattice lengths (e.g. $(4,2)$ has a lattice length of $2$ since it is twice as long as the minimal integer vector $(2,1)$). In the tropical picture, these lattice lengths are scaled by the weights described by @fig-balancing. For instance, if $(2x,x)$ is a point on an edge in direction $(2,1)$ from the origin, and that edge has a weight of $3$, then $(2x,x)$ is distance $3x$ from the origin. If we forget the exact coordinates and just remember lengths and distances, we get a metric graph, which we call an *abstract tropical curve*.
+A metric graph is a graph where every edge has a length. In the context of tropicalization, edges will have infinite length if and only if they connect to a leaf vertex. This is an abstraction of the tropical curves as pictured in @fig-trop-elliptic where the lengths are given by the lattice lengths (e.g. $(4,2)$ has a lattice length of $2$ since it is twice as long as the minimal integer vector $(2,1)$). In the tropical picture, these lattice lengths are scaled by the weights described by @fig-balancing. For instance, if $(2x,x)$ is a point on an edge in direction $(2,1)$ from the origin, and that edge has a weight of $3$, then $(2x,x)$ is distance $3x$ from the origin. If we forget the exact coordinates and just remember lengths and distances, we get a metric graph, which we call an *abstract tropical curve*.
 
 ![Tropicalization of a metric graph.](../figures/intro-elliptic-tropicalization.svg){#fig-elliptic-tropicalization fig-align="center" width="100%" fig-alt="Turning a metric graph into a tropical curve by using piecewise-linear coordinate functions."}
 
-Notice that tropical curves, as defined in `\eqref{eq:def-trop}`{=latex} and pictured in `\autoref{fig:trop-elliptic}`{=latex}, can be obtained from metric graphs using piecewise-linear coordinate functions (@fig-elliptic-tropicalization). For curves over $\Q_p$, these coordinate functions have integral slopes and have rational lengths in the lattice length metric.
+Notice that tropical curves, as defined in \eqref{eq:def-trop} and pictured in @fig-trop-elliptic, can be obtained from metric graphs using piecewise-linear coordinate functions (@fig-elliptic-tropicalization). For curves over $\Q_p$, these coordinate functions have integral slopes and have rational lengths in the lattice length metric.
 
 Baker and Rabinoff, in an application of their theory [@BR Section 8], describe tropicalization maps which are isometries (tropical weights are all $1$) on something called a *skeleton*. They worked with a fixed skeleton, which is something obtained by taking an abstract tropical curve and contracting some leaf vertices. If this contraction is done recursively for every leaf vertex, we obtain something called a *minimal skeleton* (in @fig-elliptic-tropicalization this would be the circle/hexagon of the tropical curve).
 
@@ -262,7 +262,7 @@ $$\begin{equation}
 \end{equation}$$
 This is the bottom row from the picture. We could consider the other edges of the triangle in the picture, but the minimum occurs for the bottom row (the boundary multiplicity).
 
-Observe that for any choice of signs we make for $u^3$ and $u^6$ in `\eqref{eq:bottom-row}`{=latex}, the maximum number of times we can factor out $(1 + u)$ is bounded by $3$.
+Observe that for any choice of signs we make for $u^3$ and $u^6$ in \eqref{eq:bottom-row}, the maximum number of times we can factor out $(1 + u)$ is bounded by $3$.
 It follows, therefore, that the maximal number of times we can factor out $(1 + u + v)$ from any choice of signs for the resultant, is also bounded by $3$.
 
 So to summarize:
