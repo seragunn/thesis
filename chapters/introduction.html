@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.12.4">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Sera Gunn">
+
+<title>2&nbsp; Introduction – Divisors and multiplicities under tropical and signed shadows</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}@media print {
+  html {
+    color-scheme: light only;
+  }
+  html, body, pre, code {
+    background-color: transparent;
+  }
+  body, a, a:visited, blockquote {
+    color: black;
+  }
+  pre, code {
+    padding: 0;
+  }
+  p, h2, h3 {
+    orphans: 3;
+    widows: 3;
+  }
+  h2, h3, h4 {
+    page-break-after: avoid;
+  }
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../index.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-837c7d2894064223c5fe8cd064444c41.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-7dc11e5f9641a8f2f37213cb1e892876.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+window.MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: {
+    packages: { '[+]': ['mathtools'] },
+    macros: {
+      vf: '\\varphi',
+      abs: ['\\left\\lvert #1 \\right\\rvert', 1],
+      A: '\\mathbf{A}',
+      B: '\\mathbf{B}',
+      C: '\\mathbf{C}',
+      F: '\\mathbf{F}',
+      G: '\\mathbf{G}',
+      K: '\\mathbf{K}',
+      N: '\\mathbf{N}',
+      P: '\\mathbf{P}',
+      Q: '\\mathbf{Q}',
+      R: '\\mathbf{R}',
+      S: '\\mathbf{S}',
+      T: '\\mathbf{T}',
+      Z: '\\mathbf{Z}',
+      X: '\\mathfrak{X}'
+    },
+  },
+};
+</script>
+<script>
+window.MathJax = window.MathJax || {};
+window.MathJax.tex = window.MathJax.tex || {};
+window.MathJax.tex.macros = {
+      ...window.MathJax.tex.macros,
+      idyll: '\\mathrm{idyll}',
+      oblpr: '\\mathrm{oblpr}',
+      kalg: '{k^{\\rm alg}}',
+      OC: '\\mathcal{O}_{C}',
+      OGR: '\\mathcal{O}_{\\G[[t^\\R]]}',
+      OKR: '\\mathcal{O}_{k[[t^\\R]]}',
+      ORR: '\\mathcal{O}_{\\R[[t^\\R]]}',
+      OTH: '\\mathcal{O}_{\\T(H)}',
+      OTR: '\\mathcal{O}_{\\TR}',
+      TR: '{\\mathbf{T}\\!\\!\\mathbf{R}}',
+      TP: '{\\mathbf{T}\\!\\!\\mathbf{P}}',
+      TC: '{\\mathbf{T}\\!\\mathbf{C}}',
+      PS: ['\\{\\!\\{ #1 \\}\\!\\}', 1],
+      LS: ['(\\!( #1 )\\!)', 1],
+      leadcoef: ['\\left. #1 \\right|_{t = 0}', 1],
+      lex: '\\le_{\\rm lex}',
+      claimqed: '\\quad\\diamondsuit',
+      eq: '\\operatorname{eq}',
+      ev: '\\operatorname{ev}',
+      Ext: '\\operatorname{Ext}',
+      fr: '\\operatorname{Frac}',
+      im: '\\operatorname{im}',
+      In: '\\operatorname{in}',
+      lc: '\\operatorname{lc}',
+      LCH: '\\operatorname{LCH}',
+      len: '\\operatorname{length}',
+      mult: '\\operatorname{mult}',
+      newt: '\\operatorname{Newt}',
+      sign: '{\\mathrm{sign}}',
+      slope: '\\operatorname{slope}',
+      supp: '\\operatorname{supp}',
+      conv: '\\operatorname*{conv}',
+      bigboxplus: ['\\operatorname*{\\mmlToken{mo}[movablelimits="true",class="mjx-bigboxplus"]{⊞}}', 0]
+};
+</script>
+<script>
+window.MathJax = window.MathJax || {};
+window.MathJax.tex = window.MathJax.tex || {};
+window.MathJax.tex.macros = {
+  ...window.MathJax.tex.macros,
+  mb: '\\mathbf',
+  ms: '\\mathscr',
+  wt: '\\widetilde',
+  Xan: 'X^{\\rm an}',
+  Proj: '\\mathbf{P}',
+  circled: ['\\enclose{circle}{#1}', 1],
+  lcm: '\\operatorname{lcm}',
+  divisor: '\\operatorname{div}',
+  Div: '\\operatorname{Div}',
+  Prin: '\\operatorname{Prin}',
+  dist: '\\operatorname{d}',
+  Spec: '\\operatorname{Spec}',
+  Trop: '\\operatorname{Trop}',
+  trop: '\\operatorname{trop}',
+  an: '\\operatorname{an}',
+  Log: '\\operatorname{Log}',
+  TT: '\\operatorname{\\mathbf{T}}'
+};
+</script>
+<script>
+window.MathJax = window.MathJax || {};
+window.MathJax.tex = window.MathJax.tex || {};
+window.MathJax.tex.macros = {
+  ...window.MathJax.tex.macros,
+  PF: '{\\mathrm{PF}}',
+  ST: '\\mathbf{ST}',
+  tD: '\\tilde{\\Delta}',
+  initial: '\\mathrm{in}',
+  cF: '\\mathcal{F}',
+  cL: '\\mathcal{L}',
+  tcF: '\\widetilde{\\mathcal{F}}',
+  tcL: '\\widetilde{\\mathcal{L}}',
+  andreas: ['{\\color{blue}[Andreas: #1]}', 1],
+  sera: ['{\\color{red}[Sera #1]}', 1],
+  sgn: '{\\mathrm{sgn}}',
+  cone: '\\operatorname{cone}',
+  bmult: '\\operatorname{\\partial-mult}',
+  gmult: '\\operatorname{gmult}',
+  pmult: '\\operatorname{\\epsilon-mult}',
+  sN: '{\\epsilon\\text{-}N}',
+  res: '\\operatorname{res}',
+  result: ['R_{#1}', 1],
+  val: '\\operatorname{val}',
+  angular: '{\\mathrm{ac}}',
+  vangular: '{\\nu_\\mathrm{ac}}',
+  vsign: '{\\nu_\\sgn}',
+  Newt: '{\\mathrm{Newt}}',
+  mc: ['\\mathcal{#1}', 1]
+};
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/introduction.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Divisors and multiplicities under tropical and signed shadows</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Preface</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/introduction.html" class="sidebar-item-text sidebar-link active" aria-current="page">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#faithful-and-fully-faithful-tropicalization" id="toc-faithful-and-fully-faithful-tropicalization" class="nav-link active" aria-current="location" data-scroll-target="#faithful-and-fully-faithful-tropicalization"><span class="header-section-number">2.1</span> Faithful and fully-faithful tropicalization</a>
+  <ul class="collapse">
+  <li><a href="#smooth-tropicalizations" id="toc-smooth-tropicalizations" class="nav-link" data-scroll-target="#smooth-tropicalizations"><span class="header-section-number">2.1.1</span> Smooth tropicalizations</a></li>
+  </ul></li>
+  <li><a href="#berkovich-analytic-spaces-and-constructing-tropicalizations" id="toc-berkovich-analytic-spaces-and-constructing-tropicalizations" class="nav-link" data-scroll-target="#berkovich-analytic-spaces-and-constructing-tropicalizations"><span class="header-section-number">2.2</span> Berkovich analytic spaces and constructing tropicalizations</a>
+  <ul class="collapse">
+  <li><a href="#faithful-and-fully-faithful-tropicalization-1" id="toc-faithful-and-fully-faithful-tropicalization-1" class="nav-link" data-scroll-target="#faithful-and-fully-faithful-tropicalization-1"><span class="header-section-number">2.2.1</span> Faithful and fully-faithful tropicalization</a></li>
+  </ul></li>
+  <li><a href="#tropical-multiplicities" id="toc-tropical-multiplicities" class="nav-link" data-scroll-target="#tropical-multiplicities"><span class="header-section-number">2.3</span> Tropical multiplicities</a></li>
+  <li><a href="#the-descartes-problem" id="toc-the-descartes-problem" class="nav-link" data-scroll-target="#the-descartes-problem"><span class="header-section-number">2.4</span> The Descartes’ Problem</a>
+  <ul class="collapse">
+  <li><a href="#itenberg-and-roys-theorem-and-conjecture" id="toc-itenberg-and-roys-theorem-and-conjecture" class="nav-link" data-scroll-target="#itenberg-and-roys-theorem-and-conjecture"><span class="header-section-number">2.4.1</span> Itenberg and Roy’s theorem and conjecture</a></li>
+  <li><a href="#mixed-sparse-resultants" id="toc-mixed-sparse-resultants" class="nav-link" data-scroll-target="#mixed-sparse-resultants"><span class="header-section-number">2.4.2</span> Mixed sparse resultants</a></li>
+  </ul></li>
+  <li><a href="#hyperfields-and-baker-lorscheid-multiplicities" id="toc-hyperfields-and-baker-lorscheid-multiplicities" class="nav-link" data-scroll-target="#hyperfields-and-baker-lorscheid-multiplicities"><span class="header-section-number">2.5</span> Hyperfields and Baker-Lorscheid multiplicities</a>
+  <ul class="collapse">
+  <li><a href="#the-sign-hyperfield" id="toc-the-sign-hyperfield" class="nav-link" data-scroll-target="#the-sign-hyperfield"><span class="header-section-number">2.5.1</span> The sign hyperfield</a></li>
+  <li><a href="#the-tropical-hyperfield" id="toc-the-tropical-hyperfield" class="nav-link" data-scroll-target="#the-tropical-hyperfield"><span class="header-section-number">2.5.2</span> The tropical hyperfield</a></li>
+  </ul></li>
+  <li><a href="#tropical-extensions" id="toc-tropical-extensions" class="nav-link" data-scroll-target="#tropical-extensions"><span class="header-section-number">2.6</span> Tropical extensions</a>
+  <ul class="collapse">
+  <li><a href="#relative-multiplicities" id="toc-relative-multiplicities" class="nav-link" data-scroll-target="#relative-multiplicities"><span class="header-section-number">2.6.1</span> Relative multiplicities</a></li>
+  </ul></li>
+  <li><a href="#multivariate-multiplicities" id="toc-multivariate-multiplicities" class="nav-link" data-scroll-target="#multivariate-multiplicities"><span class="header-section-number">2.7</span> Multivariate multiplicities</a>
+  <ul class="collapse">
+  <li><a href="#morphisms-and-multiplicities" id="toc-morphisms-and-multiplicities" class="nav-link" data-scroll-target="#morphisms-and-multiplicities"><span class="header-section-number">2.7.1</span> Morphisms and multiplicities</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Sera Gunn </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>A smooth, genus <span class="math inline">\(1\)</span> curve is called an <em>elliptic curve</em> and the theory of such curves is extensive, having connections to Diophantine equations, modular forms, cryptography and more. A genus <span class="math inline">\(1\)</span> graph, on the other hand, is simpler: consisting of a unique cycle with trees branching off. On their face, these two worlds seem quite disparate, but there is in fact a wardrobe connecting them, known as <em>tropicalization</em>.</p>
+<div id="fig-genus-1-graph" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A genus 1 abstract tropical curve with three trees branching off." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-genus-1-graph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/intro-genus-1-graph.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:50.0%" alt="A genus 1 abstract tropical curve with three trees branching off.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-genus-1-graph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.1: A genus <span class="math inline">\(1\)</span> graph.
+</figcaption>
+</figure>
+</div>
+<p>Consider the field <span class="math inline">\(\Q_p\)</span> of <span class="math inline">\(p\)</span>-adic numbers. Elements of <span class="math inline">\(\Q_p\)</span> are expressed as Laurent series in <span class="math inline">\(p\)</span>, which take the form <span class="math inline">\(z = \sum_{n \ge N} a_n p^n\)</span> for some <span class="math inline">\(N \in \Z\)</span> and <span class="math inline">\(a_n \in \{0,\dots,p-1\}\)</span>. Given an element <span class="math inline">\(z\)</span>, we define the function <span class="math inline">\(v_p(z) = \min\{n : a_n \neq 0\} \in \Z\)</span> and call it the <span class="math inline">\(p\)</span>-adic valuation, an instance of a <em>non-Archimedean valuation</em>. If <span class="math inline">\(z \in \Q \subset \Q_p\)</span>, then <span class="math inline">\(v_p(z) = k\)</span> if we can write <span class="math inline">\(z = p^k \frac ab\)</span> with <span class="math inline">\(p \nmid ab\)</span>. The valuation <span class="math inline">\(v_p\)</span> (more generally: every non-Archimedean valuation) satisfies the following properties:</p>
+<ul>
+<li><p><span class="math inline">\(v_p(0) = +\infty\)</span> (by convention),</p></li>
+<li><p><span class="math inline">\(v_p(wz) = v_p(w) + v_p(z)\)</span>,</p></li>
+<li><p><span class="math inline">\(v_p(w + z) \ge \min\{v_p(w), v_p(z)\}\)</span> with equality if <span class="math inline">\(v_p(w) \neq v_p(z)\)</span>.</p></li>
+</ul>
+<p>This last property implies that <span class="math inline">\(|z|_p \coloneqq p^{-v_p(z)}\)</span> satisfies the (ultra)triangle inequality <span class="math inline">\(|w + z|_p \le \max\{|w|_p, |z|_p\} \le |w|_p + |z|_p\)</span>. We call this a <em>non-Archimedean absolute value</em>.</p>
+<p>Given a curve <span class="math inline">\(X \subset (\Q_p^*)^n\)</span>, we can consider the image <span class="math inline">\(v_p(X(\overline{\Q_p})) \subset \Q^n\)</span> and then take the Euclidean closure to obtain a set in <span class="math inline">\(\R^n\)</span> called its <em>tropicalization</em>, denoted <span class="math display">\[\begin{equation}
+\label{eq:def-trop}
+    \Trop(X) = \overline{\{(v_p(x_1), \dots, v_p(x_n)) : (x_1,\dots,x_n) \in X(\overline{\Q_p})\}}.
+\end{equation}\]</span></p>
+<div id="exm-tropical-line-algebra" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.1</strong></span> Take the curve defined by <span class="math inline">\(x + y = 1\)</span>. The properties above imply that the minimum of <span class="math inline">\(v_p(x), v_p(y), v_p(-1) = 0\)</span> occurs at least twice because if the minimum were unique then <span class="math inline">\(v_p(x + y - 1) = \min\{v_p(x), v_p(y), v_p(-1)\} \neq v_p(0)\)</span> implies <span class="math inline">\(x + y - 1 \neq 0\)</span>. The set of points in <span class="math inline">\(\R^2\)</span> where the minimum of <span class="math inline">\(x, y, 0\)</span> occurs at least twice is called a <em>tropical line</em> (<a href="#fig-tropical-line" class="quarto-xref">Figure&nbsp;<span>2.2</span></a>).</p>
+</div>
+<div id="fig-tropical-line" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The tropical line in consisting of three rays meeting at the origin." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tropical-line-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/intro-tropical-line.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:50.0%" alt="The tropical line in consisting of three rays meeting at the origin.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tropical-line-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.2: The tropical line <span class="math inline">\(\Trop(V(x + y = 1))\)</span>.
+</figcaption>
+</figure>
+</div>
+<p>Given a complicated polynomial, such as <span class="math display">\[f(x, y) = p^3 + px + py + px^2 + xy + py^2 + p^3x^3 + px^2y + pxy^2 + p^3y^3,\]</span> it is harder to use <span class="math inline">\(\eqref{eq:def-trop}\)</span> to draw the tropicalization. Fortunately, there is a trick! First, plot the points <span class="math inline">\((i, j)\)</span> for <span class="math inline">\((i, j) \in \supp(f)\)</span> and imagine lifting them to a height of <span class="math inline">\(v_p(c_{i,j}) \in \R^3\)</span>, where <span class="math inline">\(c_{i,j}\)</span> is the coefficient of <span class="math inline">\(x^iy^j\)</span>. Then, imagine wrapping those points from the bottom in plastic. Keep track of the edges and faces created in this process and use those to construct a subdivision of the Newton polygon <span class="math inline">\(\conv(\supp(f)) \subset \R^2\)</span>. This subdivision is called the Newton complex, denoted <span class="math inline">\(\Newt(f)\)</span>. The tropicalization, <span class="math inline">\(\Trop(V(f))\)</span>, is dual to <span class="math inline">\(\Newt(f)\)</span>, after rotating <span class="math inline">\(180^\circ\)</span>. This is a <em>tropical elliptic curve</em> (). The vertices of the tropical curve correspond to maximal cells in the Newton complex. To get the coordinates of a vertex, the quantities <span class="math inline">\(v_p(c_{i,j}) + ix + jy\)</span> should be equal (and minimal) for all <span class="math inline">\((i, j)\)</span> in that maximal cell.</p>
+<div id="fig-trop-elliptic" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-trop-elliptic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<iframe src="../figures/intro-extended-newton.html" width="600" height="450" frameborder="0">
+</iframe>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../figures/intro-tropicalization.svg" class="img-fluid figure-img" alt="A tropical elliptic curve." width="400"></p>
+<figcaption>The tropicalization of <span class="math inline">\(f\)</span>.</figcaption>
+</figure>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-trop-elliptic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.3: Extended Newton polytope, <span class="asypurple">Newton complex</span> and tropicalization of <span class="math inline">\(f\)</span>.
+</figcaption>
+</figure>
+</div>
+<p>Tropical curves also have a balancing condition. For each cell <span class="math inline">\(\sigma\)</span> in the Newton complex, consider the minimal integer normal vector <span class="math inline">\(v_e\)</span> to each edge <span class="math inline">\(e\)</span> of <span class="math inline">\(\sigma\)</span>. Give this a weight <span class="math inline">\(w_e\)</span> which is the index of the minimal integer vector in <span class="math inline">\(e\)</span> (the number of times <span class="math inline">\(e\)</span> is a multiple of its minimal integer vector). Then <span class="math inline">\(\sum_{e \in \sigma} w_e v_e = 0\)</span>, which we can see because if we stack the vectors <span class="math inline">\(w_e v_e\)</span> from tip to tail, we get a rotation of <span class="math inline">\(\sigma\)</span>, which is a closed loop (<a href="#fig-balancing" class="quarto-xref">Figure&nbsp;<span>2.4</span></a>).</p>
+<div id="fig-balancing" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Showing how a tropical curve is pieced together from the edges of a polygon." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-balancing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/intro-balancing.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Showing how a tropical curve is pieced together from the edges of a polygon.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-balancing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.4: The tropical balancing condition, weights written as numbers.
+</figcaption>
+</figure>
+</div>
+<section id="faithful-and-fully-faithful-tropicalization" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="faithful-and-fully-faithful-tropicalization"><span class="header-section-number">2.1</span> Faithful and fully-faithful tropicalization</h2>
+<p>A metric graph is a graph where every edge has a length. In the context of tropicalization, edges will have infinite length if and only if they connect to a leaf vertex. This is an abstraction of the tropical curves as pictured in where the lengths are given by the lattice lengths (e.g.&nbsp;<span class="math inline">\((4,2)\)</span> has a lattice length of <span class="math inline">\(2\)</span> since it is twice as long as the minimal integer vector <span class="math inline">\((2,1)\)</span>). In the tropical picture, these lattice lengths are scaled by the weights described by <a href="#fig-balancing" class="quarto-xref">Figure&nbsp;<span>2.4</span></a>. For instance, if <span class="math inline">\((2x,x)\)</span> is a point on an edge in direction <span class="math inline">\((2,1)\)</span> from the origin, and that edge has a weight of <span class="math inline">\(3\)</span>, then <span class="math inline">\((2x,x)\)</span> is distance <span class="math inline">\(3x\)</span> from the origin. If we forget the exact coordinates and just remember lengths and distances, we get a metric graph, which we call an <em>abstract tropical curve</em>.</p>
+<div id="fig-elliptic-tropicalization" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Turning a metric graph into a tropical curve by using piecewise-linear coordinate functions." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-elliptic-tropicalization-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/intro-elliptic-tropicalization.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Turning a metric graph into a tropical curve by using piecewise-linear coordinate functions.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-elliptic-tropicalization-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.5: Tropicalization of a metric graph.
+</figcaption>
+</figure>
+</div>
+<p>Notice that tropical curves, as defined in <span class="math inline">\(\eqref{eq:def-trop}\)</span> and pictured in , can be obtained from metric graphs using piecewise-linear coordinate functions (<a href="#fig-elliptic-tropicalization" class="quarto-xref">Figure&nbsp;<span>2.5</span></a>). For curves over <span class="math inline">\(\Q_p\)</span>, these coordinate functions have integral slopes and have rational lengths in the lattice length metric.</p>
+<p>Baker and Rabinoff, in an application of their theory <span class="citation" data-cites="BR">(<a href="#ref-BR" role="doc-biblioref">Baker and Rabinoff 2015, sec. 8</a>)</span>, describe tropicalization maps which are isometries (tropical weights are all <span class="math inline">\(1\)</span>) on something called a <em>skeleton</em>. They worked with a fixed skeleton, which is something obtained by taking an abstract tropical curve and contracting some leaf vertices. If this contraction is done recursively for every leaf vertex, we obtain something called a <em>minimal skeleton</em> (in <a href="#fig-elliptic-tropicalization" class="quarto-xref">Figure&nbsp;<span>2.5</span></a> this would be the circle/hexagon of the tropical curve).</p>
+<p>A tropicalization is <em>faithful</em> on a skeleton <span class="math inline">\(\Sigma\)</span> if all the tropical weights are <span class="math inline">\(1\)</span>, meaning the lattice length between two points is the same as the metric length in the corresponding metric graph. With their fixed skeleton <span class="math inline">\(\Sigma\)</span>, they define three piecewise-linear coordinate functions whose slopes everywhere have a GCD of <span class="math inline">\(1\)</span> (so that there is never a common multiple in any direction vector). They use their lifting theorem to construct three rational functions on the original curve <span class="math inline">\(X\)</span> (which give an embedding <span class="math inline">\(X \to \P^3\)</span>) such that the tropicalization of this image is described on <span class="math inline">\(\Sigma\)</span>, by the piecewise-linear coordinate functions.</p>
+<p><img src="../figures/intro-br-construction.svg" class="img-fluid" alt="Baker-Rabinoff coordinate functions along a fixed edge.">{#fig-BR-construction fig-align=“center” width=“100%” fig-alt=“Three piecewise-linear coordinate functions along an edge.}</p>
+<p>This is a nice application of lifting divisors but it was only a part of the tropical picture. For the tropical curve to be balanced, it is necessary for there to be rays extending outwards from the skeleton to oppose the change in slopes of the coordinate functions. Due to the nature of their construction, the rays in the Baker-Rabinoff construction have a large tropical weight and so the lattice length metric does not agree with the abstract metric graph on these rays.</p>
+<p>What Philipp Jell and I did (), was to take a skeleton <span class="math inline">\(\Sigma\)</span> again but now considering the rays needed for balancing, used slightly different coordinate functions so that when we add in these extra rays to form the so-called <em>extended skeleton</em>, the whole tropical curve is isometric to the extended skeleton. Meaning again, the slopes have GCD <span class="math inline">\(1\)</span> everywhere so that all the tropical weights are <span class="math inline">\(1\)</span>. We call these tropicalizations <em>fully-faithful</em>.</p>
+<section id="smooth-tropicalizations" class="level3" data-number="2.1.1">
+<h3 data-number="2.1.1" class="anchored" data-anchor-id="smooth-tropicalizations"><span class="header-section-number">2.1.1</span> Smooth tropicalizations</h3>
+<p>The combinatorial condition for a tropicalization to be <em>smooth</em> is that the primitive tangent vectors at each point <span class="math inline">\(x\)</span> span a saturated lattice of rank <span class="math inline">\(\deg(x) - 1\)</span>. A lattice <span class="math inline">\(L\)</span> is <em>saturated</em> if whenever <span class="math inline">\(d \cdot v \in L\)</span> and <span class="math inline">\(d \in \Z\)</span>, then <span class="math inline">\(v \in L\)</span>. Thus, if the maximal vertex degree is <span class="math inline">\(D\)</span>, we need at least <span class="math inline">\(D - 1\)</span> dimensions to get a smooth tropicalization. In particular, among all genus <span class="math inline">\(g\)</span> curves which can have a maximal vertex degree of <span class="math inline">\(2g\)</span>, the minimum is <span class="math inline">\(2g - 1\)</span>. In , we construct a smooth tropicalization in <span class="math inline">\(D + 2\)</span> dimensions, so <span class="math inline">\(3\)</span> more from the theoretical smallest.</p>
+</section>
+</section>
+<section id="berkovich-analytic-spaces-and-constructing-tropicalizations" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="berkovich-analytic-spaces-and-constructing-tropicalizations"><span class="header-section-number">2.2</span> Berkovich analytic spaces and constructing tropicalizations</h2>
+<p>Let us now go over some of the component tools and techniques that go into “lifting divisors from metric graphs to curves.” First, there is a second description of skeleta coming from so-called “semistable models,” which we will now describe.</p>
+<p>Suppose we have a curve <span class="math inline">\(X\)</span> over a valued field like <span class="math inline">\(\Q_p\)</span>. If the curve is defined by equations in <span class="math inline">\(\Z_p\)</span>, then <span class="math inline">\(X\)</span> is the generic fibre of a scheme <span class="math inline">\(\X \to \Spec(\Z_p)\)</span> defined by those same equations. The special fibre <span class="math inline">\(\X_{\F_p}\)</span> can also give us information about <span class="math inline">\(\X\)</span>. For this, we assume that <span class="math inline">\(X\)</span> is smooth and proper. The scheme <span class="math inline">\(\X\)</span> is useful to our purposes if <span class="math inline">\(\X_{\F_p}\)</span> is reduced and the singularities are transverse intersections. We call <span class="math inline">\(\X\)</span> a <em>semistable model</em>.</p>
+<p>If <span class="math inline">\(\X\)</span> is a semistable model, then the intersection graph of <span class="math inline">\(\X_{\F_p}\)</span> is a metric graph with vertices <span class="math inline">\(v_1, \dots, v_n\)</span> corresponding to the irreducible components <span class="math inline">\(C_1, \dots, C_n\)</span> of <span class="math inline">\(\X_{\F_p}\)</span>. We connect <span class="math inline">\(v_i\)</span> and <span class="math inline">\(v_j\)</span> by an edge of length <span class="math inline">\(d\)</span> if the intersection of <span class="math inline">\(C_i\)</span> and <span class="math inline">\(C_j\)</span> admits local coordinates where the intersection is defined by <span class="math inline">\(xy = t\)</span> with <span class="math inline">\(v_p(t) = d\)</span>. It can be shown that the metric graph coming from these semistable models agrees (up to subdivision) with the metric graphs coming from tropicalizations&nbsp;<span class="citation" data-cites="BPR13">(<a href="#ref-BPR13" role="doc-biblioref">Baker et al. 2013</a>)</span>.</p>
+<p>To <span class="math inline">\(X\)</span>, we associate an analytic space called the <em>Berkovich space</em>, <span class="math inline">\(\Xan\)</span>. This space is the limit of all tropicalizations of a curve <span class="citation" data-cites="Payne">(<a href="#ref-Payne" role="doc-biblioref">Payne 2009</a>)</span> and describes all the skeleta/tropicalizations of <span class="math inline">\(X\)</span>. In concrete terms, the Berkovich space can also be described as the space of pairs <span class="math inline">\((x, |\cdot|)\)</span> where <span class="math inline">\(x \in X\)</span> and <span class="math inline">\(|\cdot|\)</span> is a seminorm on <span class="math inline">\(\kappa(x)\)</span> extending the p-adic norm or whatever non-Archimedean norm we have on our field. For the interested reader, Matt Baker has written a longer introduction to Berkovich spaces&nbsp;<span class="citation" data-cites="Baker-AWS">(<a href="#ref-Baker-AWS" role="doc-biblioref">Baker 2008</a>)</span>.</p>
+<div id="fig-berkovich-line" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The Berkovich affine line showing its infinite tree-like structure." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-berkovich-line-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/intro-berkovich-line.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="The Berkovich affine line showing its infinite tree-like structure.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-berkovich-line-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.6: The Berkovich affine line (with the hole at <span class="math inline">\(\infty\)</span> pictured).
+</figcaption>
+</figure>
+</div>
+<div id="exm-berkovich-line" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.2</strong></span> Given an algebraically closed, non-Archimedean field <span class="math inline">\((K, |\cdot|)\)</span>, we describe the Berkovich space <span class="math inline">\(\A^{1,\an}_K\)</span>. For the scheme <span class="math inline">\(\A^1_K\)</span>, we are looking for seminorms on <span class="math inline">\(K(T)\)</span> which extend <span class="math inline">\(|\cdot|\)</span>.</p>
+<p>There are a few types of seminorms which we can readily identify. First, for every closed point <span class="math inline">\(x \in K\)</span>, we have the seminorm <span class="math inline">\(|f|_x = |f(x)|\)</span>. Second, for every closed point and every <span class="math inline">\(r \in \R_{&gt; 0}\)</span>, we have the seminorm <span class="math inline">\(|f|_{x,r} = \sup |f(y)|\)</span>, with the supremum taken over the closed disc <span class="math inline">\(B(x, r)\)</span>.</p>
+<p>Note that due to the geometry of non-Archimedean norms, we have <span class="math inline">\(|\cdot|_{x,r} = |\cdot|_{y,r}\)</span> if <span class="math inline">\(y\)</span> is in the interior of <span class="math inline">\(B(x,r)\)</span>. This gives our space paths, where to get from disc <span class="math inline">\(B(x,r)\)</span> to disc <span class="math inline">\(B(y, s)\)</span>, we increase the radius of our first disc from <span class="math inline">\(r\)</span> to <span class="math inline">\(r'\)</span> until it contains the second disc, then <span class="math inline">\(B(x,r') = B(y,r')\)</span> and we can swap out <span class="math inline">\(x\)</span> for <span class="math inline">\(y\)</span> before shrinking the radius down to <span class="math inline">\(s\)</span>.</p>
+<p>The points we have identified are labeled, in the literature, Types I, II, and III. Where Type I points are discs of radius <span class="math inline">\(0\)</span> (closed points of <span class="math inline">\(\A^1\)</span>) and Types II and III are the discs where <span class="math inline">\(r\)</span> is rational (belongs to the image of <span class="math inline">\(|\cdot|\)</span>) or irrational, respectively. There is a fourth type corresponding to certain limits of closed discs but these points are unimportant to our discussion.</p>
+<p>We visualize <span class="math inline">\(\A^{1,\an}\)</span> by choosing some disc, commonly the Gauss point <span class="math inline">\(\zeta = |\cdot|_{0,1}\)</span>, and putting it in the centre of the picture. Then, imagine putting the closed points around the centre “at-infinity.” Within the picture, we have an infinitely branching tree where at each Type II point, we get branches in every direction corresponding (non-canonically) to <span class="math inline">\(\P^1_K\)</span>. The Type I points are leaves of this tree (<a href="#fig-berkovich-line" class="quarto-xref">Figure&nbsp;<span>2.6</span></a>).</p>
+</div>
+<p>As alluded to, the centre of the picture could be any Type II point. This is because a genus <span class="math inline">\(0\)</span> graph doesn’t have a unique minimal skeleton in the same way that a genus <span class="math inline">\(1\)</span> graph has a circle as its minimal skeleton.</p>
+<div id="exm-tate-curve" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.3</strong></span> Suppose <span class="math inline">\(X\)</span> is an elliptic curve such that <span class="math inline">\(\X_{\F_p}\)</span> is a nodal cubic, <span class="math inline">\(C\)</span>. The skeleton of <span class="math inline">\(X\)</span> has a single vertex corresponding to <span class="math inline">\(C\)</span> plus a loop of some length. The whole Berkovich space looks like <a href="#fig-genus-1-graph" class="quarto-xref">Figure&nbsp;<span>2.1</span></a> except at each point in the skeleton, there is branching like that in <a href="#fig-berkovich-line" class="quarto-xref">Figure&nbsp;<span>2.6</span></a>. On the other hand, if we only take some branches, we can end up with a picture like in <a href="#fig-elliptic-tropicalization" class="quarto-xref">Figure&nbsp;<span>2.5</span></a>.</p>
+</div>
+<section id="faithful-and-fully-faithful-tropicalization-1" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="faithful-and-fully-faithful-tropicalization-1"><span class="header-section-number">2.2.1</span> Faithful and fully-faithful tropicalization</h3>
+<p>Given a meromorphic function <span class="math inline">\(f\)</span> on <span class="math inline">\(\Xan\)</span>, we can evaluate it at points of <span class="math inline">\(\Xan\)</span>, where if <span class="math inline">\(x \in X\)</span> and <span class="math inline">\(|\cdot|\)</span> is a seminorm on <span class="math inline">\(\kappa(x)\)</span>, we consider the function <span class="math inline">\((x, |\cdot|) \mapsto \log |f(x)|\)</span>. It turns out that this is a piecewise-linear function with integral slopes. So the question is: which such piecewise-linear functions on a skeleton lift to a meromorphic function on <span class="math inline">\(\Xan\)</span>?</p>
+<p>So for our project of finding tropicalizations in <span class="math inline">\(3\)</span> dimensions, the basic program is:</p>
+<ol type="1">
+<li><p>Write down the piecewise-linear coordinate functions for an ansatz embedding</p></li>
+<li><p>Massage them slightly so that they lift.</p></li>
+<li><p>Ensure that the new coordinate functions have the desired combinatorial properties (e.g.&nbsp;injective, GCD <span class="math inline">\(1\)</span>).</p></li>
+</ol>
+</section>
+</section>
+<section id="tropical-multiplicities" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="tropical-multiplicities"><span class="header-section-number">2.3</span> Tropical multiplicities</h2>
+<p>A related question to divisors is that of multiplicities. Given a polynomial in <span class="math inline">\(\C[x]\)</span>, we understand how to consider the multiplicity of a given zero. In terms of tropical polynomials, these multiplicities are commonly understood through some combinatorics.</p>
+<p>Over <span class="math inline">\(\C\)</span>, a polynomial <span class="math inline">\(a_0 + a_1x + \cdots + a_nx^n\)</span> will factor into a product of linear forms: <span class="math inline">\(a_n(x - \lambda_1)^{\nu_1} \cdots (x - \lambda_k)^{\nu_k}\)</span>. In tropical (min/plus) arithmetic, this factorization looks like <span class="math inline">\(\min\{A_i + ix\} = \sum \nu_i\min\{x, \Lambda_i\}\)</span> (as functions). Combinatorially, the multiplicities <span class="math inline">\(\nu_i\)</span> are the horizontal lengths of the edges of slope <span class="math inline">\(-\Lambda_i\)</span> in the extended Newton polygon.</p>
+<div id="exm-tropical-multiplicities" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.4</strong></span> One can verify (e.g.&nbsp;graphically) that <span class="math inline">\(\min\{3x, x + 2, 4\} = 2\min\{x,1\} + \min\{x,2\}\)</span>. The extended Newton polygon is drawn in <a href="#fig-factorization-example" class="quarto-xref">Figure&nbsp;<span>2.7</span></a>.</p>
+</div>
+<div id="fig-factorization-example" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The extended Newton polygon for the tropical polynomial min(3x, x + 2, 4)." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-factorization-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/intro-factorization-example.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="The extended Newton polygon for the tropical polynomial min(3x, x + 2, 4).">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-factorization-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.7: Newton polygon for <span class="math inline">\(\min\{3x, x + 2, 4\}\)</span>
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="the-descartes-problem" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="the-descartes-problem"><span class="header-section-number">2.4</span> The Descartes’ Problem</h2>
+<p>Descartes’ rule gives a bound on the number of positive roots of a real polynomial. If all the roots are real, this upper bound is sharp. For example, take the polynomial <span class="math inline">\(1 - 3x - 2x^2 + x^5\)</span>, Descartes’ rule says take the signs of the coefficients, ignoring zeroes, and look at the number of times the sign changes. Here that sequence is <span class="math inline">\(+, -, -, +\)</span> and it changes once from <span class="math inline">\(+\)</span> to <span class="math inline">\(-\)</span> and then a second time from <span class="math inline">\(-\)</span> to <span class="math inline">\(+\)</span>. Two sign changes mean at most two positive real roots. If we change <span class="math inline">\(x\)</span> to <span class="math inline">\(-x\)</span> we find exactly one sign change and hence there is at most one negative root. One can think about these numbers <span class="math inline">\(2(+) + 1(-)\)</span> as divisor over signs just like how polynomials over valued fields have divisors over the tropical numbers (the edge lengths).</p>
+<div id="fig-quintic-plot" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Graph of a quintic polynomial showing one negative and two positive zeroes." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-quintic-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/intro-quintic-plot.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Graph of a quintic polynomial showing one negative and two positive zeroes." width="60">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-quintic-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.8: Graph of <span class="math inline">\(y = 1 - 3x - 2x^2 + x^5\)</span> showing one negative and two positive zeroes.
+</figcaption>
+</figure>
+</div>
+<p>In multiple variables, there is a theory of tropical intersections (e.g.&nbsp;<span class="citation" data-cites="JY">(<a href="#ref-JY" role="doc-biblioref">Jensen and Yu 2016</a>)</span>) which extends the classical Bernstein-Khovanskii-Kushnirenko (BKK) bound. The BKK bound says that the maximal number of roots in <span class="math inline">\((\C^*)^n\)</span> to a system of Laurent polynomials is bounded by a combinatorial quantity known as a “mixed-volume.”</p>
+<p>On the other hand, there is no complete multivariate Descartes’ rule of signs. A summary of previous work on this problem is described in more detail in the introduction of . For now, let us describe one influential paper of Itenberg and Roy <span class="citation" data-cites="IR">(<a href="#ref-IR" role="doc-biblioref">Itenberg and Roy 1996</a>)</span>.</p>
+<section id="itenberg-and-roys-theorem-and-conjecture" class="level3" data-number="2.4.1">
+<h3 data-number="2.4.1" class="anchored" data-anchor-id="itenberg-and-roys-theorem-and-conjecture"><span class="header-section-number">2.4.1</span> Itenberg and Roy’s theorem and conjecture</h3>
+<p>Viro’s patchworking <span class="citation" data-cites="Vpatchworking">(<a href="#ref-Vpatchworking" role="doc-biblioref">Viro 1989</a>)</span> gives a way to construct real hypersurfaces with a given topology. These ideas were later extended by Sturmfels <span class="citation" data-cites="SturmPatchworking">(<a href="#ref-SturmPatchworking" role="doc-biblioref">Sturmfels 1994</a>)</span> for complete intersections. Itenberg and Roy analyzed this patchworking method to construct systems of equations with as many positive roots as they could (more generally: the roots in any orthant). These combinatorial numbers <span class="math inline">\(N\)</span> are a bit technical so we omit a definition. They have something to do with various ranks and coranks of matrices associated to the vectors of mixed cells.</p>
+<p>So given a collection of polynomials <span class="math inline">\(f_1, \dots, f_n\)</span> with undetermined coefficients but prescribed signs, Itenberg and Roy construct, via patchworking, an instance of the system with <span class="math inline">\(N\)</span> positive roots. Therefore <span class="math inline">\(N\)</span> is a lower bound on any possible upper bound (i.e.&nbsp;on any potential Descartes’ formula). They conjectured that their lower bound was sharp, but Li and Wang later gave a counterexample <span class="citation" data-cites="LW">(<a href="#ref-LW" role="doc-biblioref">Li and Wang 1998</a>)</span> to this.</p>
+</section>
+<section id="mixed-sparse-resultants" class="level3" data-number="2.4.2">
+<h3 data-number="2.4.2" class="anchored" data-anchor-id="mixed-sparse-resultants"><span class="header-section-number">2.4.2</span> Mixed sparse resultants</h3>
+<p>With Andreas Gross, we were able to recover Itenberg and Roy’s lower bound using properties of resultants rather than patchworking. Given a collection of polynomials with undetermined (variable) coefficients, the (mixed sparse) resultant is a polynomial in those coefficient variables which is zero if and only if the polynomials have a common zero. By setting one of the polynomials to be the line <span class="math inline">\(u_0x_0 + \dots + u_nx_n\)</span>, the resultant is now a polynomial in <span class="math inline">\(u_0, \dots, u_n\)</span> which, if you fix values for the other coefficients, is proportional to the product <span class="math display">\[\prod_{p \in V} (p_0u_0 + \dots + p_nu_n).\]</span> Here <span class="math inline">\(V\)</span> is the set of common zeroes (with multiplicity).</p>
+<p>In the counterexample of Li and Wang, the signs of the resultant are given in <a href="#fig-LW-resultant" class="quarto-xref">Figure&nbsp;<span>2.9</span></a>. Some signs of the resultant are determined, while others could be either positive or negative depending on the absolute value of the input coefficients.</p>
+<div id="fig-LW-resultant" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-LW-resultant-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<pre style="width: fit-content; margin: auto; font-size: 1.6rem"><code>*
++ *
++ + *
+* * * *
++ * + * *
++ - * * - *
++ - + * + - *</code></pre>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-LW-resultant-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.9: A multiple of the signed sparse resultant in the Li-Wang example. A <span class="math inline">\(*\)</span> means the sign is undetermined.
+</figcaption>
+</figure>
+</div>
+<!-- ![A multiple of the signed sparse resultant in the Li-Wang example. A $*$ means the sign is undetermined.](../figures/intro-lw-resultant.svg){#fig-LW-resultant fig-align="center" width="70%"} -->
+<p>Nonetheless, even though some signs cannot be determined, if we look at the boundary of this resultant (by setting one variable to <span class="math inline">\(0\)</span>), we get some univariate polynomials to which Descartes’ rule applies. The signs on the boundary constrain us to a maximum of <span class="math inline">\(3\)</span> positive roots—the correct upper bound!</p>
+</section>
+</section>
+<section id="hyperfields-and-baker-lorscheid-multiplicities" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="hyperfields-and-baker-lorscheid-multiplicities"><span class="header-section-number">2.5</span> Hyperfields and Baker-Lorscheid multiplicities</h2>
+<p>What Baker and Lorscheid observed, is that for univariate polynomials, both Descartes’ rule of signs and tropical multiplicities can be described algebraically in addition to their combinatorial definitions <span class="citation" data-cites="BL">(<a href="#ref-BL" role="doc-biblioref">Baker and Lorscheid 2021</a>)</span>. This algebraic multiplicity is computed through factoring polynomials over <em>hyperfields</em>, which one can think of as fields but where addition may be a set of one or more elements. Hyperfields arise naturally when we have a field and we want to identify elements of a similar type (e.g.&nbsp;same sign or same valuation).</p>
+<section id="the-sign-hyperfield" class="level3" data-number="2.5.1">
+<h3 data-number="2.5.1" class="anchored" data-anchor-id="the-sign-hyperfield"><span class="header-section-number">2.5.1</span> The sign hyperfield</h3>
+<p>Consider the set <span class="math inline">\(\S = \{0, 1, -1\}\)</span> with elements representing zero, a positive number, and a negative number. The arithmetic on <span class="math inline">\(\S\)</span> consists of rules like: <span class="math inline">\((-1) \cdot (-1) = 1\)</span>, which means “the product of a negative number and another negative number is positive.” Or: <span class="math inline">\((-1) \boxplus 1 = \{0, 1, -1\}\)</span>, meaning “the sum of a negative and a positive number can be any kind of number.” In this arithmetic, a product of polynomials may be a set of polynomials, e.g. <span class="math display">\[(x - 1)(x + 1) = x^2 - x + x - 1 = x^2 + \{0,1,-1\} x - 1.\]</span> In adding <span class="math inline">\(-x\)</span> and <span class="math inline">\(x\)</span> we can get either <span class="math inline">\(0, x\)</span> or <span class="math inline">\(-x\)</span>. As a convenient shorthand, rather than writing this product as a big set, we sometimes write sets for coefficients if they are undetermined and leave the determined coefficients as they are.</p>
+<p>In this arithmetic, quotients are no longer unique. Therefore, instead of asking for “how many times does <span class="math inline">\((x - 1)\)</span> go into <span class="math inline">\(f\)</span>?” we ask for the maximum number of times. In this arithmetic, Baker and Lorscheid’s result <span class="citation" data-cites="BL">(<a href="#ref-BL" role="doc-biblioref">Baker and Lorscheid 2021</a> Theorem&nbsp;C)</span> is that Descartes’ combinatorial rule is equal to this algebraic multiplicity of the maximum number of factorizations.</p>
+</section>
+<section id="the-tropical-hyperfield" class="level3" data-number="2.5.2">
+<h3 data-number="2.5.2" class="anchored" data-anchor-id="the-tropical-hyperfield"><span class="header-section-number">2.5.2</span> The tropical hyperfield</h3>
+<p>We have a way of talking about tropical functions (as functions), but to do algebra, we are going to want a way to talk about them as polynomials. For instance, we know that <span class="math inline">\(\min\{1\} = \min\{1,1\}\)</span> but tropically these are quite different as only in the second one is the minimum achieved twice! Enter the <em>tropical hyperfield</em>. Let <span class="math inline">\(\T = \R \cup \{\infty\}\)</span> and define <span class="math inline">\(a \cdot_\T b = a +_\R b\)</span> (with usual rules for adding infinity). For tropical addition, we have a set-valued operation where if we let <span class="math inline">\(a_0 = \min\{a_1, \dots, a_n\}\)</span>, then <span class="math display">\[\bigboxplus_{i = 1}^n a_i = \begin{cases}
+        \{a_0\} &amp; \text{if the minimum is not achieved twice}, \\
+        [a_0, \infty] &amp; \text{if it is}.
+    \end{cases}\]</span> We also identify elements with singleton sets and flatten repeated additions (i.e.&nbsp;we treat addition using the powerset monad). For the tropical hyperfield, the combinatorial multiplicities defined earlier, are equal to the algebraic multiplicity <span class="citation" data-cites="BL">(<a href="#ref-BL" role="doc-biblioref">Baker and Lorscheid 2021</a> Theorem&nbsp;D)</span>.</p>
+</section>
+</section>
+<section id="tropical-extensions" class="level2 page-columns page-full" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="tropical-extensions"><span class="header-section-number">2.6</span> Tropical extensions</h2>
+<p>In , I describe, among other things, a different proof of Baker and Lorscheid’s factorization result for <span class="math inline">\(\T[x]\)</span>. This proof extends to a more general setting called <em>tropical extensions</em>. A tropical extension of a hyperfield is analogous to extending a field <span class="math inline">\(K\)</span> to a valued field of series over <span class="math inline">\(K\)</span> such as Laurent series <span class="math inline">\(K((t))\)</span> or Puiseux series <span class="math inline">\(K\{\!\{t\}\!\}\)</span>.</p>
+<p>In , I show that knowing how to factorize over <span class="math inline">\(H\)</span>, implies we know how to factorize over any tropical extension of an ordered group <span class="math inline">\(\Gamma\)</span> by <span class="math inline">\(H\)</span>. More concretely, if <span class="math inline">\(f\)</span> is a polynomial over the extension <span class="math inline">\(H \rtimes \Gamma\)</span>, then it will have various initial forms <span class="math inline">\(\In_w f \in H[x]\)</span>. I show that factorizations of <span class="math inline">\(\In_w f\)</span> lift. It is an easier result to show that if <span class="math inline">\(f\)</span> factors then so does <span class="math inline">\(\In_w f\)</span>. Thus, we know (for univariate polynomials) that multiplicities of <span class="math inline">\(f\)</span> are equal to multiplicities of <span class="math inline">\(\In_w f\)</span> for an appropriate <span class="math inline">\(w\)</span>.</p>
+<p>For instance, <span class="math inline">\(\T\)</span> is an extension of <span class="math inline">\(\R\)</span> by the Boolean/Krasner hyperfield, <span class="math inline">\(\K = \{0, 1\}\)</span>. The Krasner hyperfield is the hyperfield which arises from identifying all non-zero elements of a field together and calling this “<span class="math inline">\(1\)</span>.” In <span class="math inline">\(\K\)</span>, we can factor out <span class="math inline">\((x + 1)\)</span> a maximum of <span class="math inline">\(d\)</span> times from any polynomial of the form <span class="math inline">\(x^m + \dots + x^{m + d}\)</span>. As an example of what this says, if we have a polynomial in <span class="math inline">\(\C[x]\)</span> whose support is <span class="math inline">\(\{m, \dots, m + d\}\)</span>, then that polynomial will have exactly <span class="math inline">\(d\)</span> non-zero roots.</p>
+<p>Applying my result to <span class="math inline">\(\T[x]\)</span>, if <span class="math inline">\(f\)</span> has an edge in its Newton polygon of slope <span class="math inline">\(-\Lambda_i\)</span>, then <span class="math inline">\(\in_{\Lambda_i} f\)</span> will be something like <span class="math inline">\(x^m + \dots + x^{m + \nu_i}\)</span>, which has a multiplicity in <span class="math inline">\(\K\)</span> of <span class="math inline">\(\nu_i\)</span>. Since factorizations lift, we can conclude that <span class="math inline">\(\Lambda_i\)</span> has multiplicity <span class="math inline">\(\nu_i\)</span>.</p>
+<p>My result also applies to extensions by <span class="math inline">\(\S\)</span>, for instance to the <em>tropical real hyperfield</em> which sees application in real tropical geometry (e.g.&nbsp;<span class="citation" data-cites="JSY">(<a href="#ref-JSY" role="doc-biblioref">Jell et al. 2022</a>)</span>). An important corollary is that all of these tropical extensions (by <span class="math inline">\(\K\)</span> or <span class="math inline">\(\S\)</span>) satisfy the <em>degree bound</em>: the sum of multiplicities of a polynomial is bounded by its degree. In the hyperfield literature, these extensions are exactly the <em>stringent</em> hyperfields <span class="citation" data-cites="BS">(<a href="#ref-BS" role="doc-biblioref">Bowler and Su 2021</a>)</span>, meaning that <span class="math inline">\(x \boxplus y\)</span> is always either a singleton or contains <span class="math inline">\(0\)</span>.</p>
+<p>In we work with a more general class of algebras called <em>idylls</em>. This is largely for the convenience of being able to talk about polynomial rings as part of the category.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> However, it is also nice to know the broadest natural context in which Baker-Lorscheid multiplicities can be defined. Some notes about factorization algorithms that appear in the literature are presented in .</p>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Multiplication of polynomials over hyperfields also becomes set-valued but hyperrings must have single-valued products.</p></div></div><section id="relative-multiplicities" class="level3" data-number="2.6.1">
+<h3 data-number="2.6.1" class="anchored" data-anchor-id="relative-multiplicities"><span class="header-section-number">2.6.1</span> Relative multiplicities</h3>
+<p>As mentioned already, most common hyperfields are quotients of fields. For instance, we can take a valued field and identify elements which have the same valuation or we can take a real field and identify elements which have the same sign. These identifications give maps to hyperfields like <span class="math inline">\(\T\)</span> and <span class="math inline">\(\S\)</span> and one can ask about <em>relative multiplicities</em>. For example, given a polynomial in <span class="math inline">\(\R\)</span>, we can talk about its image in <span class="math inline">\(\S\)</span> and ask for the multiplicity of <span class="math inline">\((x - 1)\)</span> in <span class="math inline">\(\S[x]\)</span>. This is gives an upper bound on the number of positive roots in <span class="math inline">\(\R[x]\)</span> which is exact if all the roots are real. Likewise, if <span class="math inline">\(K\)</span> is an algebraically-closed valued field, the relative multiplicity of <span class="math inline">\(\gamma \in \T\)</span> is exactly the number of roots in <span class="math inline">\(K[x]\)</span> with valuation <span class="math inline">\(\gamma\)</span>.</p>
+<p>As with the relationship between divisors on curves and those on metric graphs, here we are relating multiplicities in a field with those in a hyperfield.</p>
+</section>
+</section>
+<section id="multivariate-multiplicities" class="level2 page-columns page-full" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="multivariate-multiplicities"><span class="header-section-number">2.7</span> Multivariate multiplicities</h2>
+<p>There are two directions one can go in to generalize multiplicities to multivariate polynomials. The first, is to consider the multiplicity of a linear factor. This is the most direct generalization of the univariate multiplicity and avoids complications like having resultants with some but not all of the signs being determined (<a href="#fig-LW-resultant" class="quarto-xref">Figure&nbsp;<span>2.9</span></a>).</p>
+<p>We also define some multiplicity operators related to the geometric picture. For instance, suppose we are given a polynomial with just the signs. Then the Newton polytope is going to have signs at each lattice point but it won’t have a subdivision we can exploit. But if we do have a subdivision to exploit—or if we can impose one—then there is more we can say. This leads to two similar multiplicity operators (one where we have subdivisions and one where we impose subdivisions).</p>
+<div id="fig-imposed-subdivision" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Gluing together a strip of mixed cells to get a quotient with induced subdivision.">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-imposed-subdivision-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="../figures/intro-imposed-subdivision.svg" class="img-fluid figure-img column-page" style="width:100.0%" alt="Gluing together a strip of mixed cells to get a quotient with induced subdivision.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-imposed-subdivision-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.10: Sign compatible subdivision, quotient with induced subdivision, and associated dual arrangement.
+</figcaption>
+</figure>
+</div>
+<div id="exm-imposed-subdivision" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.5</strong></span> In <a href="#fig-imposed-subdivision" class="quarto-xref">Figure&nbsp;<span>2.10</span></a>, we have a degree <span class="math inline">\(5\)</span> polynomial with given signs. If we want to compute the multiplicity of <span class="math inline">\((x + y + z)\)</span>, we might try to impose a (mixed) subdivision in which we have a triangle with all <span class="math inline">\(+\)</span>’s or all <span class="math inline">\(-\)</span>’s on the vertices. If the mixed subdivision is compatible with the signs, then we can find a quotient by glueing together the strip of mixed cells corresponding to intersections with the tropical line which is dual to our triangle.</p>
+<p>For the standard multiplicity, we just factor out <span class="math inline">\((x + y + z)\)</span> as many times as we can. Here, we also repeatedly factor out <span class="math inline">\((x + y + z)\)</span>, but we keep the subdivision we imposed on the problem. This gives us a lower bound on the hyperfield multiplicity: the maximum number of all <span class="math inline">\(+\)</span> or all <span class="math inline">\(-\)</span> triangles among all sign-compatible mixed subdivisions.</p>
+</div>
+<section id="morphisms-and-multiplicities" class="level3 page-columns page-full" data-number="2.7.1">
+<h3 data-number="2.7.1" class="anchored" data-anchor-id="morphisms-and-multiplicities"><span class="header-section-number">2.7.1</span> Morphisms and multiplicities</h3>
+<p>An important lemma which we exploit numerous times, is that morphisms (of hyperfields) preserve factorizations. For instance, the morphism <span class="math inline">\(\R \to \S\)</span>, or from a valued field to <span class="math inline">\(\T\)</span>. With regards to relative multiplicities, this means that the maximum number of times we can factor out <span class="math inline">\((x - 1) \in \S[x]\)</span> is at least as much as the number of times we can factor out a positive root in <span class="math inline">\(\R[x]\)</span>.</p>
+<p>This lemma can be extended to initial forms which are composed from a morphism of hyperfields and a morphism of polynomial rings (multiplying a polynomial by a unit). These polynomial ring maps are described more categorically in than in , but the conclusion is the same: taking initial forms gives an upper bound on multiplicities, which is exact in the univariate case ().</p>
+<div id="exm-multiplicities" class="theorem example page-columns page-full">
+<p><span class="theorem-title"><strong>Example 2.6</strong></span> Let <span class="math inline">\(a, b, r, s, t\)</span> be positive real numbers and let <span class="math display">\[\begin{align*}
+        f &amp;= 1+ax-bx = 0,\\
+        g &amp;= 1+rx^3-sy^3-tx^3y^3=0.
+\end{align*}\]</span> Since we have a morphism <span class="math inline">\(\R \to \S\)</span>, we know that multiplicities in <span class="math inline">\(\S\)</span> bound the number of positive common roots of <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span>.</p>
+<p>If we take the resultant of <span class="math inline">\(f,g\)</span> and <span class="math inline">\(l \coloneqq 1 + ux + vy\)</span>, we get a polynomial in <span class="math inline">\(u, v\)</span> whose signs are pictured in <a href="#fig-LW-resultant" class="quarto-xref">Figure&nbsp;<span>2.9</span></a>. Then, we set <span class="math inline">\(v = 0\)</span> to get a set of univariate polynomials in <span class="math inline">\(u\)</span>: <span class="math display">\[\begin{equation}
+\label{eq:bottom-row}
+        1 - u + u^2 \pm u^3 + u^4 - u^5 \pm u^6.
+\end{equation}\]</span> This is the bottom row from the picture. We could consider the other edges of the triangle in the picture, but the minimum occurs for the bottom row (the boundary multiplicity).</p>
+<p>Observe that for any choice of signs we make for <span class="math inline">\(u^3\)</span> and <span class="math inline">\(u^6\)</span> in <span class="math inline">\(\eqref{eq:bottom-row}\)</span>, the maximum number of times we can factor out <span class="math inline">\((1 + u)\)</span> is bounded by <span class="math inline">\(3\)</span>. It follows, therefore, that the maximal number of times we can factor out <span class="math inline">\((1 + u + v)\)</span> from any choice of signs for the resultant, is also bounded by <span class="math inline">\(3\)</span>.</p>
+<p>So to summarize:</p>
+<div class="column-body-outset">
+<p><span class="math display">\[\begin{align*}
+        \text{(relative multiplicity} &amp;= \text{maximum number of positive common roots to } f, g) \\
+        &amp;\le \\
+        \text{(hyperfield multiplicity} &amp;= \text{maximum number of times we can factor out } 1 + ux + vy) \\
+        &amp;\le \\
+        \text{(boundary multiplicity} &amp;= \text{maximum number of times we can factor out } 1 + ux) = 3 \\
+\end{align*}\]</span></p>
+</div>
+<p>And in this example, Li and Wang gave a specific choice of <span class="math inline">\(a,b,r,s,t\)</span> where we do have <span class="math inline">\(3\)</span> positive common roots <span class="citation" data-cites="LW">(<a href="#ref-LW" role="doc-biblioref">Li and Wang 1998</a>)</span>. Hence we have equalities above.</p>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Baker-AWS" class="csl-entry" role="listitem">
+Baker, Matthew. 2008. <span>“An Introduction to <span>B</span>erkovich Analytic Spaces and Non-<span>A</span> Rchimedean Potential Theory on Curves.”</span> In <em><span><span class="math inline">\(p\)</span></span>-Adic Geometry</em>, vol. 45. Univ. Lecture Ser. Amer. Math. Soc., Providence, RI. <a href="https://doi.org/10.1090/ulect/045/04">https://doi.org/10.1090/ulect/045/04</a>.
+</div>
+<div id="ref-BL" class="csl-entry" role="listitem">
+Baker, Matthew, and Oliver Lorscheid. 2021. <span>“Descartes’ Rule of Signs, Newton Polygons, and Polynomials over Hyperfields.”</span> <em>Journal of Algebra</em> 569: 416–41. https://doi.org/<a href="https://doi.org/10.1016/j.jalgebra.2020.10.024">https://doi.org/10.1016/j.jalgebra.2020.10.024</a>.
+</div>
+<div id="ref-BPR13" class="csl-entry" role="listitem">
+Baker, Matthew, Sam Payne, and Joseph Rabinoff. 2013. <span>“On the Structure of Non-<span>A</span>rchimedean Analytic Curves.”</span> In <em>Tropical and Non-<span>A</span>rchimedean Geometry</em>, vol. 605. Contemp. Math. Amer. Math. Soc., Providence, RI. <a href="https://doi.org/10.1090/conm/605/12113">https://doi.org/10.1090/conm/605/12113</a>.
+</div>
+<div id="ref-BR" class="csl-entry" role="listitem">
+Baker, Matthew, and Joseph Rabinoff. 2015. <span>“The Skeleton of the <span>J</span>acobian, the <span>J</span>acobian of the Skeleton, and Lifting Meromorphic Functions from Tropical to Algebraic Curves.”</span> <em>Int. Math. Res. Not. IMRN</em> 2015 (16): 7436–72. <a href="https://doi.org/10.1093/imrn/rnu168">https://doi.org/10.1093/imrn/rnu168</a>.
+</div>
+<div id="ref-BS" class="csl-entry" role="listitem">
+Bowler, Nathan, and Ting Su. 2021. <span>“Classification of Doubly Distributive Skew Hyperfields and Stringent Hypergroups.”</span> <em>Journal of Algebra</em> 574: 669–98. https://doi.org/<a href="https://doi.org/10.1016/j.jalgebra.2021.01.031">https://doi.org/10.1016/j.jalgebra.2021.01.031</a>.
+</div>
+<div id="ref-IR" class="csl-entry" role="listitem">
+Itenberg, Ilia, and Marie-Françoise Roy. 1996. <span>“Multivariate <span>D</span>escartes’ Rule.”</span> <em>Beiträge Algebra Geom.</em> 37 (2): 337–46. <a href="http://eudml.org/doc/233019">http://eudml.org/doc/233019</a>.
+</div>
+<div id="ref-JSY" class="csl-entry" role="listitem">
+Jell, Philipp, Claus Scheiderer, and Josephine Yu. 2022. <span>“Real Tropicalization and Analytification of Semialgebraic Sets.”</span> <em>Int. Math. Res. Not. IMRN</em>, no. 2: 928–58. <a href="https://doi.org/10.1093/imrn/rnaa112">https://doi.org/10.1093/imrn/rnaa112</a>.
+</div>
+<div id="ref-JY" class="csl-entry" role="listitem">
+Jensen, Anders, and Josephine Yu. 2016. <span>“Stable Intersections of Tropical Varieties.”</span> <em>J. Algebraic Combin.</em> 43 (1): 101–28. <a href="https://doi.org/10.1007/s10801-015-0627-9">https://doi.org/10.1007/s10801-015-0627-9</a>.
+</div>
+<div id="ref-LW" class="csl-entry" role="listitem">
+Li, T. Y., and Xiaoshen Wang. 1998. <span>“On Multivariate <span>D</span>escartes’ Rule—a Counterexample.”</span> <em>Beiträge Algebra Geom.</em> 39 (1): 1–5. <a href="https://eudml.org/doc/228888">https://eudml.org/doc/228888</a>.
+</div>
+<div id="ref-Payne" class="csl-entry" role="listitem">
+Payne, Sam. 2009. <span>“Analytification Is the Limit of All Tropicalizations.”</span> <em>Math. Res. Lett.</em> 16 (3): 543–56. <a href="https://doi.org/10.4310/MRL.2009.v16.n3.a13">https://doi.org/10.4310/MRL.2009.v16.n3.a13</a>.
+</div>
+<div id="ref-SturmPatchworking" class="csl-entry" role="listitem">
+Sturmfels, Bernd. 1994. <span>“Viro’s Theorem for Complete Intersections.”</span> <em>Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4)</em> 21 (3): 377–86. <a href="http://www.numdam.org/item?id=ASNSP_1994_4_21_3_377_0">http://www.numdam.org/item?id=ASNSP_1994_4_21_3_377_0</a>.
+</div>
+<div id="ref-Vpatchworking" class="csl-entry" role="listitem">
+Viro, O. Ya. 1989. <span>“Real Plane Algebraic Curves: Constructions with Controlled Topology.”</span> <em>Algebra i Analiz</em> 1 (5): 1–73.
+</div>
+</div>
+</section>
+</section>
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      // Describe every link that opens a new tab, including the navigation
+      // links the selector above leaves without an external icon. Dropdown
+      // toggles open their menu instead of following the link.
+      var allLinks = (root || window.document).querySelectorAll('a[href]:not([data-bs-toggle="dropdown"])');
+      for (var j = 0; j < allLinks.length; j++) {
+        if (opensNewContext(allLinks[j])) {
+          describeNewWindow(allLinks[j]);
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../index.html" class="pagination-link" aria-label="Preface">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Preface</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2023, 2026 Sera Gunn</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
