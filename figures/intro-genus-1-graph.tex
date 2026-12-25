@@ -1,0 +1,15 @@
+\documentclass[tikz]{standalone}
+
+\begin{document}
+\begin{tikzpicture}
+    \draw (0, 0) circle (1);
+    \foreach \angle in {0, 120, 240} {
+        \draw (\angle:1) -- (\angle:2) --++ (\angle+60:1);
+        \draw (\angle:2) --++ (\angle-60:1);
+        \filldraw (\angle:1) circle (0.05);
+        \filldraw (\angle:2) circle (0.05);
+        \filldraw (\angle:2)++(\angle+60:1) circle (0.05);
+        \filldraw (\angle:2)++(\angle-60:1) circle (0.05);
+    }
+\end{tikzpicture}
+\end{document}

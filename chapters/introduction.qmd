@@ -8,24 +8,7 @@ A smooth, genus $1$ curve is called an *elliptic curve* and the theory of such c
 A genus $1$ graph, on the other hand, is simpler: consisting of a unique cycle with trees branching off.
 On their face, these two worlds seem quite disparate, but there is in fact a wardrobe connecting them, known as *tropicalization*.
 
-```{=latex}
-\begin{figure}[htbp]
-    \centering
-    \begin{tikzpicture}
-        \draw (0, 0) circle (1);
-        \foreach \angle in {0, 120, 240} {
-            \draw (\angle:1) -- (\angle:2) --++ (\angle+60:1);
-            \draw (\angle:2) --++ (\angle-60:1);
-            \filldraw (\angle:1) circle (0.05);
-            \filldraw (\angle:2) circle (0.05);
-            \filldraw (\angle:2)++(\angle+60:1) circle (0.05);
-            \filldraw (\angle:2)++(\angle-60:1) circle (0.05);
-        }
-    \end{tikzpicture}
-    \caption{A genus $1$ graph.}
-    \label{fig:genus-1-graph}
-\end{figure}
-```
+![A genus $1$ graph.](/figures/intro-genus-1-graph.svg){#fig-genus-1-graph fig-align="center" fig-alt="A genus 1 abstract tropical curve with three trees branching off." width="50%"}
 
 Consider the field $\Q_p$ of $p$-adic numbers. Elements of $\Q_p$ are expressed as Laurent series in $p$, which take the form $z = \sum_{n \ge N} a_n p^n$ for some $N \in \Z$ and $a_n \in \{0,\dots,p-1\}$. Given an element $z$, we define the function $v_p(z) = \min\{n : a_n \neq 0\} \in \Z$ and call it the $p$-adic valuation, an instance of a *non-Archimedean valuation*. If $z \in \Q \subset \Q_p$, then $v_p(z) = k$ if we can write $z = p^k \frac ab$ with $p \nmid ab$. The valuation $v_p$ (more generally: every non-Archimedean valuation) satisfies the following properties:
 
@@ -43,7 +26,7 @@ $$\begin{equation}
     \Trop(X) = \overline{\{(v_p(x_1), \dots, v_p(x_n)) : (x_1,\dots,x_n) \in X(\overline{\Q_p})\}}.
 \end{equation}$$
 
-::: example
+::: {#exm-tropical-line-algebra}
 Take the curve defined by $x + y = 1$. The properties above imply that the minimum of $v_p(x), v_p(y), v_p(-1) = 0$ occurs at least twice because if the minimum were unique then $v_p(x + y - 1) = \min\{v_p(x), v_p(y), v_p(-1)\} \neq v_p(0)$ implies $x + y - 1 \neq 0$. The set of points in $\R^2$ where the minimum of $x, y, 0$ occurs at least twice is called a *tropical line* (`\autoref{fig:tropical-line}`{=latex}).
 :::
 
@@ -294,7 +277,7 @@ To $X$, we associate an analytic space called the *Berkovich space*, $\Xan$. Thi
 \end{figure}
 ```
 
-::: example
+::: {#exm-berkovich-line}
 Given an algebraically closed, non-Archimedean field $(K, |\cdot|)$, we describe the Berkovich space $\A^{1,\an}_K$. For the scheme $\A^1_K$, we are looking for seminorms on $K(T)$ which extend $|\cdot|$.
 
 There are a few types of seminorms which we can readily identify. First, for every closed point $x \in K$, we have the seminorm $|f|_x = |f(x)|$.
@@ -309,8 +292,8 @@ We visualize $\A^{1,\an}$ by choosing some disc, commonly the Gauss point $\zeta
 
 As alluded to, the centre of the picture could be any Type II point. This is because a genus $0$ graph doesn't have a unique minimal skeleton in the same way that a genus $1$ graph has a circle as its minimal skeleton.
 
-::: example
-Suppose $X$ is an elliptic curve such that $\X_{\F_p}$ is a nodal cubic, $C$. The skeleton of $X$ has a single vertex corresponding to $C$ plus a loop of some length. The whole Berkovich space looks like `\autoref{fig:genus-1-graph}`{=latex} except at each point in the skeleton, there is branching like that in `\autoref{fig:berkovich-line}`{=latex}. On the other hand, if we only take some branches, we can end up with a picture like in `\autoref{fig:elliptic-tropicalization}`{=latex}.
+::: {#exm-tate-curve}
+Suppose $X$ is an elliptic curve such that $\X_{\F_p}$ is a nodal cubic, $C$. The skeleton of $X$ has a single vertex corresponding to $C$ plus a loop of some length. The whole Berkovich space looks like @fig-genus-1-graph except at each point in the skeleton, there is branching like that in `\autoref{fig:berkovich-line}`{=latex}. On the other hand, if we only take some branches, we can end up with a picture like in `\autoref{fig:elliptic-tropicalization}`{=latex}.
 :::
 
 ### Faithful and fully-faithful tropicalization
@@ -331,7 +314,7 @@ A related question to divisors is that of multiplicities. Given a polynomial in 
 
 Over $\C$, a polynomial $a_0 + a_1x + \cdots + a_nx^n$ will factor into a product of linear forms: $a_n(x - \lambda_1)^{\nu_1} \cdots (x - \lambda_k)^{\nu_k}$. In tropical (min/plus) arithmetic, this factorization looks like $\min\{A_i + ix\} = \sum \nu_i\min\{x, \Lambda_i\}$ (as functions). Combinatorially, the multiplicities $\nu_i$ are the horizontal lengths of the edges of slope $-\Lambda_i$ in the extended Newton polygon.
 
-::: example
+::: {#exm-tropical-multiplicities}
 One can verify (e.g. graphically) that $\min\{3x, x + 2, 4\} = 2\min\{x,1\} + \min\{x,2\}$. The extended Newton polygon is drawn in `\autoref{fig:factorization-example}`{=latex}.
 :::
 
@@ -537,7 +520,7 @@ We also define some multiplicity operators related to the geometric picture. For
 \end{figure}
 ```
 
-::: example
+::: {#exm-imposed-subdivision}
 In `\autoref{fig:imposed-subdivision}`{=latex}, we have a degree $5$ polynomial with given signs. If we want to compute the multiplicity of $(x + y + z)$, we might try to impose a (mixed) subdivision in which we have a triangle with all $+$'s or all $-$'s on the vertices. If the mixed subdivision is compatible with the signs, then we can find a quotient by glueing together the strip of mixed cells corresponding to intersections with the tropical line which is dual to our triangle.
 
 For the standard multiplicity, we just factor out $(x + y + z)$ as many times as we can. Here, we also repeatedly factor out $(x + y + z)$, but we keep the subdivision we imposed on the problem. This gives us a lower bound on the hyperfield multiplicity: the maximum number of all $+$ or all $-$ triangles among all sign-compatible mixed subdivisions.
@@ -549,7 +532,7 @@ An important lemma which we exploit numerous times, is that morphisms (of hyperf
 
 This lemma can be extended to initial forms which are composed from a morphism of hyperfields and a morphism of polynomial rings (multiplying a polynomial by a unit). These polynomial ring maps are described more categorically in `\autoref{ch:ble}`{=latex} than in `\autoref{ch:tsr}`{=latex}, but the conclusion is the same: taking initial forms gives an upper bound on multiplicities, which is exact in the univariate case (`\autoref{ch:ble}`{=latex}).
 
-::: example
+::: {#exm-multiplicities}
 Let $a, b, r, s, t$ be positive real numbers and let
 $$\begin{align*}
         f &= 1+ax-bx = 0,\\

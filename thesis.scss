@@ -1,7 +1,7 @@
 /*-- scss:defaults --*/
 $primary: #550088;
 $secondary: #bb0044;
-$main-font-color: #333;
+$main-font-color: #222;
 $quote-font-color: #666;
 
 /*-- scss:rules --*/
@@ -48,5 +48,9 @@ body {
 }
 
 div.column-margin div[id^="fn"] :is(p, sup) {
+    color: $quote-font-color;
+}
+
+figcaption {
     color: $quote-font-color;
 }
