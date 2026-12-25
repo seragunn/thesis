@@ -1,0 +1,87 @@
+\usepackage[utf8]{inputenc}
+\usepackage{mathtools}
+  \mathtoolsset{centercolon}
+\usepackage{mathrsfs}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{scalerel}
+\usepackage{bm}
+\usepackage{thmtools, thm-restate}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing,arrows.meta,arrows}
+\usetikzlibrary[matrix]
+\usetikzlibrary[calc]
+\usetikzlibrary[tikzmark]
+\usepackage{pgfplots} \pgfplotsset{compat=1.18}
+\usepackage{tikz-cd}
+\usepackage{tikz-3dplot}
+\usepackage{asymptote}
+\usepackage{enumitem}
+\usepackage{calc}
+\usepackage{microtype}
+% \usepackage{mlmodern}
+
+\definecolor{asypurple}{HTML}{8000FF}
+
+% Theorems
+\theoremstyle{plain}
+  \declaretheorem[numberwithin=section]{theorem}
+  \declaretheorem[name={Theorem},numberwithin=chapter]{maintheorem}
+    \renewcommand{\themaintheorem}{\arabic{chapter}.\Alph{maintheorem}}
+  \declaretheorem[name={Corollary},sibling=maintheorem]{maincorollary}
+  \declaretheorem[numbered=no,name={Theorem}]{theorem*}
+  \declaretheorem[sibling=theorem]{proposition}
+  \declaretheorem[sibling=theorem]{lemma}
+  \declaretheorem[sibling=theorem]{corollary}
+  \declaretheorem[name=Corollary,numbered=no]{corollary*}
+  \declaretheorem[numbered=no]{question}
+  \declaretheorem[sibling=theorem]{remark}
+  \declaretheorem[numbered=no]{convention}
+  \declaretheorem{claim}
+\theoremstyle{definition}
+  \declaretheorem[sibling=theorem]{definition}
+  \declaretheorem[sibling=theorem, qed=$\diamondsuit$]{example}
+\theoremstyle{remark}
+  \declaretheorem[numbered=no]{note}
+
+% New commands
+\newcommand{\vf}{\varphi}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+
+\newcommand{\A}{\mathbf{A}}
+\newcommand{\B}{\mathbf{B}}
+\newcommand{\C}{\mathbf{C}}
+\newcommand{\F}{\mathbf{F}}
+\newcommand{\G}{\mathbf{G}}
+\newcommand{\K}{\mathbf{K}}
+\newcommand{\N}{\mathbf{N}}
+\renewcommand{\P}{\mathbf{P}}
+\newcommand{\Q}{\mathbf{Q}}
+\newcommand{\R}{\mathbf{R}}
+\renewcommand{\S}{\mathbf{S}}
+\newcommand{\T}{\mathbf{T}}
+\newcommand{\Z}{\mathbf{Z}}
+
+\newcommand{\X}{\mathfrak{X}}
+
+% https://tex.stackexchange.com/a/21057/136270
+\makeatletter
+\def\setChapterprefix#1{\gdef\@Prefix{#1}}
+\setChapterprefix{}
+\renewcommand*\l@chapter[2]{%
+  \ifnum \c@tocdepth >\m@ne
+    \addpenalty{-\@highpenalty}%
+    \vskip 1.0em \@plus\p@
+    \setlength\@tempdima{1.5em}%
+    \begingroup
+      \parindent \z@ \rightskip \@pnumwidth
+      \parfillskip -\@pnumwidth
+      \leavevmode \bfseries
+      \advance\leftskip\@tempdima
+      \hskip -\leftskip
+      \@Prefix 
+      #1\nobreak\hfil \nobreak\hb@xt@\@pnumwidth{\hss #2}\par
+      \penalty\@highpenalty
+    \endgroup
+  \fi}
+\makeatother

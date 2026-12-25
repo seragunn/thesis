@@ -1,0 +1,42 @@
+\newcommand{\maxtropline}[3]{%
+    \filldraw (#1, #2) circle (0.03);
+    \draw (0, #2) -| (#1, 0);
+    \draw (#1, #2) -- ($(0,#3)!(#1, #2)!(#3,0)$); %draw until the line x + y = #3
+}
+\newcommand{\maxtroplinecolor}[4]{%
+    \filldraw (#1, #2) [#4] circle (0.03);
+    \draw (0, #2) [#4] -| (#1, 0);
+    \draw (#1, #2) [#4] -- ($(0,#3)!(#1, #2)!(#3,0)$); %draw until the line x + y = #3
+}
+
+%%% New Commands %%%
+\newcommand{\PF}{{\mathrm{PF}}}
+\newcommand{\ST}{\mathbf{ST}}
+\newcommand{\tD}{\tilde{\Delta}}
+\newcommand{\initial}{\mathrm{in}}
+
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\tcF}{\widetilde{\mathcal{F}}}
+\newcommand{\tcL}{\widetilde{\mathcal{L}}}
+
+\newcommand{\andreas}[1]{{\color{blue}[Andreas: #1]}}
+\newcommand{\sera}[1]{{\color{red}[Sera #1]}}
+
+%%% Operators %%%
+\newcommand{\sgn}{{\mathrm{sgn}}}
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\bmult}{\partial-mult}
+\DeclareMathOperator{\gmult}{gmult}
+\DeclareMathOperator{\pmult}{\epsilon-mult}
+\newcommand{\sN}{{\epsilon\text{-}N}}
+\DeclareMathOperator{\res}{res}
+\newcommand{\result}[1]{R_{ #1}}
+\DeclareMathOperator{\val}{val}
+\newcommand{\angular}{{\mathrm{ac}}}
+\newcommand{\vangular}{{\nu_\mathrm{ac}}}
+\newcommand{\vsign}{{\nu_\sgn}}
+\newcommand{\Newt}{{\mathrm{Newt}}}
+
+
+\newcommand{\mc}[1]{\mathcal{#1}}

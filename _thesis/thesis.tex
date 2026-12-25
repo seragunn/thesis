@@ -1,0 +1,45 @@
+\documentclass[12pt,twoside]{gatechthesis}
+
+% preamble
+\input{preambles/common}
+\input{preambles/fft}
+\input{preambles/ble}
+\input{preambles/tsr}
+
+\addbibresource{references.bib}
+
+\title{Divisors and multiplicities under tropical and signed shadows}
+\author{Sera Gunn}
+\approvaldate{June 20, 2023}
+\school{School of Mathematics}
+
+% \includeonly{chapters/introduction}
+
+\begin{document}
+
+\makeTitlePage{August}{2023}
+\include{approvalPage}
+\makeEpigraph{\ldots allowing a little more time for things to go wrong might in fact have been a better idea. I'd just been completely certain that if they'd gone more wrong than that, we'd all be dead anyway.}{Naomi Novik, A Deadly Education}
+\makeDedication{For my friends}
+
+\begin{frontmatter}
+    \include{acknowledgments}
+    \makeTOC
+    \makeListOfTables
+    \makeListOfFigures
+    \include{summary}
+\end{frontmatter}
+
+\begin{thesisbody}
+    \include{chapters/introduction}
+    \part{Divisors on Metric Graphs}
+    \include{chapters/fully-faithful-tropicalization}
+    \part{Multiplicities over Hyperfields}
+    \include{chapters/BL-extensions}
+    \include{chapters/multivariate-multiplicities}
+    \include{chapters/appendix}
+    \emergencystretch=3em
+    \makeBibliography
+\end{thesisbody}
+
+\end{document}
