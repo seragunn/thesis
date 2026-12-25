@@ -7,10 +7,12 @@ book:
   date: "June 20, 2023"
   chapters:
     - index.qmd
+    - chapters/introduction.qmd
   page-footer:
     left: "© 2023, 2026 Sera Gunn"
 
 format:
   html:
     theme: flatly
+    reference-location: margin
 
