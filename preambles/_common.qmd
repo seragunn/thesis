@@ -1,0 +1,22 @@
+:::: {.content-visible when-format="html"}
+::: {style="display: none;" aria-hidden="true"}
+$$
+\newcommand{\vf}{\varphi}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\A}{\mathbf{A}}
+\newcommand{\B}{\mathbf{B}}
+\newcommand{\C}{\mathbf{C}}
+\newcommand{\F}{\mathbf{F}}
+\newcommand{\G}{\mathbf{G}}
+\newcommand{\K}{\mathbf{K}}
+\newcommand{\N}{\mathbf{N}}
+\renewcommand{\P}{\mathbf{P}}
+\newcommand{\Q}{\mathbf{Q}}
+\newcommand{\R}{\mathbf{R}}
+\renewcommand{\S}{\mathbf{S}}
+\newcommand{\T}{\mathbf{T}}
+\newcommand{\Z}{\mathbf{Z}}
+\newcommand{\X}{\mathfrak{X}}
+$$
+:::
+::::
