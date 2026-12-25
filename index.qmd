@@ -1,12 +1,22 @@
 ---
-title: Divisors and multiplicities under tropical and signed shadows
+title: Preface
 authors:
-  - name: Norah Jones
-    affiliation: The University
-    roles: writing
+  - name: Sera Gunn
+    affiliation:
+      - School of Mathematics, Georgia Institute of Technology (PhD)
+      - Department of Mathematics, College of Staten Island, CUNY (Current)
     corresponding: true
-bibliography: references.bib
+    url: https://seragunn.github.io/
+    email: sera.gunn@csi.cuny.edu
 ---
 
-## Section
-This is a simple placeholder for the manuscript's main document [@knuth84].
+{{< epigraph "... allowing a little more time for things to go wrong might in fact have been a better idea. I'd just been completely certain that if they'd gone more wrong than that, we'd all be dead anyway." source="Naomi Novik, A Deadly Education" >}}
+
+# Preface
+
+My PhD thesis translated from the original LaTeX source into Quarto. The content here is the intellectual property of myself and/or my coauthors.
+The translation project is to achieve a couple goals:
+
+1. To make the content accessible to a wider audience, in particular to meet organizational requirements for Web Content Accessibility Guidelines (WCAG).
+2. To make the content easier to read, navigate and access for everyone.
+3. To test and develop my skills in technical writing and publishing.

@@ -1,21 +1,16 @@
 project:
-  type: manuscript
+  type: book
 
-manuscript:
-  article: index.qmd
+book:
+  title: "Divisors and multiplicities under tropical and signed shadows"
+  author: "Sera Gunn"
+  date: "June 20, 2023"
+  chapters:
+    - index.qmd
+  page-footer:
+    left: "© 2023, 2026 Sera Gunn"
 
 format:
   html:
-    comments:
-      hypothesis: true
-  docx: default
-  jats: default
-
-  # (other formats)
-  # pdf: default
-
-execute:
-  freeze: true
-
-
+    theme: flatly
 
