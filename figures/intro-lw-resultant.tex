@@ -1,0 +1,33 @@
+\documentclass{standalone}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{calc,matrix}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\newcommand{\A}{\mathbf{A}}
+\renewcommand{\P}{\mathbf{P}}
+\newcommand{\maxtropline}[3]{%
+    \filldraw (#1, #2) circle (0.03);
+    \draw (0, #2) -| (#1, 0);
+    \draw (#1, #2) -- ($(0,#3)!(#1, #2)!(#3,0)$); %draw until the line x + y = #3
+}
+\newcommand{\maxtroplinecolor}[4]{%
+    \filldraw (#1, #2) [#4] circle (0.03);
+    \draw (0, #2) [#4] -| (#1, 0);
+    \draw (#1, #2) [#4] -- ($(0,#3)!(#1, #2)!(#3,0)$); %draw until the line x + y = #3
+}
+
+
+\begin{document}
+    \begin{tikzpicture}
+        \matrix[matrix of math nodes]{
+        * &   &   &   &   &   &   \\
+        + & * &   &   &   &   &   \\
+        + & + & * &   &   &   &   \\
+        * & * & * & * &   &   &   \\
+        + & * & + & * & * &   &   \\
+        + & - & * & * & - & * &   \\
+        + & - & + & * & + & - & * \\
+        };
+    \end{tikzpicture}
+\end{document}

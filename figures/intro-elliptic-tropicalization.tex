@@ -1,0 +1,51 @@
+\documentclass{standalone}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{calc,matrix}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\newcommand{\A}{\mathbf{A}}
+\renewcommand{\P}{\mathbf{P}}
+\newcommand{\maxtropline}[3]{%
+    \filldraw (#1, #2) circle (0.03);
+    \draw (0, #2) -| (#1, 0);
+    \draw (#1, #2) -- ($(0,#3)!(#1, #2)!(#3,0)$); %draw until the line x + y = #3
+}
+\newcommand{\maxtroplinecolor}[4]{%
+    \filldraw (#1, #2) [#4] circle (0.03);
+    \draw (0, #2) [#4] -| (#1, 0);
+    \draw (#1, #2) [#4] -- ($(0,#3)!(#1, #2)!(#3,0)$); %draw until the line x + y = #3
+}
+
+
+\begin{document}
+    \begin{tikzpicture}
+        \draw (0, 0) circle (1);
+        \foreach \angle in {0, 120, 240} {
+            \draw (\angle:1) -- (\angle:2) --++ (\angle+60:1);
+            \draw (\angle:2) --++ (\angle-60:1);
+            \filldraw (\angle:1) circle (0.05);
+            \filldraw (\angle:2) circle (0.05);
+            \filldraw (\angle:2)++(\angle+60:1) circle (0.05);
+            \filldraw (\angle:2)++(\angle-60:1) circle (0.05);
+        }
+        \foreach \angle in {60, 180, 300} {
+            \draw (\angle:1) -- (\angle:3);
+            \filldraw (\angle:1) circle (0.05);
+            \filldraw (\angle:3) circle (0.05);
+        }
+        \draw (3.5, 0) node {$\xrightarrow{F_x, F_y}$};
+    \begin{scope}[xshift=6cm, yshift=-1cm]
+        \draw (0,0) -- (1,0) -- (2,1) -- (2,2) -- (1,2) -- (0,1) -- cycle;
+        \draw (0,0) -- (-2,-2);
+        \draw (0,1) -- (-1,1);
+        \draw (-2,0) -- (-1,1) -- (-1,4);
+        \draw (1,0) -- (1,-1);
+        \draw (0,-2) -- (1,-1) -- (4,-1);
+        \draw (2,1) -- (4,1);
+        \draw (1,2) -- (1,4);
+        \draw (2,2) -- (3,3);
+        \draw (3,4) |- (4,3);
+    \end{scope}
+    \end{tikzpicture}
+\end{document}

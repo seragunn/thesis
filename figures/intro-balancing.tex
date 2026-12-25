@@ -1,0 +1,36 @@
+\documentclass{standalone}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{calc,matrix}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\newcommand{\A}{\mathbf{A}}
+\renewcommand{\P}{\mathbf{P}}
+\newcommand{\maxtropline}[3]{%
+    \filldraw (#1, #2) circle (0.03);
+    \draw (0, #2) -| (#1, 0);
+    \draw (#1, #2) -- ($(0,#3)!(#1, #2)!(#3,0)$); %draw until the line x + y = #3
+}
+\newcommand{\maxtroplinecolor}[4]{%
+    \filldraw (#1, #2) [#4] circle (0.03);
+    \draw (0, #2) [#4] -| (#1, 0);
+    \draw (#1, #2) [#4] -- ($(0,#3)!(#1, #2)!(#3,0)$); %draw until the line x + y = #3
+}
+
+
+\begin{document}
+        \begin{tikzpicture}
+            \draw (0,0) -- (4,0) -- (0,2) -- cycle;
+            \foreach \y in {0, 1, 2} {
+                \foreach \x [parse=true] in {0, ..., 4 - 2*\y} {
+                    \filldraw (\x, \y) circle (0.05);
+                }
+            }
+        \end{tikzpicture}
+        \qquad
+        \begin{tikzpicture}
+            \draw (0,0) -- (0,1) node[midway, left] {$4$};
+            \draw (0,0) -- (1,0) node[midway, above] {$2$};
+            \draw (0,0) -- (-1,-2) node[midway, above left] {$2$};
+        \end{tikzpicture}
+\end{document}

@@ -1,0 +1,84 @@
+\documentclass{standalone}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{calc,matrix}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\newcommand{\A}{\mathbf{A}}
+\renewcommand{\P}{\mathbf{P}}
+\newcommand{\maxtropline}[3]{%
+    \filldraw (#1, #2) circle (0.03);
+    \draw (0, #2) -| (#1, 0);
+    \draw (#1, #2) -- ($(0,#3)!(#1, #2)!(#3,0)$); %draw until the line x + y = #3
+}
+\newcommand{\maxtroplinecolor}[4]{%
+    \filldraw (#1, #2) [#4] circle (0.03);
+    \draw (0, #2) [#4] -| (#1, 0);
+    \draw (#1, #2) [#4] -- ($(0,#3)!(#1, #2)!(#3,0)$); %draw until the line x + y = #3
+}
+
+
+\begin{document}
+    \begin{tikzpicture}[scale=1.4]
+        \filldraw [fill=red!60!blue!30] (1,1) -- +(1,0) -- +(0,1) -- cycle;
+        \filldraw [fill=red!40!blue!20] (1,0) -| +(1,1) -| cycle;
+        \filldraw [fill=red!40!blue!20] (0,2) -- +(1,-1) -- +(1,0) -- +(0,1) -- cycle;
+        \filldraw [fill=red!40!blue!20] (2,2) -- +(1,-1) -- +(1,0) -- +(0,1) -- cycle;
+        \filldraw [fill=red!40!blue!20] (2,1) -- +(-1,1) -- +(0,1) -- +(1,0) -- cycle;
+    
+        \draw (0,1) -| (1,0);
+        \draw (0,2) -- +(1,-1);
+        \draw (0,4) -- +(1,-1);
+        \draw (4,0) -- +(0,1);
+        \draw (1,4) |- +(1,-1);
+        \draw (3,2) |- +(1,-1);
+        \draw (2,1) -| +(1,-1);
+        \draw (1,2) -- +(0,1);
+    
+        \foreach \x in {0,...,5} {
+            \foreach \y [parse=true] in {0,...,5 - \x}{
+                \filldraw (\x, \y) circle (0.03);
+            }
+        }
+
+        \foreach \x/\y in {0/0, 0/4, 0/5, 1/1, 1/2, 2/1, 2/2, 3/1, 4/0, 5/0} {
+            \draw (\x, \y) node[above right, color=blue] {$+$};
+        }
+
+        \foreach \x/\y in {0/1, 0/2, 0/3, 1/0, 1/3, 1/4, 2/0, 2/3, 3/0, 3/2, 4/1} {
+            \draw (\x, \y) node[above right, color=blue] {$-$};
+        }
+    
+        \draw [line width=1.5] (0,0) -- (0, 5) -- (5, 0) -- cycle;
+    \end{tikzpicture}
+    \begin{tikzpicture}[scale=1.4]   
+        \draw (0,1) -| (1,0);
+        \draw (1,1) -| (2,0);
+        \draw (2,1) -| (3,0);
+        \draw (0,2) -- (1,1) -- (1,3);
+        \draw (0,3) -- (1,2) -- (2,2) -- (2,1);
+    
+        \foreach \x in {0,...,4} {
+            \foreach \y [parse=true] in {0,...,4 - \x}{
+                \filldraw (\x, \y) circle (0.03);
+            }
+        }
+
+        \foreach \x/\y in {0/0, 0/3, 0/4, 1/1, 2/1, 3/0, 4/0} {
+            \draw (\x, \y) node[above right, color=blue] {$+$};
+        }
+
+        \foreach \x/\y in {0/1, 0/2, 1/0, 1/2, 1/3, 2/0, 2/2, 3/1} {
+            \draw (\x, \y) node[above right, color=blue] {$-$};
+        }
+    
+        \draw [line width=1.5] (0,0) -- (0, 4) -- (4, 0) -- cycle;
+    \end{tikzpicture}
+    \begin{tikzpicture}[scale=2]
+        \maxtropline{0.5}{1}{6}
+        \maxtroplinecolor{1.9}{1.3}{6}{red!70!blue!80}
+        \maxtropline{2.2}{2.2}{6}
+        \maxtropline{3}{1.8}{6}
+        \maxtropline{4}{0.5}{6}
+    \end{tikzpicture}
+\end{document}

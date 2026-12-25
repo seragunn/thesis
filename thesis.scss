@@ -4,6 +4,8 @@ $secondary: #bb0044;
 $main-font-color: #222;
 $quote-font-color: #666;
 
+$asypurple: #8000FF;
+
 /*-- scss:rules --*/
 @import url('https://fonts.googleapis.com/css2?family=Homemade+Apple');
 
@@ -16,6 +18,10 @@ $quote-font-color: #666;
         top: 0.3rem;
         bottom: 0.3rem;
     }
+}
+
+.asypurple {
+    color: $asypurple;
 }
 
 .w-50 {
