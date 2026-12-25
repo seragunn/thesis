@@ -3,28 +3,21 @@
 export function init() {
   window.addEventListener("pageshow", (_event) => {
     function getTabSettings() {
-      try {
-        const data = localStorage.getItem("quarto-persistent-tabsets-data");
-        if (!data) {
-          localStorage.setItem("quarto-persistent-tabsets-data", "{}");
-          return {};
-        }
-        return JSON.parse(data);
-      } catch (e) {
-        // The browser blocks site storage: there is no saved state.
+      const data = localStorage.getItem("quarto-persistent-tabsets-data");
+      if (!data) {
+        localStorage.setItem("quarto-persistent-tabsets-data", "{}");
         return {};
+      }
+      if (data) {
+        return JSON.parse(data);
       }
     }
 
     function setTabSettings(data) {
-      try {
-        localStorage.setItem(
-          "quarto-persistent-tabsets-data",
-          JSON.stringify(data)
-        );
-      } catch (e) {
-        // The browser blocks site storage: the choice lasts for this page view only.
-      }
+      localStorage.setItem(
+        "quarto-persistent-tabsets-data",
+        JSON.stringify(data)
+      );
     }
 
     function setTabState(groupName, groupValue) {
