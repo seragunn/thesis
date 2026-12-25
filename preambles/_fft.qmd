@@ -1,0 +1,24 @@
+<script>
+window.MathJax = window.MathJax || {};
+window.MathJax.tex = window.MathJax.tex || {};
+window.MathJax.tex.macros = {
+  ...window.MathJax.tex.macros,
+  mb: '\\mathbf',
+  ms: '\\mathscr',
+  wt: '\\widetilde',
+  Xan: 'X^{\\rm an}',
+  Proj: '\\mathbf{P}',
+  circled: ['\\enclose{circle}{#1}', 1],
+  lcm: '\\operatorname{lcm}',
+  divisor: '\\operatorname{div}',
+  Div: '\\operatorname{Div}',
+  Prin: '\\operatorname{Prin}',
+  dist: '\\operatorname{d}',
+  Spec: '\\operatorname{Spec}',
+  Trop: '\\operatorname{Trop}',
+  trop: '\\operatorname{trop}',
+  an: '\\operatorname{an}',
+  Log: '\\operatorname{Log}',
+  TT: '\\operatorname{\\mathbf{T}}'
+};
+</script>

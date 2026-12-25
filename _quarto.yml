@@ -13,6 +13,12 @@ book:
 
 format:
   html:
-    theme: flatly
+    include-in-header:
+      - preambles/_common.qmd
+      - preambles/_ble.qmd
+      - preambles/_fft.qmd
+      - preambles/_tsr.qmd
+    theme:
+      - flatly
+      - thesis.scss
     reference-location: margin
-

@@ -1,0 +1,31 @@
+<script>
+window.MathJax = window.MathJax || {};
+window.MathJax.tex = window.MathJax.tex || {};
+window.MathJax.tex.macros = {
+  ...window.MathJax.tex.macros,
+  PF: '{\\mathrm{PF}}',
+  ST: '\\mathbf{ST}',
+  tD: '\\tilde{\\Delta}',
+  initial: '\\mathrm{in}',
+  cF: '\\mathcal{F}',
+  cL: '\\mathcal{L}',
+  tcF: '\\widetilde{\\mathcal{F}}',
+  tcL: '\\widetilde{\\mathcal{L}}',
+  andreas: ['{\\color{blue}[Andreas: #1]}', 1],
+  sera: ['{\\color{red}[Sera #1]}', 1],
+  sgn: '{\\mathrm{sgn}}',
+  cone: '\\operatorname{cone}',
+  bmult: '\\operatorname{\\partial-mult}',
+  gmult: '\\operatorname{gmult}',
+  pmult: '\\operatorname{\\epsilon-mult}',
+  sN: '{\\epsilon\\text{-}N}',
+  res: '\\operatorname{res}',
+  result: ['R_{#1}', 1],
+  val: '\\operatorname{val}',
+  angular: '{\\mathrm{ac}}',
+  vangular: '{\\nu_\\mathrm{ac}}',
+  vsign: '{\\nu_\\sgn}',
+  Newt: '{\\mathrm{Newt}}',
+  mc: ['\\mathcal{#1}', 1]
+};
+</script>

@@ -1,0 +1,40 @@
+<script>
+window.MathJax = window.MathJax || {};
+window.MathJax.tex = window.MathJax.tex || {};
+window.MathJax.tex.macros = {
+      ...window.MathJax.tex.macros,
+      idyll: '\\mathrm{idyll}',
+      oblpr: '\\mathrm{oblpr}',
+      kalg: '{k^{\\rm alg}}',
+      OC: '\\mathcal{O}_{C}',
+      OGR: '\\mathcal{O}_{\\G[[t^\\R]]}',
+      OKR: '\\mathcal{O}_{k[[t^\\R]]}',
+      ORR: '\\mathcal{O}_{\\R[[t^\\R]]}',
+      OTH: '\\mathcal{O}_{\\T(H)}',
+      OTR: '\\mathcal{O}_{\\TR}',
+      TR: '{\\mathbf{T}\\!\\!\\mathbf{R}}',
+      TP: '{\\mathbf{T}\\!\\!\\mathbf{P}}',
+      TC: '{\\mathbf{T}\\!\\mathbf{C}}',
+      PS: ['\\{\\!\\{ #1 \\}\\!\\}', 1],
+      LS: ['(\\!( #1 )\\!)', 1],
+      leadcoef: ['\\left. #1 \\right|_{t = 0}', 1],
+      lex: '\\le_{\\rm lex}',
+      claimqed: '\\quad\\diamondsuit',
+      eq: '\\operatorname{eq}',
+      ev: '\\operatorname{ev}',
+      Ext: '\\operatorname{Ext}',
+      fr: '\\operatorname{Frac}',
+      im: '\\operatorname{im}',
+      In: '\\operatorname{in}',
+      lc: '\\operatorname{lc}',
+      LCH: '\\operatorname{LCH}',
+      len: '\\operatorname{length}',
+      mult: '\\operatorname{mult}',
+      newt: '\\operatorname{Newt}',
+      sign: '{\\mathrm{sign}}',
+      slope: '\\operatorname{slope}',
+      supp: '\\operatorname{supp}',
+      conv: '\\operatorname*{conv}',
+      bigboxplus: ['\\operatorname*{\\mmlToken{mo}[movablelimits="true",class="mjx-bigboxplus"]{⊞}}', 0]
+};
+</script>
