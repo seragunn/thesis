@@ -56,6 +56,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../chapters/fully-faithful-tropicalization.html" rel="next">
 <link href="../index.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -67,7 +68,7 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f5c21f37f38f76a358dfe3ffd0b33acb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-10eb73ec0ddfa96193232d46b74fa5c3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -296,6 +297,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/fully-faithful-tropicalization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Construction of fully faithful tropicalizations for curves in ambient dimension 3</span></span></a>
+  </div>
+</li>
     </ul>
     </div>
 </nav>
@@ -365,7 +372,7 @@ window.Quarto = {
 
 
 <p>A smooth, genus <span class="math inline">\(1\)</span> curve is called an <em>elliptic curve</em> and the theory of such curves is extensive, having connections to Diophantine equations, modular forms, cryptography and more. A genus <span class="math inline">\(1\)</span> graph, on the other hand, is simpler: consisting of a unique cycle with trees branching off. On their face, these two worlds seem quite disparate, but there is in fact a wardrobe connecting them, known as <em>tropicalization</em>.</p>
-<div id="fig-genus-1-graph" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="A genus 1 abstract tropical curve with three trees branching off.">
+<div id="fig-genus-1-graph" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A genus 1 abstract tropical curve with three trees branching off." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-genus-1-graph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../figures/intro-genus-1-graph.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:50.0%" alt="A genus 1 abstract tropical curve with three trees branching off.">
@@ -389,7 +396,7 @@ Figure&nbsp;2.1: A genus <span class="math inline">\(1\)</span> graph.
 <div id="exm-tropical-line-algebra" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2.1</strong></span> Take the curve defined by <span class="math inline">\(x + y = 1\)</span>. The properties above imply that the minimum of <span class="math inline">\(v_p(x), v_p(y), v_p(-1) = 0\)</span> occurs at least twice because if the minimum were unique then <span class="math inline">\(v_p(x + y - 1) = \min\{v_p(x), v_p(y), v_p(-1)\} \neq v_p(0)\)</span> implies <span class="math inline">\(x + y - 1 \neq 0\)</span>. The set of points in <span class="math inline">\(\R^2\)</span> where the minimum of <span class="math inline">\(x, y, 0\)</span> occurs at least twice is called a <em>tropical line</em> (<a href="#fig-tropical-line" class="quarto-xref">Figure&nbsp;<span>2.2</span></a>).</p>
 </div>
-<div id="fig-tropical-line" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="The tropical line in consisting of three rays meeting at the origin.">
+<div id="fig-tropical-line" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The tropical line in consisting of three rays meeting at the origin." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-tropical-line-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../figures/intro-tropical-line.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:50.0%" alt="The tropical line in consisting of three rays meeting at the origin.">
@@ -420,7 +427,7 @@ Figure&nbsp;2.3: Extended Newton polytope, <span class="asypurple">Newton comple
 </figure>
 </div>
 <p>Tropical curves also have a balancing condition. For each cell <span class="math inline">\(\sigma\)</span> in the Newton complex, consider the minimal integer normal vector <span class="math inline">\(v_e\)</span> to each edge <span class="math inline">\(e\)</span> of <span class="math inline">\(\sigma\)</span>. Give this a weight <span class="math inline">\(w_e\)</span> which is the index of the minimal integer vector in <span class="math inline">\(e\)</span> (the number of times <span class="math inline">\(e\)</span> is a multiple of its minimal integer vector). Then <span class="math inline">\(\sum_{e \in \sigma} w_e v_e = 0\)</span>, which we can see because if we stack the vectors <span class="math inline">\(w_e v_e\)</span> from tip to tail, we get a rotation of <span class="math inline">\(\sigma\)</span>, which is a closed loop (<a href="#fig-balancing" class="quarto-xref">Figure&nbsp;<span>2.4</span></a>).</p>
-<div id="fig-balancing" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Showing how a tropical curve is pieced together from the edges of a polygon.">
+<div id="fig-balancing" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Showing how a tropical curve is pieced together from the edges of a polygon." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-balancing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../figures/intro-balancing.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Showing how a tropical curve is pieced together from the edges of a polygon.">
@@ -433,7 +440,7 @@ Figure&nbsp;2.4: The tropical balancing condition, weights written as numbers.
 <section id="faithful-and-fully-faithful-tropicalization" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="faithful-and-fully-faithful-tropicalization"><span class="header-section-number">2.1</span> Faithful and fully-faithful tropicalization</h2>
 <p>A metric graph is a graph where every edge has a length. In the context of tropicalization, edges will have infinite length if and only if they connect to a leaf vertex. This is an abstraction of the tropical curves as pictured in <a href="#fig-trop-elliptic" class="quarto-xref">Figure&nbsp;<span>2.3</span></a> where the lengths are given by the lattice lengths (e.g.&nbsp;<span class="math inline">\((4,2)\)</span> has a lattice length of <span class="math inline">\(2\)</span> since it is twice as long as the minimal integer vector <span class="math inline">\((2,1)\)</span>). In the tropical picture, these lattice lengths are scaled by the weights described by <a href="#fig-balancing" class="quarto-xref">Figure&nbsp;<span>2.4</span></a>. For instance, if <span class="math inline">\((2x,x)\)</span> is a point on an edge in direction <span class="math inline">\((2,1)\)</span> from the origin, and that edge has a weight of <span class="math inline">\(3\)</span>, then <span class="math inline">\((2x,x)\)</span> is distance <span class="math inline">\(3x\)</span> from the origin. If we forget the exact coordinates and just remember lengths and distances, we get a metric graph, which we call an <em>abstract tropical curve</em>.</p>
-<div id="fig-elliptic-tropicalization" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Turning a metric graph into a tropical curve by using piecewise-linear coordinate functions.">
+<div id="fig-elliptic-tropicalization" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Turning a metric graph into a tropical curve by using piecewise-linear coordinate functions." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-elliptic-tropicalization-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../figures/intro-elliptic-tropicalization.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Turning a metric graph into a tropical curve by using piecewise-linear coordinate functions.">
@@ -460,7 +467,7 @@ Figure&nbsp;2.5: Tropicalization of a metric graph.
 <p>Suppose we have a curve <span class="math inline">\(X\)</span> over a valued field like <span class="math inline">\(\Q_p\)</span>. If the curve is defined by equations in <span class="math inline">\(\Z_p\)</span>, then <span class="math inline">\(X\)</span> is the generic fibre of a scheme <span class="math inline">\(\X \to \Spec(\Z_p)\)</span> defined by those same equations. The special fibre <span class="math inline">\(\X_{\F_p}\)</span> can also give us information about <span class="math inline">\(\X\)</span>. For this, we assume that <span class="math inline">\(X\)</span> is smooth and proper. The scheme <span class="math inline">\(\X\)</span> is useful to our purposes if <span class="math inline">\(\X_{\F_p}\)</span> is reduced and the singularities are transverse intersections. We call <span class="math inline">\(\X\)</span> a <em>semistable model</em>.</p>
 <p>If <span class="math inline">\(\X\)</span> is a semistable model, then the intersection graph of <span class="math inline">\(\X_{\F_p}\)</span> is a metric graph with vertices <span class="math inline">\(v_1, \dots, v_n\)</span> corresponding to the irreducible components <span class="math inline">\(C_1, \dots, C_n\)</span> of <span class="math inline">\(\X_{\F_p}\)</span>. We connect <span class="math inline">\(v_i\)</span> and <span class="math inline">\(v_j\)</span> by an edge of length <span class="math inline">\(d\)</span> if the intersection of <span class="math inline">\(C_i\)</span> and <span class="math inline">\(C_j\)</span> admits local coordinates where the intersection is defined by <span class="math inline">\(xy = t\)</span> with <span class="math inline">\(v_p(t) = d\)</span>. It can be shown that the metric graph coming from these semistable models agrees (up to subdivision) with the metric graphs coming from tropicalizations&nbsp;<span class="citation" data-cites="BPR13">(<a href="#ref-BPR13" role="doc-biblioref">Baker et al. 2013</a>)</span>.</p>
 <p>To <span class="math inline">\(X\)</span>, we associate an analytic space called the <em>Berkovich space</em>, <span class="math inline">\(\Xan\)</span>. This space is the limit of all tropicalizations of a curve <span class="citation" data-cites="Payne">(<a href="#ref-Payne" role="doc-biblioref">Payne 2009</a>)</span> and describes all the skeleta/tropicalizations of <span class="math inline">\(X\)</span>. In concrete terms, the Berkovich space can also be described as the space of pairs <span class="math inline">\((x, |\cdot|)\)</span> where <span class="math inline">\(x \in X\)</span> and <span class="math inline">\(|\cdot|\)</span> is a seminorm on <span class="math inline">\(\kappa(x)\)</span> extending the p-adic norm or whatever non-Archimedean norm we have on our field. For the interested reader, Matt Baker has written a longer introduction to Berkovich spaces&nbsp;<span class="citation" data-cites="Baker-AWS">(<a href="#ref-Baker-AWS" role="doc-biblioref">Baker 2008</a>)</span>.</p>
-<div id="fig-berkovich-line" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="The Berkovich affine line showing its infinite tree-like structure.">
+<div id="fig-berkovich-line" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The Berkovich affine line showing its infinite tree-like structure." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-berkovich-line-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../figures/intro-berkovich-line.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="The Berkovich affine line showing its infinite tree-like structure.">
@@ -499,7 +506,7 @@ Figure&nbsp;2.6: The Berkovich affine line (with the hole at <span class="math i
 <div id="exm-tropical-multiplicities" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2.4</strong></span> One can verify (e.g.&nbsp;graphically) that <span class="math inline">\(\min\{3x, x + 2, 4\} = 2\min\{x,1\} + \min\{x,2\}\)</span>. The extended Newton polygon is drawn in <a href="#fig-factorization-example" class="quarto-xref">Figure&nbsp;<span>2.7</span></a>.</p>
 </div>
-<div id="fig-factorization-example" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="The extended Newton polygon for the tropical polynomial min(3x, x + 2, 4).">
+<div id="fig-factorization-example" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The extended Newton polygon for the tropical polynomial min(3x, x + 2, 4)." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-factorization-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../figures/intro-factorization-example.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="The extended Newton polygon for the tropical polynomial min(3x, x + 2, 4).">
@@ -513,7 +520,7 @@ Figure&nbsp;2.7: Newton polygon for <span class="math inline">\(\min\{3x, x + 2,
 <section id="the-descartes-problem" class="level2" data-number="2.4">
 <h2 data-number="2.4" class="anchored" data-anchor-id="the-descartes-problem"><span class="header-section-number">2.4</span> The Descartes’ Problem</h2>
 <p>Descartes’ rule gives a bound on the number of positive roots of a real polynomial. If all the roots are real, this upper bound is sharp. For example, take the polynomial <span class="math inline">\(1 - 3x - 2x^2 + x^5\)</span>, Descartes’ rule says take the signs of the coefficients, ignoring zeroes, and look at the number of times the sign changes. Here that sequence is <span class="math inline">\(+, -, -, +\)</span> and it changes once from <span class="math inline">\(+\)</span> to <span class="math inline">\(-\)</span> and then a second time from <span class="math inline">\(-\)</span> to <span class="math inline">\(+\)</span>. Two sign changes mean at most two positive real roots. If we change <span class="math inline">\(x\)</span> to <span class="math inline">\(-x\)</span> we find exactly one sign change and hence there is at most one negative root. One can think about these numbers <span class="math inline">\(2(+) + 1(-)\)</span> as divisor over signs just like how polynomials over valued fields have divisors over the tropical numbers (the edge lengths).</p>
-<div id="fig-quintic-plot" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Graph of a quintic polynomial showing one negative and two positive zeroes.">
+<div id="fig-quintic-plot" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Graph of a quintic polynomial showing one negative and two positive zeroes." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-quintic-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../figures/intro-quintic-plot.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Graph of a quintic polynomial showing one negative and two positive zeroes." width="60">
@@ -1162,6 +1169,9 @@ Viro, O. Ya. 1989. <span>“Real Plane Algebraic Curves: Constructions with Cont
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="../chapters/fully-faithful-tropicalization.html" class="pagination-link" aria-label="Construction of fully faithful tropicalizations for curves in ambient dimension 3">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Construction of fully faithful tropicalizations for curves in ambient dimension 3</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->

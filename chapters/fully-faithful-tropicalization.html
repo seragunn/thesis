@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Sera Gunn">
+<meta name="author" content="Philipp Jell">
+
+<title>3&nbsp; Construction of fully faithful tropicalizations for curves in ambient dimension 3 – Divisors and multiplicities under tropical and signed shadows</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/introduction.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-10eb73ec0ddfa96193232d46b74fa5c3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+window.MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: {
+    packages: { '[+]': ['mathtools'] },
+    tags: 'ams',
+    macros: {
+      vf: '\\varphi',
+      abs: ['\\left\\lvert #1 \\right\\rvert', 1],
+      A: '\\mathbf{A}',
+      B: '\\mathbf{B}',
+      C: '\\mathbf{C}',
+      F: '\\mathbf{F}',
+      G: '\\mathbf{G}',
+      K: '\\mathbf{K}',
+      N: '\\mathbf{N}',
+      P: '\\mathbf{P}',
+      Q: '\\mathbf{Q}',
+      R: '\\mathbf{R}',
+      S: '\\mathbf{S}',
+      T: '\\mathbf{T}',
+      Z: '\\mathbf{Z}',
+      X: '\\mathfrak{X}'
+    },
+  },
+};
+</script>
+<script>
+window.MathJax = window.MathJax || {};
+window.MathJax.tex = window.MathJax.tex || {};
+window.MathJax.tex.macros = {
+      ...window.MathJax.tex.macros,
+      idyll: '\\mathrm{idyll}',
+      oblpr: '\\mathrm{oblpr}',
+      kalg: '{k^{\\rm alg}}',
+      OC: '\\mathcal{O}_{C}',
+      OGR: '\\mathcal{O}_{\\G[[t^\\R]]}',
+      OKR: '\\mathcal{O}_{k[[t^\\R]]}',
+      ORR: '\\mathcal{O}_{\\R[[t^\\R]]}',
+      OTH: '\\mathcal{O}_{\\T(H)}',
+      OTR: '\\mathcal{O}_{\\TR}',
+      TR: '{\\mathbf{T}\\!\\!\\mathbf{R}}',
+      TP: '{\\mathbf{T}\\!\\!\\mathbf{P}}',
+      TC: '{\\mathbf{T}\\!\\mathbf{C}}',
+      PS: ['\\{\\!\\{ #1 \\}\\!\\}', 1],
+      LS: ['(\\!( #1 )\\!)', 1],
+      leadcoef: ['\\left. #1 \\right|_{t = 0}', 1],
+      lex: '\\le_{\\rm lex}',
+      claimqed: '\\quad\\diamondsuit',
+      eq: '\\operatorname{eq}',
+      ev: '\\operatorname{ev}',
+      Ext: '\\operatorname{Ext}',
+      fr: '\\operatorname{Frac}',
+      im: '\\operatorname{im}',
+      In: '\\operatorname{in}',
+      lc: '\\operatorname{lc}',
+      LCH: '\\operatorname{LCH}',
+      len: '\\operatorname{length}',
+      mult: '\\operatorname{mult}',
+      newt: '\\operatorname{Newt}',
+      sign: '{\\mathrm{sign}}',
+      slope: '\\operatorname{slope}',
+      supp: '\\operatorname{supp}',
+      conv: '\\operatorname*{conv}',
+      bigboxplus: ['\\operatorname*{\\mmlToken{mo}[movablelimits="true",class="mjx-bigboxplus"]{⊞}}', 0]
+};
+</script>
+<script>
+window.MathJax = window.MathJax || {};
+window.MathJax.tex = window.MathJax.tex || {};
+window.MathJax.tex.macros = {
+  ...window.MathJax.tex.macros,
+  mb: '\\mathbf',
+  ms: '\\mathscr',
+  wt: '\\widetilde',
+  Xan: 'X^{\\rm an}',
+  Proj: '\\mathbf{P}',
+  circled: ['\\enclose{circle}{#1}', 1],
+  lcm: '\\operatorname{lcm}',
+  divisor: '\\operatorname{div}',
+  Div: '\\operatorname{Div}',
+  Prin: '\\operatorname{Prin}',
+  dist: '\\operatorname{d}',
+  Spec: '\\operatorname{Spec}',
+  Trop: '\\operatorname{Trop}',
+  trop: '\\operatorname{trop}',
+  an: '\\operatorname{an}',
+  Log: '\\operatorname{Log}',
+  TT: '\\operatorname{\\mathbf{T}}'
+};
+</script>
+<script>
+window.MathJax = window.MathJax || {};
+window.MathJax.tex = window.MathJax.tex || {};
+window.MathJax.tex.macros = {
+  ...window.MathJax.tex.macros,
+  PF: '{\\mathrm{PF}}',
+  ST: '\\mathbf{ST}',
+  tD: '\\tilde{\\Delta}',
+  initial: '\\mathrm{in}',
+  cF: '\\mathcal{F}',
+  cL: '\\mathcal{L}',
+  tcF: '\\widetilde{\\mathcal{F}}',
+  tcL: '\\widetilde{\\mathcal{L}}',
+  andreas: ['{\\color{blue}[Andreas: #1]}', 1],
+  sera: ['{\\color{red}[Sera #1]}', 1],
+  sgn: '{\\mathrm{sgn}}',
+  cone: '\\operatorname{cone}',
+  bmult: '\\operatorname{\\partial-mult}',
+  gmult: '\\operatorname{gmult}',
+  pmult: '\\operatorname{\\epsilon-mult}',
+  sN: '{\\epsilon\\text{-}N}',
+  res: '\\operatorname{res}',
+  result: ['R_{#1}', 1],
+  val: '\\operatorname{val}',
+  angular: '{\\mathrm{ac}}',
+  vangular: '{\\nu_\\mathrm{ac}}',
+  vsign: '{\\nu_\\sgn}',
+  Newt: '{\\mathrm{Newt}}',
+  mc: ['\\mathcal{#1}', 1]
+};
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/fully-faithful-tropicalization.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Construction of fully faithful tropicalizations for curves in ambient dimension 3</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Divisors and multiplicities under tropical and signed shadows</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Preface</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/fully-faithful-tropicalization.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Construction of fully faithful tropicalizations for curves in ambient dimension 3</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">3.1</span> Introduction</a>
+  <ul class="collapse">
+  <li><a href="#fully-and-totally-faithful-tropicalizations" id="toc-fully-and-totally-faithful-tropicalizations" class="nav-link" data-scroll-target="#fully-and-totally-faithful-tropicalizations"><span class="header-section-number">3.1.1</span> Fully and totally faithful tropicalizations</a></li>
+  <li><a href="#smooth-tropicalizations" id="toc-smooth-tropicalizations" class="nav-link" data-scroll-target="#smooth-tropicalizations"><span class="header-section-number">3.1.2</span> Smooth tropicalizations</a></li>
+  <li><a href="#structure" id="toc-structure" class="nav-link" data-scroll-target="#structure"><span class="header-section-number">3.1.3</span> Structure</a></li>
+  <li><a href="#acknowledgements" id="toc-acknowledgements" class="nav-link" data-scroll-target="#acknowledgements"><span class="header-section-number">3.1.4</span> Acknowledgements</a></li>
+  </ul></li>
+  <li><a href="#sec:prelim" id="toc-sec:prelim" class="nav-link" data-scroll-target="#sec\:prelim"><span class="header-section-number">3.2</span> Preliminaries</a>
+  <ul class="collapse">
+  <li><a href="#sec:classical-tropicalization" id="toc-sec:classical-tropicalization" class="nav-link" data-scroll-target="#sec\:classical-tropicalization"><span class="header-section-number">3.2.1</span> Tropicalization of curves in <span class="math inline">\(\Proj^n\)</span></a></li>
+  <li><a href="#limits-in-mbtpn" id="toc-limits-in-mbtpn" class="nav-link" data-scroll-target="#limits-in-mbtpn"><span class="header-section-number">3.2.2</span> Limits in <span class="math inline">\(\mb{TP}^n\)</span></a></li>
+  <li><a href="#sec:metric-graphs" id="toc-sec:metric-graphs" class="nav-link" data-scroll-target="#sec\:metric-graphs"><span class="header-section-number">3.2.3</span> Metric graphs</a></li>
+  <li><a href="#berkovich-analytic-spaces" id="toc-berkovich-analytic-spaces" class="nav-link" data-scroll-target="#berkovich-analytic-spaces"><span class="header-section-number">3.2.4</span> Berkovich analytic spaces</a></li>
+  <li><a href="#skeleta-and-extended-skeleta-of-curves" id="toc-skeleta-and-extended-skeleta-of-curves" class="nav-link" data-scroll-target="#skeleta-and-extended-skeleta-of-curves"><span class="header-section-number">3.2.5</span> Skeleta and extended skeleta of curves</a></li>
+  <li><a href="#tropicalization-of-analytic-curves" id="toc-tropicalization-of-analytic-curves" class="nav-link" data-scroll-target="#tropicalization-of-analytic-curves"><span class="header-section-number">3.2.6</span> Tropicalization of analytic curves</a></li>
+  <li><a href="#sec:ff-and-smooth" id="toc-sec:ff-and-smooth" class="nav-link" data-scroll-target="#sec\:ff-and-smooth"><span class="header-section-number">3.2.7</span> Fully faithful, totally faithful and smooth</a></li>
+  <li><a href="#sec:skel-div" id="toc-sec:skel-div" class="nav-link" data-scroll-target="#sec\:skel-div"><span class="header-section-number">3.2.8</span> Divisors and rational functions on a metric graph</a></li>
+  <li><a href="#mumford-curves" id="toc-mumford-curves" class="nav-link" data-scroll-target="#mumford-curves"><span class="header-section-number">3.2.9</span> Mumford curves</a></li>
+  </ul></li>
+  <li><a href="#sec:construction" id="toc-sec:construction" class="nav-link" data-scroll-target="#sec\:construction"><span class="header-section-number">3.3</span> Construction of fully faithful tropicalization in 3-space</a>
+  <ul class="collapse">
+  <li><a href="#constructions-of-the-piecewise-linear-functions-and-lifting" id="toc-constructions-of-the-piecewise-linear-functions-and-lifting" class="nav-link" data-scroll-target="#constructions-of-the-piecewise-linear-functions-and-lifting"><span class="header-section-number">3.3.1</span> Constructions of the piecewise-linear functions and lifting</a></li>
+  </ul></li>
+  <li><a href="#sec:params" id="toc-sec:params" class="nav-link" data-scroll-target="#sec\:params"><span class="header-section-number">3.4</span> The right choice of parameters</a>
+  <ul class="collapse">
+  <li><a href="#sec:interval-cond" id="toc-sec:interval-cond" class="nav-link" data-scroll-target="#sec\:interval-cond"><span class="header-section-number">3.4.1</span> Interval condition</a></li>
+  <li><a href="#conditions-for-rv" id="toc-conditions-for-rv" class="nav-link" data-scroll-target="#conditions-for-rv"><span class="header-section-number">3.4.2</span> Conditions for <span class="math inline">\(r(v)\)</span></a></li>
+  <li><a href="#sec:distinctness" id="toc-sec:distinctness" class="nav-link" data-scroll-target="#sec\:distinctness"><span class="header-section-number">3.4.3</span> Further requirements on locations</a></li>
+  <li><a href="#conditions-for-se" id="toc-conditions-for-se" class="nav-link" data-scroll-target="#conditions-for-se"><span class="header-section-number">3.4.4</span> Conditions for <span class="math inline">\(s(e)\)</span></a></li>
+  </ul></li>
+  <li><a href="#sec:injective" id="toc-sec:injective" class="nav-link" data-scroll-target="#sec\:injective"><span class="header-section-number">3.5</span> Injectivity</a>
+  <ul class="collapse">
+  <li><a href="#infinite-rays" id="toc-infinite-rays" class="nav-link" data-scroll-target="#infinite-rays"><span class="header-section-number">3.5.1</span> Infinite rays</a></li>
+  </ul></li>
+  <li><a href="#sec:compactifications" id="toc-sec:compactifications" class="nav-link" data-scroll-target="#sec\:compactifications"><span class="header-section-number">3.6</span> Fully and totally faithfulness</a></li>
+  <li><a href="#sec:res-of-singularities" id="toc-sec:res-of-singularities" class="nav-link" data-scroll-target="#sec\:res-of-singularities"><span class="header-section-number">3.7</span> Resolution of singularities</a>
+  <ul class="collapse">
+  <li><a href="#a-conceptual-approach" id="toc-a-conceptual-approach" class="nav-link" data-scroll-target="#a-conceptual-approach"><span class="header-section-number">3.7.1</span> A conceptual approach</a></li>
+  <li><a href="#application-to-our-situation" id="toc-application-to-our-situation" class="nav-link" data-scroll-target="#application-to-our-situation"><span class="header-section-number">3.7.2</span> Application to our situation</a></li>
+  </ul></li>
+  <li><a href="#sec:genus2" id="toc-sec:genus2" class="nav-link" data-scroll-target="#sec\:genus2"><span class="header-section-number">3.8</span> A genus 2 curve</a>
+  <ul class="collapse">
+  <li><a href="#picturing-the-construction" id="toc-picturing-the-construction" class="nav-link" data-scroll-target="#picturing-the-construction"><span class="header-section-number">3.8.1</span> Picturing the construction</a></li>
+  <li><a href="#a-proper-construction" id="toc-a-proper-construction" class="nav-link" data-scroll-target="#a-proper-construction"><span class="header-section-number">3.8.2</span> A proper construction</a></li>
+  <li><a href="#sec:genus2isff" id="toc-sec:genus2isff" class="nav-link" data-scroll-target="#sec\:genus2isff"><span class="header-section-number">3.8.3</span> Injective, smooth and fully-faithful</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Construction of fully faithful tropicalizations for curves in ambient dimension 3</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Authors</div>
+    <div class="quarto-title-meta-contents">
+             <p>Sera Gunn </p>
+             <p>Philipp Jell </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">3.1</span> Introduction</h2>
+<p>Classically, it is well-known that while not every algebraic curve is a plane curve, every curve is a space curve. That is, every curve admits a closed embedding into <span class="math inline">\(\Proj^3\)</span> (see for instance <span class="citation" data-cites="Har">(<a href="#ref-Har" role="doc-biblioref">Hartshorne 1977</a> Corollary&nbsp;IV.3.6)</span>). Similarly, every graph has an embedding in <span class="math inline">\(\R^3\)</span>. In fact, this can be done with straight lines by putting the vertices as points on the twisted cubic. Since no plane intersects the twisted cubic in <span class="math inline">\(4\)</span> points, no pair of chords on the twisted cubic can cross.</p>
+<p>In this chapter, we study the following question, which might be seen as a tropical combination of these two facts.</p>
+<div class="question">
+<p>Let <span class="math inline">\(X\)</span> be a Mumford curve over a non-Archimedean field. Does there exist a map of <span class="math inline">\(X\)</span> to a three-dimensional toric variety such that the associated tropicalization is fully faithful?</p>
+</div>
+<p>We answer this question positively, with toric variety being <span class="math inline">\((\mathbf{P}^1)^3\)</span>.</p>
+<section id="fully-and-totally-faithful-tropicalizations" class="level3" data-number="3.1.1">
+<h3 data-number="3.1.1" class="anchored" data-anchor-id="fully-and-totally-faithful-tropicalizations"><span class="header-section-number">3.1.1</span> Fully and totally faithful tropicalizations</h3>
+<p>Let us explain the analogy. Let <span class="math inline">\(Y\)</span> be a toric variety and <span class="math inline">\(X\)</span> an algebraic curve. Both <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> have associated Berkovich spaces <span class="math inline">\(\Xan\)</span> and <span class="math inline">\(Y^{\an}\)</span>. The toric variety <span class="math inline">\(Y\)</span> has a canonical tropicalization <span class="math inline">\(\Trop(Y)\)</span> which is a partial compactification of <span class="math inline">\(\R^{\dim Y}\)</span> and comes with a non-constant map <span class="math inline">\(\trop_Y \colon Y^{\an} \to \Trop(Y)\)</span>. For a map from <span class="math inline">\(\varphi \colon X \to Y\)</span> we denote by <span class="math inline">\(\Trop_{\varphi}(X)\)</span> the image of the composition <span class="math inline">\(\trop_{\varphi} \coloneqq \trop_Y \circ \varphi^{\an} \colon \Xan \to \Trop(Y)\)</span>. We call the space <span class="math inline">\(\Trop_{\varphi}(\Xan)\)</span> an <em>embedded tropical curve</em>. It is canonically equipped with the structure of a metric graph (potentially with edges of infinite length).</p>
+<p>Also associated with <span class="math inline">\(\varphi\)</span> is another metric graph with potentially infinite edges: the so-called completed extended skeleton <span class="math inline">\(\Sigma = \Sigma(\vf)\)</span>, which is a metric subgraph of <span class="math inline">\(\Xan\)</span>. It was shown by Baker, Payne and Rabinoff <span class="citation" data-cites="BPR16">(<a href="#ref-BPR16" role="doc-biblioref">Baker et al. 2016</a>)</span> that <span class="math inline">\(\Trop(X) = \trop_\varphi (\Sigma)\)</span> and that <span class="math inline">\(\trop_{\varphi}\!|_{\Sigma} \colon \Sigma \to \Trop(X)\)</span> is a piecewise-linear, integral affine map of metric graphs. The tropicalization is called <em>fully faithful</em> if this map is an isometry. In particular, a fully faithful tropicalization admits a section <span class="math inline">\(\Trop_{\varphi}(X) \to \Xan\)</span>. We can slightly relax those conditions: A tropicalization is called <em>totally faithful</em> if the map is an isometry when removing the vertices of <span class="math inline">\(\Sigma\)</span> that are infinitely far away.</p>
+<p>We prove the following theorem () and a corollary () that is proved along the way.</p>
+<div class="maintheorem">
+<p><span id="ThmA" data-label="ThmA"></span> Let <span class="math inline">\(X\)</span> be a smooth projective Mumford curve. Then there exist three rational functions <span class="math inline">\(f_1, f_2, f_3\)</span> on <span class="math inline">\(X\)</span> such that the tropicalization associated to the map <span class="math inline">\(X \to (\mathbf{P}^1)^3, x \mapsto (f_1,f_2,f_3)\)</span> is fully faithful.</p>
+</div>
+<div class="corollary*">
+<p>Let <span class="math inline">\(Y\)</span> be a proper toric variety of dimension three. Then there exists a morphism <span class="math inline">\(\varphi \colon X \to Y\)</span> such that the induced tropicalization is totally faithful.</p>
+</div>
+<p>Our construction starts with three piecewise-linear functions on a skeleton of <span class="math inline">\(\Xan\)</span> that were chosen to have the correct combinatorial properties and then tweaked so that we could lift those piecewise-linear functions to rational functions on <span class="math inline">\(X\)</span>. The choice of these piecewise linear functions was inspired by Baker’s and Rabinoff’s construction <span class="citation" data-cites="BR">(<a href="#ref-BR" role="doc-biblioref">Baker and Rabinoff 2015, sec. 8</a>)</span>. Here, Baker and Rabinoff construct a faithful tropicalization for any curve in ambient dimension 3. Since they only consider faithful tropicalizations, they get to fix a skeleton beforehand (as opposed to a complete extended skeleton) and then construct an embedding that maps that skeleton isometrically onto its image (as opposed to our situation, where the completed extended skeleton depends on the embedding). This means that Baker and Rabinoff get much more freedom when picking their functions and only require a weaker lifting theorem.</p>
+<p>Our main tool is a lifting theorem () of the second author <span class="citation" data-cites="J">(<a href="#ref-J" role="doc-biblioref">Jell 2020</a>)</span>, that allows us to lift tropical meromorphic functions on a skeleton to the algebraic curve <span class="math inline">\(X\)</span>. This theorem refines another lifting theorem of Baker and Rabinoff <span class="citation" data-cites="BR">(<a href="#ref-BR" role="doc-biblioref">Baker and Rabinoff 2015</a>)</span>.</p>
+<p>Similar questions to ours have been considered. For example in the works of Cartwright, Dudzik, Manjunath, and Yao <span class="citation" data-cites="CDMY">(<a href="#ref-CDMY" role="doc-biblioref">Cartwright et al. 2016</a>)</span> and Cheung, Fantini, Park, and Ulirsch <span class="citation" data-cites="CFPU">(<a href="#ref-CFPU" role="doc-biblioref">Cheung et al. 2016</a>)</span>. However, these results are a bit different in spirit, as the authors start with a given skeleton and then make a construction that works for <em>some</em> algebraic curve with that skeleton. We also only care about the skeleton of the curve in our construction, but the map we construct works for <em>every</em> curve with that skeleton.</p>
+<p>While the main body of our text deals with general Mumford curves, i.e.&nbsp;we do not use any additional properties, our main technique of lifting tropical meromorphic functions can also be used to construct nice tropicalizations for all curves with a given explicit skeleton. We exhibit this in for a special skeleton of genus <span class="math inline">\(2\)</span>.</p>
+</section>
+<section id="smooth-tropicalizations" class="level3" data-number="3.1.2">
+<h3 data-number="3.1.2" class="anchored" data-anchor-id="smooth-tropicalizations"><span class="header-section-number">3.1.2</span> Smooth tropicalizations</h3>
+<p>We consider another property of tropicalizations: smoothness. Roughly speaking, an embedded tropical curve is smooth if locally, at every vertex, the tropical curve looks like the 1-dimensional fan in <span class="math inline">\(\R^k\)</span> whose rays are <span class="math inline">\(e_1,\dots,e_k, -\sum e_i\)</span>.</p>
+<p>We define in an invariant of an embedded tropical curve that measures how singular that tropical curve is. We prove the following resolution of singularities result () by showing that we can inductively lower this invariant via re-embedding.</p>
+<div class="maintheorem">
+<p><span id="ThmB" data-label="ThmB"></span> Let <span class="math inline">\(X\)</span> be a Mumford curve and <span class="math inline">\(\varphi \colon X \to Y\)</span> a map that induces a fully faithful tropicalization of <span class="math inline">\(X\)</span>. Then there exist functions <span class="math inline">\(f_1,\dots,f_n\)</span> on <span class="math inline">\(X\)</span> such that <span class="math inline">\(\varphi' \coloneqq \varphi \times (f_1,\dots,f_n) \colon X \to Y \times (\Proj^1)^n\)</span> induces a fully faithful tropicalization of <span class="math inline">\(X\)</span> and such that <span class="math inline">\(\Trop_{\varphi'}(X)\)</span> is a smooth tropical curve.</p>
+</div>
+<p>In , we prove a resolution procedure for singularities of embedded tropical curves. We use this to show that any smooth algebraic curves admits a map to <span class="math inline">\((\Proj^1)^{2g+2}\)</span> that results in a smooth tropicalization (). The best possible bound on the dimension of the ambient space needed is <span class="math inline">\(2g-1\)</span>, since any curve whose minimal skeleton has a vertex of degree <span class="math inline">\(d\)</span> cannot be embedded smoothly into a space of dimension <span class="math inline">\(2d-2\)</span> (or smaller). We are hence three off of the optimal bound.</p>
+</section>
+<section id="structure" class="level3" data-number="3.1.3">
+<h3 data-number="3.1.3" class="anchored" data-anchor-id="structure"><span class="header-section-number">3.1.3</span> Structure</h3>
+<p>In , we recall the necessary background on tropicalization, Berkovich skeleta and (tropical) meromorphic functions.</p>
+<p>In we construct three tropical meromorphic functions on the skeleton, depending on certain parameters, and we show that these functions are liftable.</p>
+<p>In we describe conditions on those parameters that will allow us to prove .</p>
+<p>In we show that if our parameters meet the conditions stated in , the map induced by the lifts of the functions from induces a totally faithful tropicalization.</p>
+<p>In we complete the proof of by showing that the conditions in can always be met, and we show that tropicalizations is indeed already fully faithful.</p>
+<p>In we prove via a resolution procedure for embedded tropical curves.</p>
+<p>In we exhibit our lifting techniques on a more specific example of a genus <span class="math inline">\(2\)</span> skeleton.</p>
+</section>
+<section id="acknowledgements" class="level3" data-number="3.1.4">
+<h3 data-number="3.1.4" class="anchored" data-anchor-id="acknowledgements"><span class="header-section-number">3.1.4</span> Acknowledgements</h3>
+<p>The authors would like to thank Joe Rabinoff for fruitful discussions and Matt Baker and Walter Gubler for comments on a preliminary draft.</p>
+</section>
+</section>
+<section id="sec:prelim" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="sec:prelim"><span class="header-section-number">3.2</span> Preliminaries</h2>
+<p>Throughout this chapter, <span class="math inline">\(K\)</span> will denote an algebraically closed field which is complete with respect to a non-trivial, non-Archimedean absolute value <span class="math inline">\(|\cdot|_K\)</span>. We denote the value group of <span class="math inline">\(K\)</span> by <span class="math inline">\(\Lambda \coloneqq \log |K^\times| \subseteq \mb R\)</span>.</p>
+<section id="sec:classical-tropicalization" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="sec:classical-tropicalization"><span class="header-section-number">3.2.1</span> Tropicalization of curves in <span class="math inline">\(\Proj^n\)</span></h3>
+<p>Most of our work in this chapter is concerned with tropicalizing curves in products of projective spaces. This is a special case of the more general theory of tropicalizing toric varieties as described in Payne’s article <span class="citation" data-cites="Payne">(<a href="#ref-Payne" role="doc-biblioref">Payne 2009</a>)</span>. Although some results in this chapter are phrased in the more general language of toric varieties, it is sufficient for the reader to picture products of projective spaces.</p>
+<div class="definition">
+<p><span id="def:trop-proj" data-label="def:trop-proj"></span> The <em>tropical projective space</em> <span class="math inline">\(\mb{TP}^n\)</span> is the quotient of <span class="math display">\[
+(\R \cup \{-\infty\})^{n + 1} \setminus \{(-\infty, \dots, -\infty)\}
+\]</span> under the following <span class="math inline">\(\R\)</span>-action: <span class="math display">\[
+\lambda \cdot (a_0, \dots, a_n) = (a_0 + \lambda, \dots, a_n + \lambda).
+\]</span></p>
+</div>
+<p>We define a map <span class="math inline">\(\Log \colon \mb{P}_K^n \to \mb{TP}^n\)</span> by <span class="math display">\[
+\Log( [x_0 : \cdots : x_n] ) = [ \log |x_0|_K : \cdots : \log |x_n|_K ]
+\]</span> with the convention that <span class="math inline">\(\log(0) = -\infty\)</span>.</p>
+<div class="definition">
+<p>When <span class="math inline">\(X\)</span> is a projective variety over <span class="math inline">\(K\)</span> that intersects the torus, <span class="math inline">\((K^\times)^n\)</span>, its <em>tropicalization</em> is the closure (in the Euclidean topology) of the image of <span class="math inline">\(X\)</span> under <span class="math inline">\(\Log\)</span>. We denote the tropicalization of <span class="math inline">\(X\)</span> by <span class="math inline">\(\Trop(X)\)</span>.</p>
+</div>
+</section>
+<section id="limits-in-mbtpn" class="level3" data-number="3.2.2">
+<h3 data-number="3.2.2" class="anchored" data-anchor-id="limits-in-mbtpn"><span class="header-section-number">3.2.2</span> Limits in <span class="math inline">\(\mb{TP}^n\)</span></h3>
+<p>Let us look at the simple case of a tropical curve in <span class="math inline">\(\mb{TP}^2\)</span>. This is a piecewise-linear simplicial complex with some set of extreme rays. Those extreme rays will have a limit point on one of the boundary strata of <span class="math inline">\(\mb{TP}^2\)</span> which we will now describe.</p>
+<p>Let <span class="math inline">\(R = \{[0 : a + tu : b + tv]: t \ge 0\}\)</span> be a ray in the affine plane, <span class="math inline">\(\Trop(K^2)\)</span>. Let <span class="math inline">\(\lim R \coloneqq \lim\limits_{t \to \infty} [0 : a + tu : b + tv]\)</span> denote the limit point of this ray.</p>
+<ol type="1">
+<li><p>If <span class="math inline">\(u &lt; 0\)</span> and <span class="math inline">\(v &lt; 0\)</span> then <span class="math inline">\(\lim R = [0 : -\infty : -\infty]\)</span>.</p></li>
+<li><p>If <span class="math inline">\(u = 0\)</span> and <span class="math inline">\(v &lt; 0\)</span> then <span class="math inline">\(\lim [0 : a : b + tv] = [0 : a : -\infty]\)</span>. Similarly if <span class="math inline">\(v = 0\)</span> and <span class="math inline">\(u &lt; 0\)</span>.</p></li>
+<li><p>If <span class="math inline">\(0 \le u &lt; v\)</span> then <span class="math inline">\([0 : a + tu + b + tv] = [-tv : a + t(u - v) : b]\)</span> and <span class="math inline">\(\lim R = [-\infty : -\infty : 0]\)</span>. Similarly if <span class="math inline">\(0 \le v &lt; u\)</span>.</p></li>
+<li><p>If <span class="math inline">\(0 &lt; u = v\)</span> then <span class="math inline">\([0 : a + tu : b + tu] = [-tu : a : b]\)</span> and <span class="math inline">\(\lim R = [-\infty : a : b]\)</span>.</p></li>
+</ol>
+<p>So if <span class="math inline">\(v &lt; u = 0\)</span> or <span class="math inline">\(u &lt; v = 0\)</span> or <span class="math inline">\(0 &lt; u = v\)</span> then the boundary stratum is 1-dimensional. Otherwise, the boundary stratum is just a single point. illustrates this. For general <span class="math inline">\(n\)</span>, the boundary strata of <span class="math inline">\(\mb{TP}^n\)</span> forms a simplex.</p>
+<figure id="fig:strata" data-latex-placement="thbp" class="figure">
+<figcaption>
+Boundary strata of <span class="math inline"><span class="math inline">\(\mb{TP}^2\)</span></span>. Parallel rays in the directions <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1,0)</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,-1)</annotation></semantics></math> or <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math> intersect the boundary in distinct points. Rays in any other direction intersect the closest corner.
+</figcaption>
+</figure>
+<p>We will see in that this boundary strata does not have enough components to separate all of our extreme rays. Instead, we will work with <span class="math inline">\((\mb{TP}^1)^3\)</span>.</p>
+<p>For <span class="math inline">\(\mb{TP}^1\)</span>, is equivalent to the set <span class="math inline">\(\R \cup \{\pm \infty\}\)</span>. The boundary strata of <span class="math inline">\((\mb{TP}^1)^n\)</span> can be pictured as the <span class="math inline">\((n - 1)\)</span>-skeleton of an <span class="math inline">\(n\)</span>-dimensional cube. For instance, in <span class="math inline">\((\mb{TP}^1)^3\)</span>, parallel rays in the directions <span class="math inline">\(\pm (0,0,1), \pm (0,1,0), \pm (1,0,0)\)</span> have distinct limits.</p>
+</section>
+<section id="sec:metric-graphs" class="level3" data-number="3.2.3">
+<h3 data-number="3.2.3" class="anchored" data-anchor-id="sec:metric-graphs"><span class="header-section-number">3.2.3</span> Metric graphs</h3>
+<p>Let <span class="math inline">\(\Gamma\)</span> be a topological space with a distance function <span class="math inline">\(\dist \colon \Gamma \times \Gamma \to \mb R \cup \{\infty\}\)</span>. We call <span class="math inline">\(\Gamma\)</span> a <em>metric graph</em> if it admits a 1-dimensional simplicial structure where every edge <span class="math inline">\(e\)</span> (aka 1-simplex), with the induced distance function <span class="math inline">\(\dist_e\)</span> is isometric to a closed interval: <span class="math inline">\([0,l] \subseteq \mb R \cup \{\infty\}\)</span>. We allow the possibility of infinite edges—isometric to <span class="math inline">\([0,\infty]\)</span>— but we require that these infinite edges be leaf edges.</p>
+<p>Explicitly, there exists a set of vertices <span class="math inline">\(V\)</span> and set of edges <span class="math inline">\(E\)</span>. Every edge <span class="math inline">\(e\)</span> has a distance function <span class="math inline">\(\dist_e\)</span>, such that <span class="math inline">\(e\)</span> is isometric to a closed interval. Finally, there are maps <span class="math inline">\(\partial e \to V\)</span> that tell us how to glue the edges to the vertices. Every edge of <span class="math inline">\(\Gamma\)</span> has the usual distance function which we extend to <span class="math inline">\(\Gamma\)</span> by setting <span class="math inline">\(\dist(x,y) =\)</span> the length of the shortest path from <span class="math inline">\(x\)</span> to <span class="math inline">\(y\)</span>.</p>
+<p>A choice of <span class="math inline">\(G = (V, E)\)</span> is called a <em>graph model</em> of <span class="math inline">\(\Gamma\)</span>. We forget about all the distance functions and topologies on <span class="math inline">\(E\)</span> and just remember the lengths. In this way, <span class="math inline">\(G\)</span> is a graph where each edge <span class="math inline">\(e \cong [0,l]\)</span> has an associated length <span class="math inline">\(l\)</span>. If <span class="math inline">\(G\)</span> is a graph model of <span class="math inline">\(\Gamma\)</span>, then so is any length-respecting subdivision of <span class="math inline">\(G\)</span>. When the graph model is fixed, we may refer to edges and vertices of <span class="math inline">\(G\)</span> as edges and vertices of <span class="math inline">\(\Gamma\)</span>.</p>
+<div class="note">
+<p>Usually one would call <span class="math inline">\(G\)</span> a “weighted graph” but since the term “weight” is used in relation to the tropical balancing condition, we avoid this here.</p>
+</div>
+<p>Given a subgroup <span class="math inline">\(\Lambda \subseteq \mb R\)</span> (e.g.&nbsp;the value group of <span class="math inline">\(K\)</span>), we say that <span class="math inline">\(\Gamma\)</span> is a <em><span class="math inline">\(\Lambda\)</span>-metric graph</em> if it admits a graph model <span class="math inline">\(G = (V, E)\)</span> where the weight of every finite edge of <span class="math inline">\(G\)</span> belongs to <span class="math inline">\(\Lambda\)</span>.</p>
+<p>Given a graph model <span class="math inline">\(G = (V, E)\)</span> for <span class="math inline">\(\Gamma\)</span>, the <em><span class="math inline">\(\Lambda\)</span>-rational points</em> of <span class="math inline">\(\Gamma\)</span> are the points whose distance to some (and hence every) vertex is an element of <span class="math inline">\(\Lambda\)</span>— we call this set <span class="math inline">\(\Gamma(\Lambda)\)</span>.</p>
+<p>See Section&nbsp;2.1 of <span class="citation" data-cites="ABBR">(<a href="#ref-ABBR" role="doc-biblioref">Amini et al. 2015</a>)</span> for another description of a metric graph.</p>
+<p>We recall that a <em>spanning tree</em> of a (connected) graph is a maximal, acyclic collection of edges such that every vertex of the graph is an endpoint of one of these edges. If <span class="math inline">\(e_1,\dots,e_g\)</span> form the complement of such a spanning tree, then <span class="math inline">\(g\)</span>—which is well defined—is called the <em>genus</em> of <span class="math inline">\(G\)</span>. One can check that if <span class="math inline">\(G\)</span> is a graph model of <span class="math inline">\(\Gamma\)</span> then <span class="math inline">\(g = \dim_{\mb Q} {\rm H}_1(\Gamma;\mb Q)\)</span>.</p>
+</section>
+<section id="berkovich-analytic-spaces" class="level3" data-number="3.2.4">
+<h3 data-number="3.2.4" class="anchored" data-anchor-id="berkovich-analytic-spaces"><span class="header-section-number">3.2.4</span> Berkovich analytic spaces</h3>
+<p>For every variety <span class="math inline">\(X\)</span> over <span class="math inline">\(K\)</span>, there is a topological space, <span class="math inline">\(\Xan\)</span>, introduced by Berkovich <span class="citation" data-cites="Berk">(<a href="#ref-Berk" role="doc-biblioref">Berkovich 1990</a>)</span> called the <em>Berkovich analytification</em>. The points of <span class="math inline">\(\Xan\)</span> are pairs <span class="math inline">\((p_x, |\cdot|_x)\)</span> where <span class="math inline">\(p_x \in X\)</span> and <span class="math inline">\(|\cdot|_x\)</span> is an absolute value on the residue field <span class="math inline">\(k(p_x)\)</span> at the point <span class="math inline">\(p_x\)</span> extending the absolute value of <span class="math inline">\(K\)</span>. The topology on <span class="math inline">\(\Xan\)</span> is the weakest topology making the canonical map <span class="math inline">\(\Xan \to X\)</span> continuous and, for every open set <span class="math inline">\(U\)</span> of <span class="math inline">\(X\)</span> and section <span class="math inline">\(f \in \mathcal{O}_X(U)^\times\)</span>, the map <span class="math inline">\(U^{\an} \to \mb R\)</span> given by <span class="math display">\[
+(p_x, |\cdot|_x) \mapsto |f(x)| \coloneqq |f(p_x)|_x
+\]</span> is continuous.</p>
+<section id="classification-of-points" class="level4" data-number="3.2.4.1">
+<h4 data-number="3.2.4.1" class="anchored" data-anchor-id="classification-of-points"><span class="header-section-number">3.2.4.1</span> Classification of points</h4>
+<p>When <span class="math inline">\(X\)</span> is a curve, the points of <span class="math inline">\(\Xan\)</span> can be classified into four types.</p>
+<p>If <span class="math inline">\(p_x\)</span> is a closed point of <span class="math inline">\(X\)</span>, then <span class="math inline">\(k(p_x) = K\)</span> and <span class="math inline">\(|\cdot|_x = |\cdot|_K\)</span> is the only absolute value we can take. In this way, we view <span class="math inline">\(X(K)\)</span> as a canonical subset of <span class="math inline">\(\Xan\)</span>. Points in <span class="math inline">\(X(K)\)</span> are called type I points of <span class="math inline">\(\Xan\)</span>.</p>
+<p>If <span class="math inline">\(p_x\)</span> is the generic point of <span class="math inline">\(X\)</span> and <span class="math inline">\(\ms{H}(x)\)</span> is the completion of <span class="math inline">\(k(p_x)\)</span> with respect to <span class="math inline">\(|\cdot|_x\)</span>. Then we say <span class="math inline">\((p_x, |\cdot|_x)\)</span> is a type II point if <span class="math inline">\(\operatorname{trdeg}(\wt{\ms H}(x)/\wt{K}) = 1\)</span> where <span class="math inline">\(\wt{\cdot}\)</span> denotes the residue field.</p>
+<p>The terminology of type I and type II points is due to Thuiller <span class="citation" data-cites="Thu">(<a href="#ref-Thu" role="doc-biblioref">Thuillier 2005</a>)</span> following Berkovich’s original classification <span class="citation" data-cites="Berk">(<a href="#ref-Berk" role="doc-biblioref">Berkovich 1990</a>)</span>. There is also a notion of type III and IV points (<em>loc. cit.</em>) which we do not make use of in this chapter.</p>
+</section>
+</section>
+<section id="skeleta-and-extended-skeleta-of-curves" class="level3" data-number="3.2.5">
+<h3 data-number="3.2.5" class="anchored" data-anchor-id="skeleta-and-extended-skeleta-of-curves"><span class="header-section-number">3.2.5</span> Skeleta and extended skeleta of curves</h3>
+<p>When <span class="math inline">\(X\)</span> is a curve, there exists a distinguished set <span class="math inline">\(\Gamma \subset \Xan\)</span> called a <em>skeleton of <span class="math inline">\(X\)</span> (or of <span class="math inline">\(\Xan\)</span>)</em> with the following key properties.</p>
+<ol type="1">
+<li><p>A skeleton is a metric graph.</p></li>
+<li><p>There is a strong deformation retract <span class="math inline">\(\tau \colon \Xan \to \Gamma\)</span>.</p></li>
+<li><p>The map <span class="math inline">\(\tau_* \colon \Div(X) \to \Div_\Lambda(\Gamma)\)</span> is surjective and takes principal divisors to principal divisors. We define the divisor group of <span class="math inline">\(\Gamma\)</span> in .</p></li>
+</ol>
+<p>We start by defining skeletons for open discs and open annuli. More detail is given in <span class="citation" data-cites="BPR13">(<a href="#ref-BPR13" role="doc-biblioref">Baker et al. 2013, sec. 2</a>)</span>.</p>
+<div class="definition">
+<p><span id="def:open-annuli" data-label="def:open-annuli"></span> Let <span class="math inline">\(\mb{A}^{1,\an} = (\Spec K[T])^{\an}\)</span>. We call the sets <span class="math display">\[B(r) \coloneqq \{x \in \mb{A}^{1,\an} : |T|_x &lt; r\} \text{ and } A(r,s) \coloneqq \{x \in \mb{A}^{1,\an} : r &lt; \log |T|_x &lt; s\}\]</span> <em>open discs</em> and <em>open annuli</em> respectively. They are parameterized by real numbers <span class="math inline">\(r, s\)</span> which we call <em>logarithmic radii</em>. For an open annulus, we also allow <span class="math inline">\(r = -\infty\)</span> in which case <span class="math inline">\(A(-\infty,s)\)</span> is a <em>punctured disc</em>.</p>
+<p>The disc <span class="math inline">\(B(t)\)</span> has a distinguished element <span class="math inline">\(\rho_{B(t)}\)</span> defined by <span class="math display">\[\abs{\sum a_i T^i}_{\rho_{B(t)}} = \max\limits_i |a_i| t^i.\]</span> As the disc <span class="math inline">\(B(r)\)</span> expands to <span class="math inline">\(B(s)\)</span> in the annulus, we take distinguished elements to form the set <span class="math display">\[\Sigma(A(r,s)) \coloneqq \{ \rho_{B(t)} : r &lt; \log t &lt; s \}.\]</span> This is called the <em>skeleton</em> of <span class="math inline">\(A(r,s)\)</span>.</p>
+</div>
+<p>The annulus <span class="math inline">\(A(r,s)\)</span> canonically retracts onto <span class="math inline">\(\Sigma(A(r,s))\)</span> via <span class="math display">\[\tau \colon \abs{\cdot}_x \longmapsto \rho_{B(\log |T|_x)}.\]</span> Berkovich showed that this is a strong deformation retraction <span class="citation" data-cites="Berk">(<a href="#ref-Berk" role="doc-biblioref">Berkovich 1990</a> Proposition&nbsp;4.1.6)</span>.</p>
+<div class="definition">
+<p>For a smooth, projective curve <span class="math inline">\(X/K\)</span>, a <em>semistable vertex set</em> <span class="math inline">\(V\)</span> of <span class="math inline">\(X\)</span> is a finite set of type II points in <span class="math inline">\(\Xan\)</span> such that <span class="math inline">\(\Xan \setminus V\)</span> is (isomorphic to) a disjoint union of finitely many open annuli and infinitely many open discs. Semistable vertex sets always exist <span class="citation" data-cites="BPR13">(<a href="#ref-BPR13" role="doc-biblioref">Baker et al. 2013</a> Proposition&nbsp;4.22)</span>. If <span class="math inline">\(\chi(X) \le 0\)</span>, then a unique minimal skeleton exists [<em>loc. cit.</em>, Corollary&nbsp;4.23].</p>
+</div>
+<p>Given a semistable vertex set <span class="math inline">\(V\)</span> of <span class="math inline">\(X\)</span>, the associated (finite) <em>skeleton</em> is <span class="math display">\[\Sigma(V) \coloneqq V \bigcup \Sigma(A)\]</span> where the union is over the finite set of open annuli of <span class="math inline">\(\Xan \setminus V\)</span>. There is a canonical retraction <span class="math inline">\(\tau_V \colon \Xan \to \Sigma(V)\)</span> which is, in fact, a strong deformation retraction.</p>
+<p><span class="math inline">\(\Sigma(V)\)</span> is a <span class="math inline">\(\Lambda\)</span>-rational metric graph with a canonical graph model <span class="math inline">\((V, E)\)</span>. The edges of <span class="math inline">\(\Sigma(V)\)</span> are <span class="math inline">\(\Sigma(A)\)</span> for each open annulus <span class="math inline">\(A\)</span>. The length of the edge <span class="math inline">\(\Sigma(A)\)</span> is the length <span class="math inline">\(s - r\)</span> defined in .</p>
+<section id="completed-skeleta" class="level4" data-number="3.2.5.1">
+<h4 data-number="3.2.5.1" class="anchored" data-anchor-id="completed-skeleta"><span class="header-section-number">3.2.5.1</span> Completed skeleta</h4>
+<p>A <em>completed semistable vertex set</em> is defined the same as a semistable vertex set except we also allow ourselves to include some points of type I. These type I points are infinitely far away from the finite skeleton. If <span class="math inline">\(V\)</span> is a completed semistable vertex set, then the set of type II points in <span class="math inline">\(V\)</span> form a semistable vertex set by themselves.</p>
+<p>The skeleton associated to a completed semistable vertex set is called a <em>completed skeleton</em>. It is defined similarly. The main difference is that the addition of type I points turns some open discs of <span class="math inline">\(\Xan \setminus V\)</span> into punctured discs. The skeleton of a punctured disc is an edge of infinite length.</p>
+<div class="convention">
+<p>We typically use the letter <span class="math inline">\(\Gamma\)</span> in this chapter for a finite skeleton and <span class="math inline">\(\Sigma\)</span> for a completed skeleton.</p>
+</div>
+</section>
+<section id="skeleta-associated-to-toric-embeddings" class="level4" data-number="3.2.5.2">
+<h4 data-number="3.2.5.2" class="anchored" data-anchor-id="skeleta-associated-to-toric-embeddings"><span class="header-section-number">3.2.5.2</span> Skeleta associated to toric embeddings</h4>
+<p>Let <span class="math inline">\(X\)</span> be a smooth projective curve and let <span class="math inline">\(\vf \colon X \to Y\)</span> be a closed embedding of <span class="math inline">\(X\)</span> into a toric variety <span class="math inline">\(Y\)</span>. Let <span class="math inline">\(T\)</span> be the dense torus in <span class="math inline">\(Y\)</span>. Let <span class="math inline">\(X^\circ = \vf^{-1}(T)\)</span>.</p>
+<div class="definition">
+<p>The <em>completed extended skeleton associated to <span class="math inline">\(\vf\)</span></em> is the set <span class="math inline">\(\Sigma(\vf)\)</span> of points in <span class="math inline">\(\Xan\)</span> that do not have an open neighborhood contained in <span class="math inline">\((X^\circ)^{\an}\)</span> and isomorphic to an open disc. We write <span class="math inline">\(\mathring{\Sigma}(\vf)\)</span> for the skeleton <span class="math inline">\(\Sigma(\vf)\)</span> with its type I points removed.</p>
+</div>
+<div class="example">
+<p>If <span class="math inline">\(Y\)</span> is a product of <span class="math inline">\(\mathbf{P}^1\)</span>’s, then <span class="math inline">\(\vf\)</span> is defined by a set of rational functions and <span class="math inline">\(X^\circ\)</span> is the set of points that are neither zeroes nor poles of those functions. The skeleton <span class="math inline">\(\Sigma(\vf)\)</span> contains all of those zeroes and poles as type I points.</p>
+</div>
+</section>
+</section>
+<section id="tropicalization-of-analytic-curves" class="level3" data-number="3.2.6">
+<h3 data-number="3.2.6" class="anchored" data-anchor-id="tropicalization-of-analytic-curves"><span class="header-section-number">3.2.6</span> Tropicalization of analytic curves</h3>
+<p>If <span class="math inline">\(Y\)</span> is a projective space (or product of projective spaces) over <span class="math inline">\(K\)</span>, then the map <span class="math inline">\(\Log \colon Y \to \Trop(Y)\)</span> defined in extends to the analytification, <span class="math inline">\(Y^{\an}\)</span>. We call this map <span class="math inline">\(\trop \colon Y^{\an} \to \Trop(Y)\)</span>.</p>
+<p>More generally, if <span class="math inline">\(Y\)</span> is a toric variety, then there is a map <span class="math inline">\(\trop \colon Y^{\an} \to \Trop(Y)\)</span>. See <span class="citation" data-cites="Payne">(<a href="#ref-Payne" role="doc-biblioref">Payne 2009, sec. 3</a>)</span> for the definition.</p>
+<div class="example">
+<p>When <span class="math inline">\(Y = \mb P^1 = \operatorname{Proj}K[z_0, z_1]\)</span>, the map <span class="math inline">\(\trop \colon \mb P^{1} \to \mb{TP}^1\)</span> is given by <span class="math display">\[\trop((p, |\cdot|_x)) = \log|z_1(p)|_x. \qedhere\]</span></p>
+</div>
+<p>When there is a closed embedding <span class="math inline">\(\vf\)</span> of <span class="math inline">\(X\)</span> into the toric variety <span class="math inline">\(Y\)</span> (e.g.&nbsp;if <span class="math inline">\(X\)</span> is projective), we can use this to tropicalize <span class="math inline">\(X\)</span> via <span class="math display">\[\trop_{\vf} \coloneqq \trop \circ \varphi^{\an} \colon \Xan \to \Trop(Y).\]</span> The image of <span class="math inline">\(\Xan\)</span> under <span class="math inline">\(\trop_{\vf}\)</span> is denoted <span class="math inline">\(\Trop_{\vf}(X)\)</span>.</p>
+</section>
+<section id="sec:ff-and-smooth" class="level3" data-number="3.2.7">
+<h3 data-number="3.2.7" class="anchored" data-anchor-id="sec:ff-and-smooth"><span class="header-section-number">3.2.7</span> Fully faithful, totally faithful and smooth</h3>
+<p>Let <span class="math inline">\(\varphi  \colon X \to Y\)</span> be a map from <span class="math inline">\(X\)</span> to a toric variety <span class="math inline">\(Y\)</span>, that is generically finite and whose image meets the dense torus <span class="math inline">\(T\)</span> of <span class="math inline">\(Y\)</span>. Let <span class="math inline">\(U \coloneqq \varphi^{-1}(T).\)</span> Let <span class="math inline">\(N\)</span> be the cocharacter lattice of <span class="math inline">\(T\)</span> and <span class="math inline">\(N_\R \coloneqq N \otimes_{\Z} \R\)</span>. The map <span class="math inline">\(\trop_{\varphi}\)</span> is called <em>totally faithful</em> (see <span class="citation" data-cites="CFPU">(<a href="#ref-CFPU" role="doc-biblioref">Cheung et al. 2016</a>)</span>) if it induces an isometry from the associated open skeleton <span class="math inline">\(\mathring \Sigma(\varphi)\)</span> onto its image (which is exactly <span class="math inline">\(\trop(\Xan) \cap N_\R\)</span>.) It is called <em>fully faithful</em> if it is further injective when restricted to <span class="math inline">\(\Sigma(\varphi)\)</span>. This is equivalent to the statement that <span class="math inline">\(\trop_{\varphi}\)</span> is injective when restricted to <span class="math inline">\(\varphi^{-1}(Y \setminus T)\)</span>.</p>
+<p>The map <span class="math inline">\(\trop_{\varphi}\!|_{\Sigma(\varphi)}\)</span> is linear with integral slope on each edge of <span class="math inline">\(\Sigma(\varphi)\)</span>. We call this slope the <em>stretching factor</em> of <span class="math inline">\(\trop_{\varphi}\)</span> on <span class="math inline">\(e\)</span>. Identifying <span class="math inline">\(T\)</span> with <span class="math inline">\(\G_m^n\)</span>, the restriction <span class="math inline">\(\varphi_{U}\)</span> is given by rational functions <span class="math inline">\(f_1,\dots,f_n\)</span> on <span class="math inline">\(X\)</span>. Then the stretching factors of <span class="math inline">\(\trop_{\varphi}\)</span> on <span class="math inline">\(e\)</span> is given by the gcd of the slopes of <span class="math inline">\(\log \vert f_i \vert|_e\)</span>, <span class="math inline">\(i = 1,\dots,n\)</span> <span class="citation" data-cites="BPR16">(<a href="#ref-BPR16" role="doc-biblioref">Baker et al. 2016, 5.6.1</a>)</span>. In particular, <span class="math inline">\(\varphi\)</span> induces a fully faithful tropicalization if <span class="math inline">\(\trop_{\varphi}\!|_{\Sigma(\varphi)}\)</span> is injective and all stretching factors are equal to one.</p>
+<p>Let <span class="math inline">\(\varphi \colon X  \to Y\)</span> be a closed embedding and let <span class="math inline">\(\Sigma(\varphi)\)</span> be the associated completed extended skeleton. We say that <span class="math inline">\(\trop_{\varphi}\)</span> is a <em>smooth tropicalization</em> if it is fully faithful and further for every finite vertex <span class="math inline">\(x\)</span> of <span class="math inline">\(\Sigma(\varphi)\)</span> the primitive integral vectors along the edges adjacent <span class="math inline">\(\trop_{\varphi}(x)\)</span> span a saturated lattice in <span class="math inline">\(N\)</span> of rank <span class="math inline">\(\deg(x) - 1\)</span>.</p>
+<p>Usually the conditions for smoothness for tropical curves do not reference fully faithfulness and instead weights. This is equivalent to our definition in view of <span class="citation" data-cites="J">(<a href="#ref-J" role="doc-biblioref">Jell 2020, sec. 5</a>)</span>.</p>
+</section>
+<section id="sec:skel-div" class="level3" data-number="3.2.8">
+<h3 data-number="3.2.8" class="anchored" data-anchor-id="sec:skel-div"><span class="header-section-number">3.2.8</span> Divisors and rational functions on a metric graph</h3>
+<p>If <span class="math inline">\(\Gamma\)</span> is a <span class="math inline">\(\Lambda\)</span>-metric graph then a (<span class="math inline">\(\Lambda\)</span>-rational) <em>divisor</em> on <span class="math inline">\(\Gamma\)</span> is a finite, formal integer-linear combination of <span class="math inline">\(\Lambda\)</span>-rational points on <span class="math inline">\(\Gamma\)</span>. These divisors form a free Abelian group, which we call <span class="math inline">\(\Div_\Lambda(\Gamma)\)</span>.</p>
+<p>A <em>rational function</em> on <span class="math inline">\(\Gamma\)</span> is a piecewise-linear function <span class="math inline">\(F\)</span> with integer slopes and such that all the points where <span class="math inline">\(F\)</span> is non-linear are <span class="math inline">\(\Lambda\)</span>-rational. If these points where <span class="math inline">\(F\)</span> is non-linear are called <span class="math inline">\(x_1,\dots,x_n\)</span>, then the <em>principal divisor</em> associated to <span class="math inline">\(F\)</span> is <span class="math display">\[\sum_{i = 1}^n m_i x_i\]</span> where <span class="math inline">\(m_i\)</span> is the sum of the outgoing slopes of <span class="math inline">\(F\)</span> at <span class="math inline">\(x_i\)</span>. The principal divisors on <span class="math inline">\(\Gamma\)</span> form a subgroup, which we call <span class="math inline">\(\Prin_\Lambda(\Gamma)\)</span>.</p>
+<p>If <span class="math inline">\(\tau \colon \Xan \to \Gamma\)</span> is the deformation retraction of <span class="math inline">\(\Xan\)</span> onto its skeleton, then <span class="math inline">\(\tau\)</span> maps <span class="math inline">\(X(K)\)</span> onto <span class="math inline">\(\Gamma(\Lambda)\)</span>. We can therefore extend this map to a surjective map <span class="math inline">\(\tau_* \colon \Div(X) \to \Div_\Lambda(\Gamma)\)</span>.</p>
+<p>Let <span class="math inline">\(f \in K(X)^*\)</span> be a rational function. Then <span class="math inline">\(\log|f|\)</span> is a function on <span class="math inline">\(\Xan\)</span>. If <span class="math inline">\(F\)</span> is the restriction of <span class="math inline">\(\log|f|\)</span> to <span class="math inline">\(\Gamma\)</span>, then it is known that <span class="math inline">\(F\)</span> is a <span class="math inline">\(\Lambda\)</span>-rational function. Moreover, <span class="math display">\[\tau_*\divisor(f) = \divisor(F).\]</span> This means that <span class="math inline">\(\tau_*\)</span> takes principal divisors to principal divisors.</p>
+<div class="note">
+<p>These two facts about <span class="math inline">\(\log|f|\)</span> are referred to as the “slope formula” or “non-Arch­i­me­dean Poincaré-Lelong formula” in the literature. The formula was first stated and proved in our terminology by Baker, Payne and Rabinoff&nbsp;<span class="citation" data-cites="BPR13">(<a href="#ref-BPR13" role="doc-biblioref">Baker et al. 2013</a>)</span>, Theorem&nbsp;5.15. The original result is due to Thuiller&nbsp;<span class="citation" data-cites="Thu">(<a href="#ref-Thu" role="doc-biblioref">Thuillier 2005</a>)</span> who phrased it in terms of potential theory. Thuiller’s formulation closely resembles the classical formula for complex manifolds.</p>
+</div>
+<p>More results about the connection between <span class="math inline">\(\Div(X)\)</span> and <span class="math inline">\(\Div_\Lambda(\Gamma)\)</span> may be found in <span class="citation" data-cites="Baker">(<a href="#ref-Baker" role="doc-biblioref">Baker 2008</a>)</span> and <span class="citation" data-cites="BR">(<a href="#ref-BR" role="doc-biblioref">Baker and Rabinoff 2015</a>)</span>.</p>
+<div class="definition">
+<p>An effective divisor <span class="math inline">\(B\)</span> on a metric graph <span class="math inline">\(\Gamma\)</span> is called a <em>break divisor</em> if there exists a graph model <span class="math inline">\(G\)</span> of <span class="math inline">\(\Gamma\)</span> and edges <span class="math inline">\(e_1,\dots,e_g\)</span> of <span class="math inline">\(G\)</span> forming the complement of a spanning tree such that <span class="math inline">\(B = x_1 + \dots + x_g\)</span> where <span class="math inline">\(x_i \in e_i\)</span>.</p>
+</div>
+<p>Break divisors were first introduced by Mikhalkin and Zharkov <span class="citation" data-cites="MZ">(<a href="#ref-MZ" role="doc-biblioref">Mikhalkin and Zharkov 2008</a>)</span> and were used by An, Baker, Kuperberg, and Shokrieh <span class="citation" data-cites="ABKS">(<a href="#ref-ABKS" role="doc-biblioref">An et al. 2014</a>)</span> to give a geometric proof of Kirchhoff’s Matrix-Tree Theorem.</p>
+</section>
+<section id="mumford-curves" class="level3" data-number="3.2.9">
+<h3 data-number="3.2.9" class="anchored" data-anchor-id="mumford-curves"><span class="header-section-number">3.2.9</span> Mumford curves</h3>
+<div class="definition">
+<p>A smooth, projective curve <span class="math inline">\(X\)</span> over <span class="math inline">\(K\)</span> is called a <em>Mumford curve</em> if the genus of <span class="math inline">\(X\)</span> is equal to the genus (i.e.&nbsp;the first Betti number) of its skeleton.</p>
+</div>
+<p>While the question of which curves admit fully or totally faithful tropicalizations is still open, it is known that only Mumford curves admit smooth tropicalizations.</p>
+<div class="theorem">
+<p><span class="citation" data-cites="J">(<a href="#ref-J" role="doc-biblioref">Jell 2020</a> Theorem A)</span> Let <span class="math inline">\(X\)</span> be a smooth projective curve. Then the following are equivalent</p>
+<ol type="1">
+<li><p><span class="math inline">\(X\)</span> is a Mumford curve.</p></li>
+<li><p>There exists an embedding <span class="math inline">\(\varphi \colon X \to Y\)</span> for a toric variety <span class="math inline">\(Y\)</span> such that <span class="math inline">\(\Trop_{\varphi}(X)\)</span> is smooth.</p></li>
+</ol>
+</div>
+<p>This theorem shows that, at least for the results of Section <span class="math inline">\(\ref{sec:res-of-singularities}\)</span>, we have to consider Mumford curves. The question of whether general smooth algebraic curves admit fully faithful tropicalizations is open for non-Mumford curves.</p>
+</section>
+</section>
+<section id="sec:construction" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="sec:construction"><span class="header-section-number">3.3</span> Construction of fully faithful tropicalization in 3-space</h2>
+<p>In this section, <span class="math inline">\(X\)</span> will denote a Mumford curve over a complete, algebraically closed, non-Archimedean valued field <span class="math inline">\(K\)</span> with analytification <span class="math inline">\(\Xan\)</span> and skeleton <span class="math inline">\(\Gamma\)</span>. We take <span class="math inline">\(G\)</span> to be a graph model of <span class="math inline">\(\Gamma\)</span> with vertex set <span class="math inline">\(V = V(G)\)</span> and edge set <span class="math inline">\(E = E(G)\)</span>.</p>
+<p>After possibly subdividing, we assume that <span class="math inline">\(G\)</span> has edges <span class="math inline">\(e_1,\dots,e_g\)</span> that form the complement of a spanning tree, <span class="math inline">\(T \subseteq E\)</span>, and that no two edges <span class="math inline">\(e_i, e_j\)</span> share a vertex.</p>
+<p>We will define three piecewise-linear functions <span class="math inline">\(F_1, F_2, F_3\)</span> on <span class="math inline">\(\Gamma\)</span> whose graphs are depicted in Figures&nbsp;<span class="math inline">\(\ref{fig:F1-graph}\)</span> to <span class="math inline">\(\ref{fig:F2-graphT}\)</span>. To construct these piecewise-linear functions, we consider divisors on <span class="math inline">\(\Gamma\)</span> and use the following lifting theorem.</p>
+<div class="theorem">
+<p>[]{#lifting thm label=“lifting thm”} Let <span class="math inline">\(D\)</span> be a divisor on <span class="math inline">\(X\)</span> of degree <span class="math inline">\(g\)</span>. Given any break divisor <span class="math inline">\(B = x_1 + \dots + x_g\)</span> on <span class="math inline">\(\Gamma\)</span> supported on 2-valent points, if <span class="math inline">\(\tau_*D - B\)</span> is principal then there exist liftings <span class="math inline">\(x_1',\dots,x_g' \in X(K)\)</span> such that <span class="math inline">\(\tau_*x_i' = x_i\)</span> and such that <span class="math inline">\(D - \sum_{i = 1}^g x_i'\)</span> is a principal divisor.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> Theorem 3.2 of <span class="citation" data-cites="J">(<a href="#ref-J" role="doc-biblioref">Jell 2020</a>)</span>.&nbsp;◻</p>
+</div>
+<p>Another equivalent way of writing this theorem is the following.</p>
+<div class="theorem">
+<p>[]{#lifting thm convenient label=“lifting thm convenient”} Let <span class="math inline">\(D = \sum_{i=1}^k a_i - \sum_{j = 1}^k b_j\)</span> be a principal divisor on <span class="math inline">\(\Gamma\)</span>. Assume that <span class="math inline">\(\sum_{i=1}^g a_i\)</span> is a break divisor supported on 2-valent points. Then, given preimages <span class="math inline">\(x_i\)</span> and <span class="math inline">\(y_j\)</span> for all <span class="math inline">\(i = g+1,\dots,k\)</span> and all <span class="math inline">\(j = 1,\dots,k\)</span> such that <span class="math inline">\(\tau(x_i) = a_i\)</span> and <span class="math inline">\(\tau(y_j) = b_j\)</span>, there exist <span class="math inline">\(x_1,\dots,x_g \in X(K)\)</span> with <span class="math inline">\(\tau(x_i) = a_i\)</span> such that <span class="math inline">\(\sum_{i=1}^k x_i - \sum_{j=1}^k  y_i\)</span> is a principal divisor on <span class="math inline">\(X\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> This follows from the lifting theorem applied with <span class="math display">\[
+D = \sum_{i = 1}^{k} b_i - \sum_{i = g+1}^k a_i \text{ and }  B = \sum_{i=1}^{g} x_i.
+\qedhere
+\]</span>&nbsp;◻</p>
+</div>
+<section id="constructions-of-the-piecewise-linear-functions-and-lifting" class="level3" data-number="3.3.1">
+<h3 data-number="3.3.1" class="anchored" data-anchor-id="constructions-of-the-piecewise-linear-functions-and-lifting"><span class="header-section-number">3.3.1</span> Constructions of the piecewise-linear functions and lifting</h3>
+<p>We construct the piecewise-linear functions <span class="math inline">\(F_1\)</span>, <span class="math inline">\(F_2\)</span> and <span class="math inline">\(F_3\)</span> by specifying their divisors. To construct these divisors, we will need to choose, for each edge <span class="math inline">\(e\)</span>, points which will be labeled <span class="math inline">\(c_e, a_e, p_e, q_e, b_e, d_e\)</span> in the interior of <span class="math inline">\(e\)</span>. This will be the order of the points in their respective edge. We also require that the pairs <span class="math inline">\(c_e, d_e\)</span> and <span class="math inline">\(a_e, b_e\)</span> and <span class="math inline">\(p_e, q_e\)</span> are symmetric about the middle of their edges.</p>
+<p>We will describe the exact position of these points inside their edges in . The statements of this section do not depend on the choices made in .</p>
+<p>We pick the following additional data: For every edge <span class="math inline">\(e\)</span>, we label one of its endpoints <span class="math inline">\(v(e)\)</span> and the other one <span class="math inline">\(w(e)\)</span> and we pick for each edge <span class="math inline">\(e\)</span> a positive integer <span class="math inline">\(s(e)\)</span>. We will describe which vertex is <span class="math inline">\(v(e)\)</span> and which is <span class="math inline">\(w(e)\)</span> in along with conditions for the integers <span class="math inline">\(s(e)\)</span>.</p>
+<p>Let <span class="math inline">\(\{e_1, \dots, e_g\}\)</span> be the edges not in the spanning tree <span class="math inline">\(T\)</span> and note that the following divisors are all principal <span class="math display">\[\begin{align*}
+D_1 &amp;= \sum_{e \in E} v(e) + w(e) - p_e - q_e, \\
+D_2 &amp;= \sum_{e \in E} s(e) \left( v(e) + w(e) - p_e - q_e \right) +
+\sum_{i = 1}^g -c_{e_i} + a_{e_i} + b_{e_i} - d_{e_i}, \\
+D_3 &amp;= \sum_{e \in E} a_e - b_e.
+\end{align*}\]</span> Let <span class="math inline">\(F_i\)</span> be a piecewise-linear function such that <span class="math inline">\(\divisor(F_i) = D_i\)</span>. The graphs of <span class="math inline">\(F_i\)</span> are depicted in Figures <span class="math inline">\(\ref{fig:F1-graph}\)</span>, <span class="math inline">\(\ref{fig:F3-graph}\)</span>, <span class="math inline">\(\ref{fig:F2-graphT'}\)</span> and <span class="math inline">\(\ref{fig:F2-graphT}\)</span>. Our graphs look similar to the graphs of the functions used by Baker and Rabinoff (and depicted in <span class="citation" data-cites="BR">(<a href="#ref-BR" role="doc-biblioref">Baker and Rabinoff 2015, fig. 1</a>)</span>), however they are tweaked to fit with our lifting theorem. Notice for example the slight bumps in Figure <span class="math inline">\(\ref{fig:F2-graphT}\)</span>, which are there specifically to allow application of our lifting theorem.</p>
+<figure id="fig:F2-graphT" data-latex-placement="hbp" class="figure">
+<div class="minipage">
+
+</div>
+<div class="minipage">
+
+</div>
+<div class="minipage">
+
+</div>
+<div class="minipage">
+
+</div>
+<figcaption>
+The graph of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>F</mi><mn>2</mn></msub><msub><mo stretchy="false" form="prefix">|</mo><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">F_2|_{e}</annotation></semantics></math> for <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>e</mi><mo>∉</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">e T</annotation></semantics></math>.
+</figcaption>
+</figure>
+<p>We now want to lift these functions to <span class="math inline">\(\Xan\)</span> by lifting their divisors using .</p>
+<div class="proposition">
+<p>[]{#D3 lift label=“D3 lift”} For every <span class="math inline">\(e\)</span> there exist lifts <span class="math inline">\(a'_e, b'_e \in X(K)\)</span> of <span class="math inline">\(a_e, b_e\)</span> such that <span class="math display">\[\begin{align*}
+D'_3 \coloneqq \sum_{e \in E} a'_e - b'_e
+\end{align*}\]</span> is a principal divisor on X.</p>
+</div>
+<div class="proposition">
+<p>[]{#D1 lift label=“D1 lift”} For every point in <span class="math inline">\(\{ v(e), w(e), p_e, q_e \mid e \in E \}\)</span> there exist a lift in <span class="math inline">\(X(K)\)</span>, which we denote by <span class="math inline">\(v(e)', w(e)', p'_e, q'_e\)</span> respectively such that <span class="math display">\[\begin{align*}
+D'_1 \coloneqq \sum_{e \in E} v(e)' + w(e)' - p'_e - q'_e
+\end{align*}\]</span> is a principal divisor on <span class="math inline">\(X\)</span>.</p>
+</div>
+<div class="note">
+<p>In the previous two propositions, we did not prescribe any lifts for the points in the support of <span class="math inline">\(D_3\)</span> or <span class="math inline">\(D_1\)</span>. However, in the lifting theorem allows us to prescribe all but <span class="math inline">\(g\)</span> lifts. In the following proposition we will do just that, using the full power of Theorem <span class="math inline">\(\ref{lifting thm convenient}\)</span>.</p>
+</div>
+<div class="proposition">
+<p>[]{#D2 lift label=“D2 lift”} Suppose that for every point in <span class="math inline">\(\{a_e, b_e, v(e), w(e), p_e, q_e \mid e \in E \}\)</span>, we are given lifts <span class="math inline">\(a'_e, b'_e, v(e)', w(e)', p'_e, q'_e \in X(K)\)</span> respectively. Then for every <span class="math inline">\(i = 1,\dots,g\)</span>, there exist lifts <span class="math inline">\(c'_{e_i}\)</span> and <span class="math inline">\(d'_{e_i}\)</span> of <span class="math inline">\(c_{e_i}\)</span> and <span class="math inline">\(d_{e_i}\)</span> such that <span class="math display">\[\begin{align*}
+D_2' \coloneqq \sum_{e \in E} s(e) \left( v(e)' + w(e)' - p_e' - q_e' \right) +
+\sum_{i = 1}^g -c_{e_i}' + a_{e_i}' + b_{e_i}' - d_{e_i}'
+\end{align*}\]</span> is a principal divisor on <span class="math inline">\(X\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> All three Propositions follow directly from .&nbsp;◻</p>
+</div>
+<p>We let <span class="math inline">\(f_1, f_2, f_3 \in K(X)\)</span> be such that <span class="math inline">\(\divisor(f_i) = D'_i\)</span> so that <span class="math inline">\(\log \vert f_i \vert|_{\Gamma} = D_i\)</span>. Let <span class="math inline">\(U\)</span> be the open set of <span class="math inline">\(X\)</span> obtained by removing all the points <span class="math inline">\(v'(e)\)</span>, <span class="math inline">\(w'(e)\)</span>, <span class="math inline">\(a_e'\)</span>, <span class="math inline">\(b_e'\)</span>, <span class="math inline">\(c_e'\)</span>, <span class="math inline">\(d_e'\)</span>, <span class="math inline">\(p_e'\)</span>, <span class="math inline">\(q_e'\)</span> for each edge <span class="math inline">\(e\)</span>. Then we have the map <span class="math display">\[\begin{align*}
+f \coloneqq (f_1, f_2, f_3) \colon U \to \mb G_m^3.
+\end{align*}\]</span> For every three-dimensional, proper toric variety <span class="math inline">\(Y\)</span>, this map extends to a morphism <span class="math display">\[\begin{align*}
+\varphi \colon X \to Y.
+\end{align*}\]</span></p>
+<div class="proposition">
+<p>[]{#prop inj implies faithful label=“prop inj implies faithful”} Assume that for a vertex <span class="math inline">\(v\)</span> of <span class="math inline">\(\Sigma(\varphi)\)</span>, the number of adjacent edges is coprime to <span class="math inline">\(\sum_{e : v \in e} s(e)\)</span> and that <span class="math inline">\(\trop_{\varphi}\!|_{\mathring \Sigma(\varphi)}\)</span> is injective. Then the tropicalization induced by <span class="math inline">\(\varphi\)</span> is totally faithful.</p>
+<p>Similarly, if <span class="math inline">\(\trop_{\varphi}\!|_{\Sigma(\varphi)}\)</span> is injective, then the tropicalization induced by <span class="math inline">\(\varphi\)</span> is fully faithful.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> We have to check that for each domain of linearity of the functions <span class="math inline">\(\log \vert f_i \vert\)</span>, the gcd of their slopes is equal to <span class="math inline">\(1\)</span>. The extended skeleton <span class="math inline">\(\Sigma\)</span> associated to <span class="math inline">\(\varphi\)</span> is given by taking <span class="math inline">\(\Gamma\)</span> and at each point <span class="math inline">\(c_e, a_e, p_e, q_e, b_e, d_e\)</span> adding a ray <span class="math inline">\([c_e, c'_e)\)</span> and so on. Note that here it is crucial that we were able to select the points we obtained in and and reuse them in , otherwise we would have to potentially add multiple edges.</p>
+<p>On the finite edges we have <span class="math inline">\(\log \vert f_i \vert = F_i\)</span>, so this can be checked directly (c.f. Figures <span class="math inline">\(\ref{fig:F1-graph}\)</span>, <span class="math inline">\(\ref{fig:F3-graph}\)</span>, <span class="math inline">\(\ref{fig:F2-graphT'}\)</span> and <span class="math inline">\(\ref{fig:F2-graphT}\)</span>. ).</p>
+<p>On an infinite edge, <span class="math inline">\(e\)</span>, the slope of <span class="math inline">\(\log \vert f_i \vert\)</span> is the coefficient of <span class="math inline">\(D_i\)</span> at the finite endpoint of <span class="math inline">\(e\)</span>. So again this can be checked case by case.&nbsp;◻</p>
+</div>
+</section>
+</section>
+<section id="sec:params" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="sec:params"><span class="header-section-number">3.4</span> The right choice of parameters</h2>
+<p>We now describe conditions on the parameters for which, as we will show in the next section, the tropicalization map induced by <span class="math inline">\((f_1,f_2,f_3)\)</span> will be fully faithful.</p>
+<p>By parameters, we mean: a subdivision of the skeleton <span class="math inline">\(\Gamma\)</span> of <span class="math inline">\(\Xan\)</span> that is suitable, the distance of the points <span class="math inline">\(c_e, a_e, p_e, q_e, b_e\)</span> and <span class="math inline">\(d_e\)</span> from the vertices as well as the values <span class="math inline">\(r(v)\)</span> for each vertex <span class="math inline">\(v\)</span> and <span class="math inline">\(s(e)\)</span> for each edge <span class="math inline">\(e\)</span>.</p>
+<section id="sec:interval-cond" class="level3" data-number="3.4.1">
+<h3 data-number="3.4.1" class="anchored" data-anchor-id="sec:interval-cond"><span class="header-section-number">3.4.1</span> Interval condition</h3>
+<p>Except for the symmetry of the pairs <span class="math inline">\(c_e, d_e\)</span>, <span class="math inline">\(a_e, b_e\)</span> and <span class="math inline">\(p_e, q_e\)</span> about their edge’s midpoint, we have complete freedom on where we choose these points on the interior of each edge. The arrangement of these points is pictured in which we will now describe.</p>
+<p>Map each edge <span class="math inline">\(e\)</span> to the real line so that it has one of its vertices, <span class="math inline">\(v(e)\)</span>, at <span class="math inline">\(0\)</span> and the other vertex, <span class="math inline">\(w(e)\)</span> at <span class="math inline">\(\ell(e) =\)</span> the length of <span class="math inline">\(e\)</span>.</p>
+<p>Then, we require that the points <span class="math inline">\(v(e), c_e, a_e, p_e\)</span> can be grouped into disjoint intervals according to what kind of point they are. Namely, every point <span class="math inline">\(c_e\)</span> should lie to the left of any point <span class="math inline">\(a_{e'}\)</span>, should lie to the left of any point <span class="math inline">\(p_{e''}\)</span>. The most restrictive requirement is that we want a point <span class="math inline">\(p_e\)</span> to be to the left of the midpoint of any other edge.</p>
+<p>We require that symmetric conditions hold if all the edges are right-aligned at their vertex <span class="math inline">\(w(e)\)</span>. That is, <span class="math inline">\(q_e\)</span> should be to the right of every midpoint and every point <span class="math inline">\(b_{e'}\)</span> should be to the right of <span class="math inline">\(q_e\)</span> and every point <span class="math inline">\(d_{e''}\)</span> should be to the right of <span class="math inline">\(b_{e'}\)</span>.</p>
+<p>We will call this requirement on the arrangement of the points, the <em>interval condition</em>.</p>
+<figure id="fig:interval" data-latex-placement="htbp" class="figure">
+<figcaption>
+Where the points lie on the real line.
+</figcaption>
+</figure>
+</section>
+<section id="conditions-for-rv" class="level3" data-number="3.4.2">
+<h3 data-number="3.4.2" class="anchored" data-anchor-id="conditions-for-rv"><span class="header-section-number">3.4.2</span> Conditions for <span class="math inline">\(r(v)\)</span></h3>
+<p>We now describe conditions for the constants <span class="math inline">\(r(v)\)</span> that will be the values of <span class="math inline">\(F_3\)</span> at the vertices <span class="math inline">\(v\)</span> (i.e.&nbsp;<span class="math inline">\(r(v) = F_3(v)\)</span>). These constants are related to the points <span class="math inline">\(a_e\)</span> and <span class="math inline">\(b_e\)</span> by <span class="math display">\[\begin{align*}
+\dist_e(a_e, b_e) = \abs{r(w) - r(v)}
+\end{align*}\]</span> for an edge <span class="math inline">\(e = vw\)</span>.</p>
+<p>As such, we require that <span class="math inline">\(\abs{r(w) - r(v)}\)</span> is strictly smaller than the length of <span class="math inline">\(vw\)</span>. By convention, we will write <span class="math inline">\(v(e)\)</span> for the vertex of <span class="math inline">\(e\)</span> with the smaller value of <span class="math inline">\(r\)</span> and <span class="math inline">\(w(e)\)</span> for the larger value.</p>
+<p>We also require two additional properties for the values of <span class="math inline">\(r\)</span>:</p>
+<ol type="1">
+<li><p><span id="R:distinct" data-label="R:distinct"></span> <span class="math inline">\(r(v)\)</span> is distinct for each <span class="math inline">\(v \in V(G)\)</span>.</p></li>
+<li><p><span id="R:A-distinct" data-label="R:A-distinct"></span> The distances <span class="math inline">\(\dist(a_e,v(e)) = \dist(b_e,w(e)) = F_1(a_e)\)</span> are distinct for each <span class="math inline">\(e \in E(G)\)</span>.</p></li>
+</ol>
+</section>
+<section id="sec:distinctness" class="level3" data-number="3.4.3">
+<h3 data-number="3.4.3" class="anchored" data-anchor-id="sec:distinctness"><span class="header-section-number">3.4.3</span> Further requirements on locations</h3>
+<p>In addition to having distinct values of <span class="math inline">\(F_1\)</span> for <span class="math inline">\(a_e\)</span>, we require the following conditions:</p>
+<ul>
+<li><p>for each edge <span class="math inline">\(e \notin T\)</span>, the points <span class="math inline">\(c_{e}\)</span> to be chosen such that the distances <span class="math inline">\(\dist_{e}(v(e), c_{e})) = F_1(c_e)\)</span> are all distinct,</p></li>
+<li><p>and, for each edge <span class="math inline">\(e\)</span>, we require the points <span class="math inline">\(p_e\)</span> to be chosen such that the values of <span class="math inline">\(F_3(p_e) = r(v(e)) + \dist_e(p_e, a_e)\)</span> are all distinct,</p></li>
+<li><p>and, for each edge <span class="math inline">\(e\)</span>, we require that the points <span class="math inline">\(q_e\)</span> are chosen such that the values of <span class="math inline">\(F_3(q_e) = r(w(e)) - \dist_e(q_e,b_e)\)</span> are all distinct,</p></li>
+<li><p>and finally, we require that <span class="math inline">\(F_3(p_e) \ne F_3(q_{e'})\)</span> for any <span class="math inline">\(e, e' \in E\)</span>.</p></li>
+</ul>
+<div class="note">
+<p>These conditions do not impose a significant restriction because: the points are to be chosen from an interval, the <span class="math inline">\(\Lambda\)</span>-rational points are dense, and there are only finitely many choices to avoid.</p>
+</div>
+<div class="definition">
+<p>For each edge <span class="math inline">\(e\)</span>, let <span class="math inline">\(\vf_e \colon e \to [0,\ell(e)]\)</span> denote the isometry with <span class="math inline">\(\vf_e(v(e)) = 0\)</span> and <span class="math inline">\(\vf_e(w(e)) = \ell(e)\)</span>. If <span class="math inline">\(x \in \Gamma\)</span> is not a vertex then it is contained in a unique edge <span class="math inline">\(e\)</span>, and we will write <span class="math inline">\(\vf(x)\)</span> for <span class="math inline">\(\vf_e(x)\)</span>.</p>
+</div>
+</section>
+<section id="conditions-for-se" class="level3" data-number="3.4.4">
+<h3 data-number="3.4.4" class="anchored" data-anchor-id="conditions-for-se"><span class="header-section-number">3.4.4</span> Conditions for <span class="math inline">\(s(e)\)</span></h3>
+<p>Recall that to define <span class="math inline">\(F_2\)</span> we have to choose for each edge, <span class="math inline">\(e\)</span>, an integer <span class="math inline">\(s(e) &gt; 1\)</span>. We require that these integers satisfy the following conditions</p>
+<ol type="1">
+<li><p><span id="S:distinct" data-label="S:distinct"></span> For every edge <span class="math inline">\(e\)</span>, the integers <span class="math inline">\(s(e)\)</span> are all distinct.</p></li>
+<li><p><span id="S:hordistinct" data-label="S:hordistinct"></span> For every edge <span class="math inline">\(e\)</span>, the value of <span class="math inline">\(F_2\)</span> on the interval <span class="math inline">\([p_e, q_e]\)</span>, is distinct.</p></li>
+<li><p><span id="S:c" data-label="S:c"></span> For any <span class="math inline">\(e \in T\)</span>, <span class="math inline">\(e' \notin T\)</span> and any <span class="math inline">\(x \in e\)</span> we have <span class="math inline">\(F_2(x) &lt; F_2(c_{e'})\)</span>. Furthermore, the distance between <span class="math inline">\(F_2(p_e) = \max F_2|_e\)</span> and <span class="math inline">\(F_2(c_{e'})\)</span> exceeds (strictly) <span class="math display">\[
+\max_{y \in \Gamma} F_3(y) - \min_{y \in \Gamma} F_3(y) = \max_{v \in V(G)} r(v) - \min_{v \in V(G)} r(v).
+\]</span></p></li>
+<li><p><span id="S:disjoint" data-label="S:disjoint"></span> For every edge <span class="math inline">\(e \notin T\)</span>, the intervals <span class="math inline">\([F_2(c_{e}), F_2(p_{e})] \subseteq \mb R\)</span> are disjoint. Again, the distance between these intervals should be large in the same sense as <span class="math inline">\(\ref{S:c}\)</span>. Namely, if <span class="math inline">\(F_2(p_{e}) &lt; F_2(c_{e'})\)</span> for a different edge <span class="math inline">\(e' \notin T\)</span> then <span class="math display">\[
+F_2(c_{e'}) - F_2(p_{e}) &gt; \max_{y \in \Gamma} F_3(y) - \min_{y \in \Gamma} F_3(y).
+\]</span></p></li>
+</ol>
+<div class="note">
+<p> on page&nbsp; shows what <span class="math inline">\(\ref{S:c}\)</span> and <span class="math inline">\(\ref{S:disjoint}\)</span> are designed to accomplish.</p>
+</div>
+<ol start="5" type="1">
+<li><span id="S:F2lambda" data-label="S:F2lambda"></span> For all <span class="math inline">\(e \in T\)</span> and <span class="math inline">\(e' \notin T\)</span>. If <span class="math inline">\(x \in e'\)</span> with <span class="math inline">\(\vf(p_e) \le \vf(x) \le \vf(q_e)\)</span> then <span class="math inline">\(F_2(x) &gt; F_2(p_e) + s(e)\lambda\)</span> for any <span class="math inline">\(\lambda \le \max F_3 - \min F_3\)</span>.</li>
+</ol>
+<div class="note">
+<p>The idea is that <span class="math inline">\(F_2(x) \approx F_2(p_{e'})\)</span> and <span class="math display">\[F_2(p_{e'}) \approx s(e') F_1(p_{e'}) \gg s(e)F_1(p_e) = F_2(p_e).\]</span> This is to get around the fact that <span class="math inline">\(F_2|_{e'}\)</span> is not simply equal to <span class="math inline">\(s(e')F_1|_{e'}\)</span> as is the case in the construction of Baker and Rabinoff&nbsp;<span class="citation" data-cites="BR">(<a href="#ref-BR" role="doc-biblioref">Baker and Rabinoff 2015</a> Theorem 8.2)</span>.</p>
+</div>
+<ol start="6" type="1">
+<li><span id="S:coprime" data-label="S:coprime"></span> For each <span class="math inline">\(v \in V\)</span>, <span class="math inline">\(\deg(v)\)</span> is coprime to <span class="math inline">\(\sum_{e \ni v} s(e)\)</span>.</li>
+</ol>
+</section>
+</section>
+<section id="sec:injective" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="sec:injective"><span class="header-section-number">3.5</span> Injectivity</h2>
+<p>In this section we continue with the notation from the previous section. Let <span class="math inline">\(X\)</span> be a Mumford curve with a finite skeleton <span class="math inline">\(\Gamma\)</span> and a graph model <span class="math inline">\((V, E)\)</span>, Assume that for each <span class="math inline">\(e \in E\)</span>, we have chosen points <span class="math inline">\(c_e,a_e, p_e, q_e, b_e, d_e\)</span> satisfying the interval condition. Let <span class="math inline">\(Y\)</span> be a proper toric variety of dimension <span class="math inline">\(3\)</span>, and <span class="math inline">\(\varphi \colon X \to Y\)</span> the morphism that is, on the dense torus, given by the functions <span class="math inline">\(f_1,f_2,f_3\)</span> constructed in Section <span class="math inline">\(\ref{sec:construction}\)</span>.</p>
+<p>Again, <span class="math inline">\(F_1, F_2, F_3\)</span> are piecewise linear functions with <span class="math inline">\(F_i = \log |f_i|\)</span>. For convenience, we will choose <span class="math inline">\(F_1\)</span> and <span class="math inline">\(F_2\)</span> to take the value <span class="math inline">\(0\)</span> at any vertex in <span class="math inline">\(V\)</span>.</p>
+<div class="proposition">
+<p>[]{#prop choosing parameters label=“prop choosing parameters”} Let points be chosen on each edge satisfying the interval condition. Choose parameters <span class="math inline">\(r(v)\)</span> and <span class="math inline">\(s(e)\)</span> satisfying <span class="math inline">\(\ref{R:distinct}\)</span> and <span class="math inline">\(\ref{R:A-distinct}\)</span> and <span class="math inline">\(\ref{S:distinct}\)</span>–<span class="math inline">\(\ref{S:coprime}\)</span>. Then the map <span class="math inline">\(\trop_{\varphi}\!|_{\mathring \Sigma} \colon \mathring \Sigma \to  \mb R^3\)</span> is injective.</p>
+</div>
+<p>The proof of this proposition is broken up into several lemmas. In each, we assume the conditions of hold.</p>
+<div class="lemma">
+<p><span id="lem:F1-F2" data-label="lem:F1-F2"></span> Suppose that <span class="math inline">\(x, y \in \Gamma \setminus V\)</span> such that <span class="math inline">\(F_1(x) = F_1(y)\)</span> and <span class="math inline">\(F_2(x) = F_2(y)\)</span>. Then <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are contained in the same edge <span class="math inline">\(e\)</span> of <span class="math inline">\(\Gamma\)</span> and one of the following holds</p>
+<ol type="1">
+<li><p><span class="math inline">\(x = y\)</span>,</p></li>
+<li><p><span class="math inline">\(x\)</span> is the reflection of <span class="math inline">\(y\)</span> about the middle of <span class="math inline">\(e\)</span>,</p></li>
+<li><p><span class="math inline">\(x, y \in [p_e, q_e]\)</span>.</p></li>
+</ol>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> By reflecting <span class="math inline">\(x\)</span> or <span class="math inline">\(y\)</span> about the middle of their respective edges <span class="math inline">\(e_1\)</span> and <span class="math inline">\(e_2\)</span> if necessary, we may assume that <span class="math inline">\(v(e_1)\)</span> and <span class="math inline">\(v(e_2)\)</span> are the respective closest vertices. Further, if <span class="math inline">\(x\)</span> is contained in <span class="math inline">\([p_{e_1}, q_{e_1}]\)</span>, we may replace it by <span class="math inline">\(p_{e_1}\)</span> and the same goes for <span class="math inline">\(y\)</span> and <span class="math inline">\(p_{e_2}\)</span>.</p>
+<p>Now we have to show that after these replacements, we have <span class="math inline">\(x = y\)</span>. First observe that <span class="math inline">\(\ref{S:disjoint}\)</span> and <span class="math inline">\(\ref{S:F2lambda}\)</span> imply that if at least one of <span class="math inline">\(e_1, e_2\)</span> is not in <span class="math inline">\(T\)</span>, then <span class="math inline">\(F_2(x) = F_2(y)\)</span> imply that either <span class="math inline">\(e_1 = e_2\)</span> (in which case <span class="math inline">\(F_1(x) = F_1(y)\)</span> implies <span class="math inline">\(x = y\)</span>) or both <span class="math inline">\(\varphi(x) &lt; \varphi(c_{e_1})\)</span> and <span class="math inline">\(\varphi(y) &lt; \varphi(c_{e_2})\)</span>—which is the interval on which <span class="math inline">\(F_2|_e = s(e)F_1|_e\)</span> regardless of whether <span class="math inline">\(e \in T\)</span> or not.</p>
+<p>And now we have <span class="math display">\[\dist_{e_1}(v(e_1), x) = F_1(x) = F_1(y) = \dist_{e_2}(v(e_2), x)\]</span> and <span class="math display">\[s(e_1) \dist_{e_1}(v(e_1), x) = F_2(x) = F_2(y) = s(e_2) \dist_{e_2}(v(e_2), x).\]</span> It follows from these equations that <span class="math inline">\(s(e_1) = s(e_2)\)</span> and thus <span class="math inline">\(e_1 = e_2\)</span>. Then the first equation implies <span class="math inline">\(x = y\)</span>.&nbsp;◻</p>
+</div>
+<div class="lemma">
+<p><span id="lem:injective-on-Gamma" data-label="lem:injective-on-Gamma"></span> The map <span class="math inline">\(F|_{\Gamma} \colon \Gamma \to \mb R^3\)</span> is injective.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> Suppose <span class="math inline">\(x, y \in \Gamma\)</span> and <span class="math inline">\(F(x) = F(y)\)</span>. If <span class="math inline">\(F_1(x) = F_1(y) = 0\)</span> then <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are vertices and so <span class="math inline">\(r(x) = F_3(x) = F_3(y) = r(y)\)</span>. Since <span class="math inline">\(r\)</span> takes distinct values on distinct vertices, this means <span class="math inline">\(x = y\)</span>.</p>
+<p>Otherwise, if <span class="math inline">\(F_1(x) = F_1(y) \neq 0\)</span> then <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are not vertices. It now follows from that <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> lie on the same edge. If <span class="math inline">\(x, y \in [p_e,q_e]\)</span> then <span class="math inline">\(x = y\)</span> since <span class="math inline">\(F_3|_{[p_e,q_e]}\)</span> is injective. Otherwise, gives us that <span class="math inline">\(x = x'\)</span> or <span class="math inline">\(x\)</span> is <span class="math inline">\(y\)</span> reflected about the midpoint of its edge. On the other hand, <span class="math inline">\(F_3\)</span> is antisymmetric on each edge so <span class="math inline">\(F_3(x) = F_3(y)\)</span> means that <span class="math inline">\(x = y\)</span>.&nbsp;◻</p>
+</div>
+<section id="infinite-rays" class="level3" data-number="3.5.1">
+<h3 data-number="3.5.1" class="anchored" data-anchor-id="infinite-rays"><span class="header-section-number">3.5.1</span> Infinite rays</h3>
+<p><span class="math display">\[\begin{align*}
+  &amp;\begin{array}{c|c|c|c}
+    \begin{array}{c}
+      \text{Starting} \\ \text{Point}
+    \end{array} &amp; \text{Direction} &amp; \text{Limit in } \mb{TP}^3 &amp;
+    \begin{array}{c}
+      \text{Limit in} \\
+      (\mb{TP}^1)^3
+    \end{array}
+      \\ \hline
+    c_e; (e \notin T) &amp; (0,1,0) &amp; [-\infty: F_2(c_{e}): - \infty : -\infty ] &amp; (F_1 , \infty , F_3) \\
+    a_e; e\notin T &amp; (0,-1,-1) &amp; [F_1(a_e) : -\infty : -\infty : 0 ] &amp;  (F_1(a_e) , -\infty , -\infty ) \\
+    a_e; e\in T &amp; (0, 0, -1) &amp; [F_1(a_e) : F_2(a_e) : -\infty : 0]  &amp; \! (F_1(a_e) , F_2(a_e) , -\infty )\!\! \\
+    p_e &amp; (1,s(e),0) &amp; [ -\infty : F_2(p_e) : -\infty : -\infty] &amp; (\infty , \infty , F_3(p_e) ) \\ \hline
+    q_e &amp; (1,s(e),0) &amp; [-\infty : F_2(q_e) : -\infty : -\infty]  &amp; (\infty , \infty , F_3(q_e) )\\
+    b_e; e\in T &amp; (0, 0, 1) &amp; [-\infty : -\infty : F_3(b_e) : -\infty ]  &amp; (F_1(b_e), F_2(b_e), \infty)  \\
+    b_e; e\notin T &amp; (0,-1,1) &amp; [-\infty : -\infty : F_3(b_e) : -\infty ] &amp; (F_1(b_e), -\infty, \infty)  \\
+    d_e; (e \notin T) &amp; (0,1,0) &amp; [-\infty : F_2(d_e) : -\infty : -\infty] &amp; (F_1(d_e), \infty, F_3(d_e)) \\ \hline
+    v \in V(G) &amp; * &amp; [-\infty: -\infty: F_3(v) : 0 ] &amp; (-\infty , -\infty , F_3(v))
+  \end{array} \\[1em]
+  &amp;* = \Big( -\deg(v), -\sum\limits_{e \ni v} s(e), 0 \Big)
+\end{align*}\]</span> <span id="tab:rays" data-label="tab:rays"></span></p>
+<p>For each of the points <span class="math inline">\(a_e, b_e, c_e, d_e, p_e, q_e\)</span> as well as each vertex of <span class="math inline">\(G\)</span>, we have an infinite ray in <span class="math inline">\(\Sigma\)</span>. For example the ray from <span class="math inline">\(a_e\)</span> to <span class="math inline">\(a_e'\)</span>. Let us refer to each of these rays as <span class="math inline">\(p\)</span>-rays, <span class="math inline">\(c\)</span>-rays, <span class="math inline">\(a\)</span>-rays, etc.</p>
+<p>In this section, we prove that image of the <span class="math inline">\(a, b, c, d, p\)</span>, and <span class="math inline">\(q\)</span> rays do not intersect each other in <span class="math inline">\(\R^3\)</span>, or the image of the finite skeleton, <span class="math inline">\(\Gamma\)</span>. The intersections of these rays at the boundary strata of <span class="math inline">\(\mb{TP}^3\)</span> and <span class="math inline">\((\mb{TP}^1)^3\)</span> is recorded in .</p>
+<p>The direction of each of these rays in the image <span class="math inline">\(F(\Sigma)\)</span> is given by looking at the sum of the incoming slopes at the point in <span class="math inline">\(F\)</span>. For reference, these directions are also recorded in .</p>
+<div class="lemma">
+<p>The image of <span class="math inline">\([c_e,c_e')\)</span> or <span class="math inline">\([d_e,d_e')\)</span> under <span class="math inline">\(F\)</span> intersects the image of <span class="math inline">\(\Gamma\)</span> only at <span class="math inline">\(c_e\)</span> or <span class="math inline">\(d_e\)</span> respectively.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> The first two coordinates of the ray at <span class="math inline">\(c_e\)</span> and the ray at <span class="math inline">\(d_e\)</span> are identical, so we will only make a distinction between <span class="math inline">\(c\)</span>-ray or <span class="math inline">\(d\)</span>-ray when we start talking about the third coordinate.</p>
+<p>A point on <span class="math inline">\(F([c_e,c_e'))\)</span> or <span class="math inline">\(F([d_e,d_e'))\)</span> is of the form <span class="math display">\[F(c_e \text{ or } d_e) + \lambda (0,1,0)\]</span> for some <span class="math inline">\(\lambda \ge 0\)</span>. Suppose that some point of this ray coincides with <span class="math inline">\(F(x)\)</span> for some <span class="math inline">\(x \in \Gamma\)</span>, belonging to an edge <span class="math inline">\(e'\)</span>, which would mean <span class="math inline">\(F(x) = F(c_e \text{ or } d_e) + (0,\lambda,0)\)</span>.</p>
+<p>First, if <span class="math inline">\(e' \in T\)</span>, then by <span class="math inline">\(\ref{S:c}\)</span>, <span class="math inline">\(F_2(x) &lt; F_2(c_e) \le F_2(c_e) + \lambda\)</span>. Therefore, we must have <span class="math inline">\(e' \notin T\)</span>.</p>
+<p>Let <span class="math inline">\(v\)</span> denote the vertex closest to <span class="math inline">\(x\)</span>. Then we have <span class="math display">\[\dist_{e'}(v, x) = F_1(x) = F_1(c_e) = \dist_{e}(v(e), c_e).\]</span> By the interval condition, this implies that <span class="math inline">\(x \in [v, a_{e'}]\)</span> or <span class="math inline">\(x \in [b_{e'}, w]\)</span>.</p>
+<p>Now, looking at the third coordinates, we have <span class="math display">\[r(v) = F_3(x) = F_3(c_{e} \text{ or } d_e) = r(v(e) \text{ or } w(e)).\]</span> By <span class="math inline">\(\ref{R:distinct}\)</span> we must have <span class="math inline">\(v = v(e)\)</span> or <span class="math inline">\(v = w(e)\)</span>. Since the edges outside <span class="math inline">\(T\)</span> do not share a vertex, this means <span class="math inline">\(e = e'\)</span>.</p>
+<p>Since <span class="math inline">\(e = e'\)</span> and <span class="math inline">\(F_1(x) = F_1(c_{e})\)</span>, we either have <span class="math inline">\(x = c_{e}\)</span> or <span class="math inline">\(x = d_{e}\)</span>. If we started with a <span class="math inline">\(c\)</span>-ray, then <span class="math inline">\(F_3(x) = F_3(c_e)\)</span> implies <span class="math inline">\(x = c_e\)</span> because <span class="math inline">\(F_3\)</span> is antisymmetric on <span class="math inline">\([c_e,d_e]\)</span> and likewise if we started with a <span class="math inline">\(d\)</span>-ray.&nbsp;◻</p>
+</div>
+<div class="lemma">
+<p><span id="lem:ae-ray" data-label="lem:ae-ray"></span> For <span class="math inline">\(e \notin T\)</span>, the image of <span class="math inline">\([a_{e},a_{e}')\)</span> and of <span class="math inline">\([b_{e},b_{e}')\)</span> intersects the image of <span class="math inline">\(\Gamma\)</span> only at <span class="math inline">\(a_{e}\)</span> or <span class="math inline">\(b_e\)</span> respectively.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> As before, the first two coordinates of the <span class="math inline">\(a_e\)</span> and <span class="math inline">\(b_e\)</span>-rays are identical, so we will only make a distinction between <span class="math inline">\(a\)</span>-ray or <span class="math inline">\(b\)</span>-ray for the third coordinate.</p>
+<p>Suppose that <span class="math inline">\(x \in \Gamma\)</span> and <span class="math inline">\(F(x) = F(a_e \text{ or } b_e) + \lambda(0,-1,\pm 1)\)</span>. Let <span class="math inline">\(e'\)</span> be an edge containing <span class="math inline">\(x\)</span>. Since <span class="math inline">\(F_1(x) = F_1(a_{e})\)</span>, we have <span class="math inline">\(x \in [c_{e'}, p_{e'}]\)</span> or <span class="math inline">\(x \in [q_{e'}, d_{e'}]\)</span> by the interval condition. Therefore, <span class="math inline">\(F_2(x) \in [F_2(c_{e'}), F_2(p_{e'})]\)</span>.</p>
+<p>On the other hand, by <span class="math inline">\(\ref{S:c}\)</span> or <span class="math inline">\(\ref{S:disjoint}\)</span> the distance between <span class="math inline">\(F_2(x)\)</span> and <span class="math inline">\(F_2(a_{e})\)</span> is quite large if <span class="math inline">\(e' \ne e\)</span>. Specifically, if <span class="math inline">\(e' \ne e\)</span> we have <span class="math display">\[
+\lambda = F_2(a_{e}) - F_2(x) &gt; \max F_3 - \min F_3 \ge \abs{F_3(a_e \text{ or } b_e) - F_3(x)} = \lambda.
+\]</span> See for a picture of the situation.</p>
+<p>Since this is impossible, we must have <span class="math inline">\(e' = e\)</span>. Now, from <span class="math inline">\(F_1(x) = F_1(a_{e})\)</span> we have either <span class="math inline">\(x = a_{e}\)</span> or <span class="math inline">\(x = b_{e}\)</span>, and then we can use <span class="math inline">\(F_3\)</span> to distinguish between <span class="math inline">\(a_e\)</span> and <span class="math inline">\(b_e\)</span>.&nbsp;◻</p>
+</div>
+<div class="lemma">
+<p>For <span class="math inline">\(e \in T\)</span>, the image of <span class="math inline">\([a_e,a_e')\)</span> or <span class="math inline">\([b_e, b_e')\)</span> intersects the image of <span class="math inline">\(\Gamma\)</span> only at <span class="math inline">\(a_e\)</span> or <span class="math inline">\(b_e\)</span> respectively.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> Suppose that <span class="math inline">\(x \in \Gamma\)</span> and <span class="math inline">\(F(x) = F(a_e \text{ or } b_e) + (0,0, \pm \lambda)\)</span> for some <span class="math inline">\(\lambda \in \mb R_{\ge 0}\)</span>. Then in particular, <span class="math inline">\(F_1(x) = F_1(a_e)\)</span> and <span class="math inline">\(F_2(x) = F_2(a_e)\)</span> so by we have <span class="math inline">\(x = a_e\)</span> or <span class="math inline">\(x = b_e\)</span>.</p>
+<p>For the <span class="math inline">\([a_e,a_e')\)</span>-ray, we have <span class="math inline">\(F_3(b_e) &gt; F_3(a_e) \ge F_3(a_e) - \lambda = F_3(x)\)</span>. So we can’t have <span class="math inline">\(x = b_e\)</span>, hence we must have <span class="math inline">\(x = a_e\)</span>.</p>
+<p>Likewise, for the <span class="math inline">\([b_e,b_e')\)</span>-ray, we have <span class="math inline">\(F_3(a_e) &lt; F_3(b_e) \le F_3(b_e) + \lambda = F_3(x)\)</span>.&nbsp;◻</p>
+</div>
+<div class="lemma">
+<p>The image of <span class="math inline">\([p_e, p_e')\)</span> or <span class="math inline">\([q_e,q_e')\)</span> intersects the image of <span class="math inline">\(\Gamma\)</span> only at <span class="math inline">\(p_e\)</span> or <span class="math inline">\(q_e\)</span>, respectively.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> Let <span class="math inline">\(x \in \Gamma\)</span> with <span class="math inline">\(F(x) = F(p_e \text{ or } q_e) + \lambda(1,s(e),0)\)</span> and <span class="math inline">\(\lambda \ge 0\)</span>. Let <span class="math inline">\(e'\)</span> be an edge that contains <span class="math inline">\(x\)</span> and <span class="math inline">\(e \neq e'\)</span>.</p>
+<p>Suppose, for now, that <span class="math inline">\(x\)</span> is closest to <span class="math inline">\(v(e')\)</span> since this part of the argument is symmetrical.</p>
+<p>First, suppose <span class="math inline">\(e, e' \in T\)</span>. Then <span class="math inline">\(F_1(x) = F_1(p_e) + \lambda\)</span> means <span class="math inline">\(F_2(x) = s(e')F_1(x) = s(e')F_1(p_e) + s(e')\lambda\)</span>. But, on the other hand, <span class="math inline">\(F_2(x) = F_2(p_e) + s(e)\lambda = s(e)F_1(p_e) + s(e)\lambda\)</span>. This is impossible unless <span class="math inline">\(e = e'\)</span>.</p>
+<p>Next, because <span class="math inline">\(\min\{\vf(x),\vf(p_{e'})\} = F_1(x) \ge F_1(p_e) = \vf(p_e)\)</span>, we have <span class="math inline">\(\vf(p_e) \le \vf(x) \le \vf(q_e)\)</span> by the interval condition. Thus, <span class="math display">\[\lambda = F_1(x) - F_1(p_e) \le \dist(p_e,q_e) \le \dist(a_e,b_e) \le \max F_3 - \min F_3.\]</span> We should think of <span class="math inline">\(\lambda\)</span> as being small.</p>
+<p>If <span class="math inline">\(e \notin T\)</span> then already <span class="math inline">\(F_2(p_e) + s(e)\lambda \ge F_2(p_e) &gt; F_2(x)\)</span> for any <span class="math inline">\(x \in e \notin T\)</span>.</p>
+<p>If <span class="math inline">\(e \in T\)</span> but <span class="math inline">\(e' \notin T\)</span> then we appeal to <span class="math inline">\(\ref{S:F2lambda}\)</span> to see that this is impossible.</p>
+<p>Thus, <span class="math inline">\(e = e'\)</span> and from now the argument is no longer symmetric. Next, since <span class="math inline">\(F_1(p_e) = \max_{y \in e} F_1(y)\)</span>, it must be that <span class="math inline">\(\lambda = 0\)</span> and <span class="math inline">\(x \in [p_e,q_e]\)</span>. Since <span class="math inline">\(F_3\)</span> is injective on this interval, we have <span class="math inline">\(x = p_e\)</span> or <span class="math inline">\(x = q_e\)</span> depending on whether we started with a <span class="math inline">\(p\)</span>-ray or a <span class="math inline">\(q\)</span>-ray.&nbsp;◻</p>
+</div>
+<figure id="fig:ae-ray-gap" data-latex-placement="htbp" class="figure">
+<figcaption>
+Situation in
+</figcaption>
+</figure>
+<section id="comparing-between-rays" class="level4" data-number="3.5.1.1">
+<h4 data-number="3.5.1.1" class="anchored" data-anchor-id="comparing-between-rays"><span class="header-section-number">3.5.1.1</span> Comparing between rays</h4>
+<div class="note">
+<p>These proofs are all quite short and just come down to requiring some parameters being distinct.</p>
+</div>
+<div class="lemma">
+<p>Any pair of distinct <span class="math inline">\(c\)</span>-rays or pair of distinct <span class="math inline">\(d\)</span>-rays do not intersect.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> An intersection between two <span class="math inline">\(c\)</span>-rays has the form <span class="math inline">\(F(c_{e}) + (0,\lambda,0) = F(c_{e'}) + (0,\mu,0)\)</span> for some <span class="math inline">\(\lambda\)</span> and <span class="math inline">\(\mu\)</span>. Because we chose distinct values for <span class="math inline">\(F_1(c_{e}) = \dist_{e}(c_{e}, v(e))\)</span>, and <span class="math inline">\(F_1(c_{e}) = F_1(c_{e'})\)</span>, therefore <span class="math inline">\(e = e'\)</span>.</p>
+<p>For <span class="math inline">\(d\)</span>-rays, simply change <span class="math inline">\(c\)</span> to <span class="math inline">\(d\)</span> and <span class="math inline">\(v(e)\)</span> to <span class="math inline">\(w(e)\)</span>.&nbsp;◻</p>
+</div>
+<div class="lemma">
+<p>Any pair of distinct <span class="math inline">\(p\)</span>-rays or pair of distinct <span class="math inline">\(q\)</span>-rays do not intersect.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> Two <span class="math inline">\(p\)</span>-rays look like <span class="math inline">\(F(p_e) + (\lambda,s(e)\lambda,0) = F(p_{e'}) + (\mu,s(e)\mu,0)\)</span>. Because we chose distinct values of <span class="math inline">\(F_3(p_e) = r(v(e)) + \dist_e(p_e, a_e)\)</span>, and <span class="math inline">\(F_3(p_e) = F_3(p_{e'})\)</span>, therefore <span class="math inline">\(e = e'\)</span>.</p>
+<p>Likewise, we chose distinct values for <span class="math inline">\(F_3(q_e)\)</span> so no pair of distinct <span class="math inline">\(q\)</span>-rays can intersect.&nbsp;◻</p>
+</div>
+<div class="lemma">
+<p>Any pair of distinct <span class="math inline">\(a\)</span>-rays or <span class="math inline">\(b\)</span>-rays do not intersect.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> The first coordinate of every point in an <span class="math inline">\(a\)</span>-ray or <span class="math inline">\(b\)</span>-ray is <span class="math inline">\(F_1(a_e)\)</span>. By <span class="math inline">\(\ref{R:A-distinct}\)</span>, these quantities are distinct.&nbsp;◻</p>
+</div>
+<div class="lemma">
+<p>No pair of <span class="math inline">\(a, b, c, d, p\)</span>, or <span class="math inline">\(q\)</span>-rays intersect, except possibly <span class="math inline">\(a\)</span> with <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span> with <span class="math inline">\(d\)</span> and <span class="math inline">\(p\)</span> with <span class="math inline">\(q\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> Note that the first coordinates of these rays are <span class="math inline">\(F_1(a_e), F_1(c_e)\)</span> and <span class="math inline">\(F_1(p_e) + \lambda\)</span> respectively. By the interval condition, these are ordered <span class="math display">\[
+F_1(a_e) &lt; F_1(c_e) &lt; F_1(p_e) \le F_1(p_e) + \lambda. \qedhere
+\]</span>&nbsp;◻</p>
+</div>
+<div class="lemma">
+<p>An <span class="math inline">\(a\)</span>-ray cannot intersect a <span class="math inline">\(b\)</span>-ray.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> Because the values of <span class="math inline">\(F_1(a_e) = F_1(b_e)\)</span> are distinct, an <span class="math inline">\(a\)</span>-ray can only possibly intersect the <span class="math inline">\(b\)</span>-ray belonging to the same edge. But then <span class="math display">\[F_3(a_e) - \lambda \le F_3(a_e) &lt; F_3(b_e) \le F_3(b_e) + \mu\]</span> for all <span class="math inline">\(\lambda, \mu \ge 0\)</span>.&nbsp;◻</p>
+</div>
+<div class="lemma">
+<p>A <span class="math inline">\(c\)</span>-ray cannot intersect a <span class="math inline">\(d\)</span>-ray.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> Because the values of <span class="math inline">\(F_1(c_e) = F_1(d_e)\)</span> are distinct, a <span class="math inline">\(c\)</span>-ray can only possibly intersect the <span class="math inline">\(d\)</span>-ray belonging to the same edge. But then <span class="math inline">\(F_3(c_e) &lt; F_3(d_e)\)</span>.&nbsp;◻</p>
+</div>
+<div class="lemma">
+<p>A <span class="math inline">\(p\)</span>-ray cannot intersect a <span class="math inline">\(q\)</span>-ray.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> Because the values of <span class="math inline">\(F_1(p_e) = F_1(q_e)\)</span> are distinct, a <span class="math inline">\(p\)</span>-ray can only possibly intersect the <span class="math inline">\(q\)</span>-ray belonging to the same edge. But then <span class="math inline">\(F_3(p_e) &lt; F_3(q_e)\)</span>.&nbsp;◻</p>
+</div>
+<div class="lemma">
+<p>Two distinct vertex rays do not intersect.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> Note that the third coordinate of a vertex ray is <span class="math inline">\(F_3(v) = r(v)\)</span> and these values are distinct by <span class="math inline">\(\ref{R:distinct}\)</span>.&nbsp;◻</p>
+</div>
+<div class="lemma">
+<p>[]{#vertex c a p label=“vertex c a p”} A vertex ray does not intersect an <span class="math inline">\(c, d, a, b, p\)</span>, or <span class="math inline">\(q\)</span>-ray.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> Note that the first coordinate of a vertex ray is <span class="math display">\[F_1(v) - \lambda \deg(v) = - \lambda \deg(v) \le 0 &lt; F_1(c_e) &lt; F_1(a_e) &lt; F_1(p_e). \qedhere
+\]</span>&nbsp;◻</p>
+</div>
+</section>
+</section>
+</section>
+<section id="sec:compactifications" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="sec:compactifications"><span class="header-section-number">3.6</span> Fully and totally faithfulness</h2>
+<p>In this section we prove Theorem <span class="math inline">\(\ref{ThmA}\)</span> from the introduction. The majority of the work was done in the previous section. In this section we show that all the assumptions we made there can actually be achieved. We fix a Mumford curve <span class="math inline">\(X\)</span>.</p>
+<div class="theorem">
+<p>[]{#thm totally faithful label=“thm totally faithful”} Let <span class="math inline">\(Y\)</span> be a proper toric variety of dimension three. Then there exists a morphism <span class="math inline">\(\varphi \colon X \to Y\)</span> such that the induced tropicalization is totally faithful.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> Let <span class="math inline">\(\Gamma\)</span> be a finite skeleton of <span class="math inline">\(X\)</span>. By simply adding a leaf edge to <span class="math inline">\(\Gamma\)</span>, we may assume that <span class="math inline">\(\Gamma\)</span> has a leaf edge. We pick a graph model <span class="math inline">\(G = (V, E)\)</span> for the <span class="math inline">\(\Lambda\)</span>-metric graph <span class="math inline">\(\Gamma\)</span>, and we chose the points <span class="math inline">\(c_e,a_e, p_e, q_e, b_e, d_e\)</span> satisfying the interval condition, and we pick values <span class="math inline">\(r(v)\)</span> such that <span class="math inline">\(\ref{R:distinct}\)</span> and <span class="math inline">\(\ref{R:A-distinct}\)</span> are satisfied. Now since we assumed that <span class="math inline">\(\Gamma\)</span> has a leaf edge, Lemma <span class="math inline">\(\ref{Sispossible}\)</span> shows that we can pick <span class="math inline">\(s(e)\)</span> for <span class="math inline">\(e \in E\)</span> such that <span class="math inline">\(\ref{S:distinct}\)</span>–<span class="math inline">\(\ref{S:coprime}\)</span> are satisfied.</p>
+<p>The rational functions <span class="math inline">\(f_1,f_2,f_3\)</span> constructed in Propositions <span class="math inline">\(\ref{D3 lift}\)</span>, <span class="math inline">\(\ref{D1 lift}\)</span> and <span class="math inline">\(\ref{D2 lift}\)</span> define a rational map <span class="math inline">\(X \to \G_m^3\)</span>. Identifying the dense torus of <span class="math inline">\(Y\)</span> with <span class="math inline">\(\G_m^3\)</span> and using the fact that both <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are proper, we obtain a morphism <span class="math inline">\(\varphi \colon X \to Y\)</span>.</p>
+<p>By Proposition <span class="math inline">\(\ref{prop choosing parameters}\)</span>, the map <span class="math inline">\(\trop_{\varphi}\!|_{\mathring \Sigma(\varphi)}\)</span> is injective. By Proposition <span class="math inline">\(\ref{prop inj implies faithful}\)</span>, this means that <span class="math inline">\(\trop_{\varphi}\)</span> is totally faithful.&nbsp;◻</p>
+</div>
+<div class="lemma">
+<p><span id="Sispossible" data-label="Sispossible"></span> If <span class="math inline">\(\Gamma\)</span> has a leaf edge, it is possible to pick <span class="math inline">\(s(e)\)</span> in a way such that they satisfy <span class="math inline">\(\ref{S:distinct}\)</span>–<span class="math inline">\(\ref{S:coprime}\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> Let us focus on <span class="math inline">\(\ref{S:coprime}\)</span> first. Pick any set of numbers <span class="math inline">\(s(e)\)</span> for all <span class="math inline">\(e \in E\)</span>. We pick a point <span class="math inline">\(z\)</span> that lies in the interior of an edge and subdivide <span class="math inline">\(\Gamma\)</span> by introducing <span class="math inline">\(z\)</span> as a vertex. Let <span class="math inline">\(v\)</span> and <span class="math inline">\(w\)</span> be two vertices of <span class="math inline">\(\Gamma\)</span>, joint by an edge <span class="math inline">\(e\)</span>. Note that one can always achieve that <span class="math inline">\(\ref{S:coprime}\)</span> holds at <span class="math inline">\(v\)</span> by changing <span class="math inline">\(s(e)\)</span> an appropriate amount.</p>
+<p>Note further that for any vertex <span class="math inline">\(v\)</span> except <span class="math inline">\(z\)</span>, their exists a vertex <span class="math inline">\(w\)</span> that lies closer to <span class="math inline">\(z\)</span> that <span class="math inline">\(v\)</span>. For every <span class="math inline">\(v\)</span> fix such a choice <span class="math inline">\(w_v\)</span>. Now working ones way closer to <span class="math inline">\(z\)</span>, by each time changing <span class="math inline">\(s(e_v)\)</span>, where <span class="math inline">\(e_v\)</span> is the edge joining <span class="math inline">\(v\)</span> and <span class="math inline">\(w_v\)</span>, we get <span class="math inline">\(S(6)\)</span> to hold for all vertices except <span class="math inline">\(z\)</span>. We now add a leaf edge <span class="math inline">\(e\)</span> at <span class="math inline">\(z\)</span> and are done, since we can pick <span class="math inline">\(s(e)\)</span> in a way such that <span class="math inline">\(\ref{S:coprime}\)</span> holds at <span class="math inline">\(z\)</span>.</p>
+<p>The other properties can all be achieved by making the <span class="math inline">\(s(e)\)</span> very large with large differences between them. This can be achieved by adding multiples of <span class="math inline">\(\prod_{v \in \Gamma} \deg(v)\)</span> to the <span class="math inline">\(s(e)\)</span>, so they remain coprime.&nbsp;◻</p>
+</div>
+<p>Now let us take a closer look at two particular toric varieties: <span class="math inline">\(\Proj^3\)</span> and <span class="math inline">\((\Proj^1)^3\)</span>. The functions <span class="math inline">\(f_1, f_2, f_3\)</span> are the ones constructed in Propositions <span class="math inline">\(\ref{D3 lift}\)</span>, <span class="math inline">\(\ref{D1 lift}\)</span> and <span class="math inline">\(\ref{D2 lift}\)</span> with the parameters chosen as in Section <span class="math inline">\(\ref{sec:params}\)</span>.</p>
+<div class="proposition">
+<p>Let <span class="math inline">\(\varphi \colon X \to \Proj^3; \; \; x \mapsto [f_1(x) : f_2(x) : f_3(x) : 1]\)</span>. Then the induced tropicalization is <em>not</em> fully faithful.</p>
+</div>
+<div class="theorem">
+<p>[]{#thm fully faithful label=“thm fully faithful”} Let <span class="math inline">\(\varphi \colon X \to (\Proj^1)^3; \; \; x \mapsto (f_1(x), f_2(x), f_3(x))\)</span>. Then the induced tropicalization is fully faithful.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> Both these statements follow from that lists the endpoints of the rays in the respective compactifications together with the requirements of that force the endpoints to be distinct.&nbsp;◻</p>
+</div>
+</section>
+<section id="sec:res-of-singularities" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="sec:res-of-singularities"><span class="header-section-number">3.7</span> Resolution of singularities</h2>
+<section id="a-conceptual-approach" class="level3" data-number="3.7.1">
+<h3 data-number="3.7.1" class="anchored" data-anchor-id="a-conceptual-approach"><span class="header-section-number">3.7.1</span> A conceptual approach</h3>
+<p>Throughout this section, we fix a Mumford curve <span class="math inline">\(X\)</span> and a morphism <span class="math inline">\(\varphi \colon X \to Y\)</span> for a toric variety <span class="math inline">\(Y\)</span> that induces a fully faithful tropicalization.</p>
+<div class="definition">
+<p><span id="def:local-degree-of-non-smoothness" data-label="def:local-degree-of-non-smoothness"></span> Let <span class="math inline">\(\Trop_{\vf}(X)\)</span> be the corresponding tropical curve in <span class="math inline">\(\R^n\)</span> and let <span class="math inline">\(x \in \Trop_\vf(X)\)</span>. We define the <em>local degree of non-smoothness</em> of <span class="math inline">\(\Trop_\vf(X)\)</span> at <span class="math inline">\(x\)</span> to be <span class="math display">\[\begin{align}
+  \label{eq local degree of smoothness}
+  n_{\vf}(x) = \deg(x) - 1 - \max \{ k \mid &amp;\text{ tangent vectors } v_1,\dots,v_k \\
+  \nonumber                                         &amp;\text{ span a saturated lattice of rank } k\}.
+\end{align}\]</span></p>
+</div>
+<div class="note">
+<p>Consider the tropical curve in Figure <span class="math inline">\(\ref{fig:wagner-construction}\)</span>. The circled point <span class="math inline">\(x\)</span> has degree <span class="math inline">\(4\)</span>, one can find two tangent vectors that span <span class="math inline">\(\Z^2\)</span>, but any three will still span <span class="math inline">\(\Z^2\)</span>. We conclude that <span class="math inline">\(n_\varphi(x) = 1\)</span>.</p>
+<p>In general, <span class="math inline">\(x\)</span> is a smooth point if and only if <span class="math inline">\(n_{\vf}(x) = 0\)</span>.</p>
+</div>
+<div class="theorem">
+<p><span id="thm:resolution" data-label="thm:resolution"></span> With notation as above, there exists a rational function <span class="math inline">\(f\)</span> on <span class="math inline">\(X\)</span> such that if we denote by <span class="math inline">\(\varphi' \colon X \to Y \times \Proj^1, x \mapsto (\varphi(x), f(x))\)</span> the associated embedding, <span class="math inline">\(\varphi'\)</span> is fully faithful and <span class="math display">\[\begin{align*}
+n_{\varphi'}(z) =
+\begin{cases} n_{\varphi}(z) -1 &amp;\text{ if } n_{\varphi}(z) &gt; 0 \\
+0 &amp;\text{ if } n_{\varphi}(z) = 0
+\end{cases}
+\end{align*}\]</span> for all <span class="math inline">\(z \in \Sigma(\varphi)\)</span>.</p>
+</div>
+<figure id="figure resolution" data-latex-placement="htbp" class="figure">
+<figcaption>
+The graph of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>F</mi><msub><mi>e</mi><mi>k</mi></msub></msub><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F_{e_k}(v)</annotation></semantics></math> along the edges <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>e</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">e_k(v)</annotation></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>e</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">e_0(v)</annotation></semantics></math>. The function <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>F</mi><msub><mi>e</mi><mi>k</mi></msub></msub><annotation encoding="application/x-tex">F_{e_k}</annotation></semantics></math> is constant <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> on all other edges.
+</figcaption>
+</figure>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> For each vertex <span class="math inline">\(z\)</span> in <span class="math inline">\(\Sigma_{\varphi}\)</span> such that <span class="math inline">\(n_{\varphi'}(z) &gt; 0\)</span>, pick tangent vectors <span class="math inline">\(e(z)_2,\dots,e(z)_{k+1}\)</span> which span a saturated lattice as in <span class="math inline">\(\eqref{eq local degree of smoothness}\)</span>. Further, fix two other adjacent edges <span class="math inline">\(e(z)_0\)</span> and <span class="math inline">\(e(z)_1\)</span>. In both <span class="math inline">\(e(z)_0\)</span> and <span class="math inline">\(e(z)_1\)</span> we choose points <span class="math inline">\(p(z)_i, q(z)_i, r(z)_i\in e(v)_i\)</span> that are close to <span class="math inline">\(z\)</span>, in the sense that they are closer to <span class="math inline">\(z\)</span> then to the other vertex of <span class="math inline">\(e(z)_i\)</span>. Further they should satisfy <span class="math inline">\(\dist(p(z)_i, z) = \dist(q(z)_i, r(z)_i)\)</span>.</p>
+<p>We now let <span class="math display">\[\begin{align*}
+D_z &amp;= -p(z)_{1} - q(z)_{1} + r(z)_{1} + p(z)_{0} + q(z)_0 - r(z)_0 \text{ and } \\
+D &amp;= \sum_{z \in \Sigma, n(z) &gt; 1 } D_z.
+\end{align*}\]</span> Let <span class="math inline">\(\Gamma\)</span> be the finite skeleton obtained from <span class="math inline">\(\Sigma(\varphi)\)</span> that is obtained by removing the infinite edges. Let <span class="math inline">\(\Gamma'\)</span> be a subdivision of <span class="math inline">\(\Gamma\)</span> such that all the <span class="math inline">\(r(v), q(v), p(v)\)</span> are vertices. Now we pick edges <span class="math inline">\(e_1,\dots,e_g\)</span> of <span class="math inline">\(\Gamma\)</span> that form the complement of a spanning tree and in each edge we pick points <span class="math inline">\(s_1^j,s_2^j, s_3^j, s_4^j\)</span> that occur on <span class="math inline">\(e_j\)</span> in this order and satisfy <span class="math inline">\(d_{e_j}(s_1^j, s_2^j) = d_{e_j}(s_3^j, s_4^j)\)</span>. Denote by <span class="math inline">\(P\)</span> the divisor <span class="math display">\[\begin{align*}
+P = \sum_{j=1}^g s_1^j - s_2^j - s_3^j + s_4^j
+\end{align*}\]</span> on <span class="math inline">\(\Gamma\)</span>. Now by the lifting theorem (), we find lifts of all points in the support of <span class="math inline">\(D + P\)</span> such that the divisors <span class="math inline">\(D'\)</span> and <span class="math inline">\(P'\)</span> satisfy that <span class="math inline">\(D' + P'\)</span> is principal and <span class="math inline">\(\tau_* P' = P\)</span> and <span class="math inline">\(\tau_* D' = D\)</span>.</p>
+<p>Let <span class="math inline">\(f\)</span> be such that <span class="math inline">\(\divisor(f) = D' + P'\)</span>. We claim that <span class="math inline">\(f\)</span> has the required properties. One checks easily that the tropicalization is again fully faithful.</p>
+<p>Let <span class="math inline">\(z\)</span> be a vertex of <span class="math inline">\(\Sigma(\varphi)\)</span> and <span class="math inline">\(v_1,\dots,v_{k+1}\)</span> be as above. Then the images of the tangent vectors at <span class="math inline">\(z\)</span> are now <span class="math display">\[\begin{equation}
+\label{vectors new lattice}
+(v_1, 1) \; (v_2, 0) \dots (v_{k+1}, 0).
+\end{equation}\]</span> The lattice <span class="math inline">\(L'\)</span> spanned by the vectors in <span class="math inline">\(\eqref{vectors new lattice}\)</span> is of rank <span class="math inline">\(k+1\)</span>. We have <span class="math inline">\(\Z^{n+1} / L' \cong \Z^n / L\)</span>, using the map <span class="math display">\[\begin{align*}
+\Z^{n+1} \to \Z^n; (x_1,\dots,x_n) \mapsto (x_1 - v^1 x_{n+1}, \dots , x_n - v^n x_{n+1}),
+\end{align*}\]</span> where <span class="math inline">\(v_1 = (v^1,\dots,v^n)\)</span>. In particular, <span class="math inline">\(L'\)</span> is saturated. Since we do not add any edges at <span class="math inline">\(z\)</span>, we have <span class="math inline">\(n_{\varphi'}(z) = n_{\varphi}(z) -1\)</span>.</p>
+<p>If <span class="math inline">\(z\)</span> is a vertex with <span class="math inline">\(n_{\varphi}(z) = 1\)</span>, then <span class="math inline">\(\log \vert f \vert\)</span> is constant in a neighborhood of <span class="math inline">\(z\)</span> and thus <span class="math inline">\(n_{\varphi'}(z) = 1\)</span>.</p>
+<p>If <span class="math inline">\(z\)</span> is one of the points in the support of <span class="math inline">\(D\)</span>, then it is contained in an edge of <span class="math inline">\(\Sigma\)</span>. Denote by <span class="math inline">\(w\)</span> the vector in the direction of <span class="math inline">\(e\)</span> in <span class="math inline">\(\Trop_{\varphi}(X)\)</span>. Then <span class="math inline">\(z\)</span> is of degree <span class="math inline">\(3\)</span> in <span class="math inline">\(\Sigma'\)</span> and the set of direction vectors is either <span class="math display">\[\begin{align*}
+\{(w, 1); (w, 0); (0, -1)\} \text{ or } \{(w, -1) ; (w, 0) ; (0, 1) \}.
+\end{align*}\]</span> In particular, those span a saturated lattice of rank <span class="math inline">\(2\)</span> and <span class="math inline">\(n_{\varphi'}(z) = 1\)</span>.&nbsp;◻</p>
+</div>
+<div class="corollary">
+<p>[]{#Cor resolution of singularities label=“Cor resolution of singularities”} Let <span class="math inline">\(n(\varphi) = \max_{z \in \Sigma} (n_{\varphi}(x))\)</span>. Then there exist <span class="math inline">\(n(\varphi)\)</span> rational functions <span class="math inline">\(f_1,\dots,f_{n(\varphi)}\)</span> on <span class="math inline">\(X\)</span> such that if we denote by <span class="math display">\[\begin{align*}
+\varphi' \colon X &amp;\to Y \times (\Proj^1)^{n(\vf)}, \\
+x &amp;\mapsto ( \varphi(x), f_1(x), \dots, f_{n(\varphi)} )
+\end{align*}\]</span> the associated embedding, <span class="math inline">\(\Trop_\varphi'(X)\)</span> is smooth.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> This follows by applying Theorem <span class="math inline">\(\ref{thm:resolution}\)</span> inductively until <span class="math inline">\(n_{\varphi'}(z) = 0\)</span> for all <span class="math inline">\(z\)</span>.&nbsp;◻</p>
+</div>
+</section>
+<section id="application-to-our-situation" class="level3" data-number="3.7.2">
+<h3 data-number="3.7.2" class="anchored" data-anchor-id="application-to-our-situation"><span class="header-section-number">3.7.2</span> Application to our situation</h3>
+<p>In this section, we prove the following theorem:</p>
+<div class="theorem">
+<p>[]{#theorem smooth embedding label=“theorem smooth embedding”} Let <span class="math inline">\(X\)</span> be a Mumford curve. Let <span class="math inline">\(C\)</span> be the maximal degree of a vertex on the minimal skeleton <span class="math inline">\(\Gamma\)</span> of <span class="math inline">\(X\)</span>. Then there exists a map <span class="math inline">\(X \to (\Proj^1)^{C+2}\)</span> that induces a smooth tropicalization of <span class="math inline">\(X\)</span>.</p>
+</div>
+<div class="note">
+<p>This is <span class="math inline">\(3\)</span> more than the optimal bound of <span class="math inline">\(C-1\)</span> that is determined by the definition of smoothness in terms of spans of direction vectors (c.f. ).</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> Let <span class="math inline">\(X \to (\Proj^1)^{3}\)</span> be a map that induces by fully faithful tropicalization, as in . Note that the maximum degree of a vertex in <span class="math inline">\(\Sigma(\varphi)\)</span> is <span class="math inline">\(C+1\)</span>, as we add one infinite edge at every vertex. Let <span class="math inline">\(z\)</span> be a vertex of <span class="math inline">\(\Gamma\)</span> and <span class="math inline">\(e_1,\dots,e_k\)</span> the adjacent edges. Let <span class="math inline">\(e_0\)</span> be the adjacent infinite edge in <span class="math inline">\(\Sigma\)</span>. The tangent vectors in the tropicalization we constructed are of the form <span class="math display">\[
+(1, s_{e_1}, 0), \dots , (1, s_{e_k}, 0), (k, - \sum s_{e_i}, 0).
+\]</span> Unfortunately, no two of these span a saturated lattice of rank <span class="math inline">\(2\)</span>. We conclude that <span class="math inline">\(n_{\varphi}(z) = \deg_{\Sigma}(x) - 2 = \deg_{\Gamma}(z) -1\)</span>.</p>
+<p>Since all other <span class="math inline">\(z \in \Sigma(\varphi)\)</span> are at most trivalent, we conclude that <span class="math inline">\(n(\varphi) = C - 1\)</span>.</p>
+<p>The result now follows from and the fact that <span class="math inline">\(C -1 + 3 = C + 2\)</span>.&nbsp;◻</p>
+</div>
+<div class="corollary">
+<p><span id="cor:smooth-tropicalization" data-label="cor:smooth-tropicalization"></span> Let <span class="math inline">\(X\)</span> be a Mumford curve of genus <span class="math inline">\(g\)</span>. Then there exists a map <span class="math inline">\(X \to (\Proj^1)^{2g+2}\)</span> that induces a smooth tropicalization of <span class="math inline">\(X\)</span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> The minimal skeleton of a genus <span class="math inline">\(g\)</span> Mumford curve has first Betti number <span class="math inline">\(g\)</span>. Any vertex in a graph with genus <span class="math inline">\(g\)</span> has degree at most <span class="math inline">\(2g\)</span>. Thus the Corollary follows from Theorem <span class="math inline">\(\ref{theorem smooth embedding}\)</span>.&nbsp;◻</p>
+</div>
+</section>
+</section>
+<section id="sec:genus2" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="sec:genus2"><span class="header-section-number">3.8</span> A genus 2 curve</h2>
+<p>A construction for tropicalizing certain genus 2 Mumford curves has been given by Wagner <span class="citation" data-cites="Wag">(<a href="#ref-Wag" role="doc-biblioref">Wagner 2017</a>)</span>. For skeleta consisting of two loops joined at a common point, his construction is pictured in . In ambient dimension <span class="math inline">\(2\)</span>, there is an intersection point. Wagner fixes this by adding in a third rational function to resolve the crossing in ambient dimension <span class="math inline">\(3\)</span>.</p>
+<figure id="fig:wagner-construction" data-latex-placement="htbp" class="figure">
+<figcaption>
+First step of Wagner’s construction of a tropicalization of a genus two curve with an intersection circled.
+</figcaption>
+</figure>
+<p>Wagner’s construction does not consider the singularity at the four-valent vertex and further analysis is required to show this point can be made smooth.</p>
+<p>In this section, we show how to approach such tropicalization questions combinatorially from a rough-draft picture and how resolving this four-valent point comes “for free” with our approach.</p>
+<section id="picturing-the-construction" class="level3" data-number="3.8.1">
+<h3 data-number="3.8.1" class="anchored" data-anchor-id="picturing-the-construction"><span class="header-section-number">3.8.1</span> Picturing the construction</h3>
+<p>Picturing how the skeleton should be embedded in <span class="math inline">\(\mb{TP}^{3}\)</span> tells us how to construct the divisors. The first picture we visualize is just two hexagons attached at a common vertex and contained in the planes <span class="math inline">\(z = 0\)</span> and <span class="math inline">\(x = y\)</span> respectively. Second, we figure out how all the infinite rays should go so that the rays have directions <span class="math inline">\((-1,0,0)\)</span> or <span class="math inline">\((0,-1,0)\)</span> or <span class="math inline">\((0,0,-1)\)</span> or <span class="math inline">\((1,1,1)\)</span> so that we can guarantee that they do not intersect in the boundary strata of <span class="math inline">\(\mb{TP}^3\)</span>. This gives us the picture of .</p>
+<figure id="fig:genus2roughDraft" data-latex-placement="htbp" class="figure">
+<figcaption>
+First draft of how the genus 2 skeleton is embedded in <span class="math inline"><span class="math inline">\(\mb{TP}^3\)</span></span>.
+</figcaption>
+</figure>
+<p>Let <span class="math inline">\(\Xan\)</span> be the analytification of a curve whose skeleton consists of two loops, <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span>, connected at a common point, <span class="math inline">\(\omega\)</span>.</p>
+<p>In order to form the hexagons, we need to choose <span class="math inline">\(5\)</span> points spaced equidistant around each loop of the skeleton. To that end, let <span class="math inline">\(\alpha_1,\dots,\alpha_5\)</span> be points spaced equidistant around <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta_1,\dots,\beta_5\)</span> equidistant around <span class="math inline">\(\beta\)</span>. See .</p>
+<figure id="fig:genus2skeleton" data-latex-placement="tbp" class="figure">
+<figcaption>
+Skeleton <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi mathvariant="normal">Γ</mi><annotation encoding="application/x-tex"></annotation></semantics></math> of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>.
+</figcaption>
+</figure>
+<p>We will arrange so that <span class="math inline">\(\alpha\)</span> is the hexagon in the <span class="math inline">\(x = y\)</span> plane and <span class="math inline">\(\beta\)</span> is in the <span class="math inline">\(z = 0\)</span> plane.</p>
+<p>For the first divisor, we note that the <span class="math inline">\(x\)</span>-coordinate stays constant between <span class="math inline">\(\omega\)</span> and <span class="math inline">\(\alpha_1\)</span>, then decreases linearly, with slope <span class="math inline">\(1\)</span>, from <span class="math inline">\(\alpha_1\)</span> to <span class="math inline">\(\alpha_3\)</span> and so on. Writing down where the slope changes gives us the divisor <span class="math display">\[\alpha_1 - \alpha_3 - \alpha_4 + \beta_2 + \beta_3 - \beta_5.\]</span></p>
+<p>Doing the same for the <span class="math inline">\(y\)</span>-coordinate, gives us the divisor <span class="math display">\[\alpha_1 - \alpha_3 - \alpha_4 - \beta_1 + \beta_3 + \beta_4.\]</span> The <span class="math inline">\(\alpha\)</span>-hexagon is contained in the <span class="math inline">\(x = y\)</span> plane, so it makes sense that the first three terms of each divisor are identical. However, this presents a problem because we need the lifting theorem to choose lifts for us on a break-divisor and we don’t have any points we can allow the lifting theorem to choose for us on the <span class="math inline">\(\alpha\)</span>-cycle.</p>
+<p>We also need to consider the infinite rays. For example, at <span class="math inline">\(\alpha_2\)</span> we have a ray going straight up (direction: <span class="math inline">\((0,1,0)\)</span>) and then branching in the directions <span class="math inline">\((-1,0,0)\)</span>, <span class="math inline">\((0,-1,0)\)</span> and <span class="math inline">\((1,1,1)\)</span>. Thus we have two rays that have a non-zero <span class="math inline">\(x\)</span>-coordinate and two rays that have a non-zero <span class="math inline">\(y\)</span>-coordinate. Therefore, we need to lift <span class="math inline">\(\alpha_2\)</span> to <span class="math inline">\(x_{2,0} - x_{2,1}\)</span> and <span class="math inline">\(x_{2,0} - x_{2,2}\)</span> for the <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> coordinates respectively.</p>
+</section>
+<section id="a-proper-construction" class="level3" data-number="3.8.2">
+<h3 data-number="3.8.2" class="anchored" data-anchor-id="a-proper-construction"><span class="header-section-number">3.8.2</span> A proper construction</h3>
+<p>In order to construct this embedding properly, we first need to choose 4 points <span class="math inline">\(\gamma_1,\dots,\gamma_4\)</span> spaced equidistant between two previously marked points, let’s say <span class="math inline">\(\omega\)</span> and <span class="math inline">\(\alpha_1\)</span> and another four points <span class="math inline">\(\delta_1,\dots,\delta_4\)</span> spaced equidistant between <span class="math inline">\(\beta_1\)</span> and <span class="math inline">\(\beta_2\)</span>. These points provide for us break-divisors which we can feed into . These points are also pictured in .</p>
+<p>As in , we apply to the data of where the break divisors are the sum of the circled quantities. This yields three piecewise-linear function <span class="math inline">\(F_1, F_2, F_3\)</span> from the extended skeleton to <span class="math inline">\(\TT \mb P^1\)</span>.</p>
+<p><span class="math inline">\(\begin{array}[t]{c|c}
+        \tau_* D_1 &amp; D_1  \\ \hline
+        + \alpha_1 &amp; \circled{x_1} \\
+                   &amp; x_{2,0} - x_{2,1} \\
+        - \alpha_3 &amp; - x_{3,1} \\
+        - \alpha_4 &amp; - x_{4,1} \\ \hline
+        +  \beta_2 &amp; \circled{y_{2,0}} \\
+        +  \beta_3 &amp; y_{3,0} \\
+                   &amp; y_{4,0} - y_{4,1} \\
+         - \beta_5 &amp; - y_5 \\ \hline
+                   &amp; u_{2,0} - u_{2,1} \\
+                   &amp; u_{3,0} - u_{3,1} \\ \hline
+                   &amp; v_{2,0} - v_{2,1} \\
+                   &amp; v_{3,0} - v_{3,1}
+    \end{array}\)</span> <span class="math inline">\(\begin{array}[t]{c|c}
+        \tau_* D_2 &amp; D_2  \\ \hline
+        + \alpha_1 &amp; x_1 \\
+                   &amp; x_{2,0} - x_{2,2} \\
+        - \alpha_3 &amp; - x_{3,2} \\
+        - \alpha_4 &amp; - x_{4,2} \\ \hline
+         - \beta_1 &amp; - \circled{y_1} \\
+                   &amp; y_{2,0} - y_{2,2} \\
+         + \beta_3 &amp; y_{3,0} \\
+         + \beta_4 &amp; y_{4,0} \\ \hline
+        - \gamma_1 &amp; - \circled{u_1} \\
+        + \gamma_2 &amp;   u_{2,0} \\
+        + \gamma_3 &amp;   u_{3,0} \\
+        - \gamma_4 &amp; - u_4 \\ \hline
+                   &amp; v_{2,0} - v_{2,2} \\
+                   &amp; v_{3,0} - v_{3,2}
+    \end{array}\)</span> <span class="math inline">\(\begin{array}[t]{c|c}
+        \tau_* D_3 &amp; D_3  \\ \hline
+        + \alpha_1 &amp; x_1 \\
+        + \alpha_2 &amp; x_{2,0} \\
+        - \alpha_4 &amp; - x_{4,3} \\
+        - \alpha_5 &amp; -\circled{x_5} \\ \hline
+                   &amp; y_{2,0} - y_{2,3} \\
+                   &amp; y_{3,0} - y_{3,3} \\
+                   &amp; y_{4,0} - y_{4,3} \\ \hline
+                   &amp; u_{2,0} - u_{2,3} \\
+                   &amp; u_{3,0} - u_{3,3} \\ \hline
+        - \delta_1 &amp; - \circled{v_1}   \\
+        + \delta_2 &amp; v_{2,0} \\
+        + \delta_3 &amp; v_{3,0} \\
+        - \delta_4 &amp; - v_4
+    \end{array}\)</span> <span id="tab:listofdivisors" data-label="tab:listofdivisors"></span></p>
+<p>Here the notation for the lifts is as follows:</p>
+<ul>
+<li><p><span class="math inline">\(x\)</span>’s correspond to <span class="math inline">\(\alpha\)</span>’s, <span class="math inline">\(y\)</span>’s to <span class="math inline">\(\beta\)</span>’s, <span class="math inline">\(u\)</span>’s to <span class="math inline">\(\gamma\)</span>’s and <span class="math inline">\(v\)</span>’s to <span class="math inline">\(\delta\)</span>’s</p></li>
+<li><p>lifts with a single subscript are the unique lift of that point in <span class="math inline">\(\Xan\)</span> (and this lift is consistent for each divisor)</p></li>
+<li><p>for a lift with two subscripts, e.g.&nbsp;<span class="math inline">\(x_{i,j}\)</span>, the first subscript represents the index of the corresponding point of <span class="math inline">\(\Gamma\)</span> (so <span class="math inline">\(x_{i,j}\)</span> is a lift of <span class="math inline">\(\alpha_i\)</span>). The second subscript corresponds to which divisor the lift is for (e.g.&nbsp;<span class="math inline">\(x_{i,j}\)</span> is a lift for <span class="math inline">\(D_j\)</span>). If the second subscript is <span class="math inline">\(0\)</span>, the lift appears in all three of <span class="math inline">\(D_1,D_2,D_3\)</span> (and again, the lift is consistent).</p></li>
+</ul>
+<p>We choose multiple lifts of the same point of <span class="math inline">\(\Gamma\)</span> in order to ensure the resulting tropicalization is “injective at infinity” i.e.&nbsp;we have an embedding in <span class="math inline">\(\mb{TP}^3\)</span>. This is achieved by choosing the lifts in such a way that all the infinite rays have directions <span class="math inline">\((-1,0,0), (0,-1,0), (0,0,-1)\)</span> or <span class="math inline">\((1,1,1)\)</span>.</p>
+<p>Having done this, we need to ensure smoothness, and this requires us to choose the lifts over a point <span class="math inline">\(p\)</span> to share a common initial segment of length <span class="math inline">\(\ell(p)\)</span> as in .</p>
+<figure id="fig:genus2commonedge" data-latex-placement="htbp" class="figure">
+<figcaption>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>α</mi><mn>2</mn></msub><annotation encoding="application/x-tex">_2</annotation></semantics></math> and its lifts (dashed lines are infinite).
+</figcaption>
+</figure>
+<div class="proposition">
+<p>The data in allows us, via , to find rational functions <span class="math inline">\(f_1,f_2,f_3\)</span> on <span class="math inline">\(\Xan\)</span> whose divisors are <span class="math inline">\(D_1, D_2,D_3\)</span> and such that <span class="math inline">\(\divisor(\log |f_i|) = \tau_* D_i\)</span> for all <span class="math inline">\(i\)</span>. As before, we let <span class="math inline">\(F = (F_1,F_2,F_3)\)</span>.</p>
+<p>For convenience, we will assume that <span class="math inline">\(F(v) = (0,0,0)\)</span>. <span class="math inline">\(\qed\)</span></p>
+</div>
+</section>
+<section id="sec:genus2isff" class="level3" data-number="3.8.3">
+<h3 data-number="3.8.3" class="anchored" data-anchor-id="sec:genus2isff"><span class="header-section-number">3.8.3</span> Injective, smooth and fully-faithful</h3>
+<p>The goal of this section is to explain why this construction is smooth and fully-faithful and how to choose the appropriate parameters to make the construction injective.</p>
+<p>First, we will explain how the picture we started with () does not have any crossings. After that, we will explain how to choose the data corresponding to <span class="math inline">\(\gamma_1,\dots,\gamma_4,\delta_1,\dots,\delta_4\)</span> to get an injective lift.</p>
+<figure id="fig:genus2planes" data-latex-placement="tbp" class="figure">
+<figcaption>
+The <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>x</mi><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x = y</annotation></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z = 0</annotation></semantics></math> planes in our construction. Dashed lines represent where the other hexagons are (outside the planes).
+</figcaption>
+</figure>
+<p>The following Proposition is included for completeness, to show that we have a crossing-free tropical variety in . If the reader is sufficiently convinced by the image in , they may prefer to continue reading the proof in .</p>
+<div class="proposition">
+<p>The rough draft in does not contain any crossings.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> To start: the two hexagons do not cross each other because they are separated by the plane <span class="math inline">\(x + y = 0\)</span>.</p>
+<p>Second, the rays starting at the hexagons do not cross the hexagons. These rays can all be separated by a plane that contains one of the edges of the hexagon at the vertex where the ray originates.</p>
+<p>Also, the rays starting at the hexagons do not intersect other such rays. We can see this in or by writing down the rays.</p>
+<p>For example, the rays of the <span class="math inline">\(\beta\)</span> hexagon have <span class="math inline">\(z = 0\)</span> and do not have a chance of intersecting most of the rays of the <span class="math inline">\(\alpha\)</span> hexagon. If we extend the lines of the <span class="math inline">\(\beta\)</span> hexagon to infinity in , they separate all the rays, including the one ray of the <span class="math inline">\(\alpha\)</span> hexagon.</p>
+<p>Lastly, we have all the infinite rays that branch off of another ray. Let us first consider those rays in the direction <span class="math inline">\((-1,0,0)\)</span>. Of course, none of these rays will intersect each other because they are parallel.</p>
+<p>Neither will they intersect the rays in the direction <span class="math inline">\((0,-1,0)\)</span> since every ray in the direction <span class="math inline">\((-1,0,0)\)</span> lies on one side of the plane <span class="math inline">\(x = y\)</span> and every ray in the direction <span class="math inline">\((0,-1,0)\)</span> on the other.</p>
+<p>Nor will they intersect the hexagons or the rays coming off of the hexagons which we can see by examining the position of each of the rays with respect to the planes <span class="math inline">\(x = y\)</span>, <span class="math inline">\(z = 0\)</span> or <span class="math inline">\(x + y = 0\)</span>. gives some insight to this.</p>
+<p>For example, at <span class="math inline">\(\alpha_2\)</span>, the ray in the <span class="math inline">\((-1,0,0)\)</span> direction has <span class="math inline">\(z &gt; 0\)</span> and <span class="math inline">\(x \le y\)</span>. So it will not intersect anything with <span class="math inline">\(z \le 0\)</span>, nor anything with <span class="math inline">\(x &gt; y\)</span>, and it only intersects the plane <span class="math inline">\(x = y\)</span> at one point. This excludes everything. In fact, by checking each ray, we see that these three planes (<span class="math inline">\(x = y\)</span>, <span class="math inline">\(z = 0\)</span> and <span class="math inline">\(x + y = 0\)</span>) are enough to separate each ray.</p>
+<p>The rays in the direction <span class="math inline">\((0,-1,0)\)</span> are just the mirror image of those in the direction <span class="math inline">\((-1,0,0)\)</span> after reflecting in the <span class="math inline">\(x = y\)</span> plane. So anything we said about the <span class="math inline">\((-1,0,0)\)</span>-rays holds for the <span class="math inline">\((0,-1,0)\)</span> rays.</p>
+<p>The story is the similar for the rays in the direction <span class="math inline">\((1,1,1)\)</span> and <span class="math inline">\((0,0,-1)\)</span>. For example, rays in the direction <span class="math inline">\((1,1,1)\)</span> all start with <span class="math inline">\(z \ge 0\)</span> and rays in the direction <span class="math inline">\((0,0,-1)\)</span> all start with <span class="math inline">\(z \le 0\)</span>. So these types of rays don’t intersect each other, nor the hexagons, nor the rays coming directly off of the hexagons.</p>
+<p>Finally, there is no intersection between infinite rays in any direction as we can see by checking the position with respect to various planes at each ray. Namely, the planes <span class="math inline">\(x = y\)</span>, <span class="math inline">\(z = 0\)</span>, <span class="math inline">\(x + y = 0\)</span> work.&nbsp;◻</p>
+</div>
+<figure id="fig:genus2all" data-latex-placement="htbp" class="figure">
+<figcaption>
+Position of the new rays added from the rough draft.
+</figcaption>
+</figure>
+<p>Now let us look at the construction in which has some extra bits added to it, pictured in . The bumps at <span class="math inline">\(\delta_1,\dots,\delta_4\)</span> and <span class="math inline">\(\gamma_1,\dots,\gamma_4\)</span> are small enough that they should not impact injectivity. But we can also make the bumps arbitrarily small if we are concerned by decreasing the distances between <span class="math inline">\(\delta_1\)</span> and <span class="math inline">\(\delta_2\)</span> and between <span class="math inline">\(\gamma_1\)</span> and <span class="math inline">\(\gamma_2\)</span>.</p>
+<figure id="fig:genus2xrays" data-latex-placement="htbp" class="figure">
+<figcaption>
+Where the rays in <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>−</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">-x</annotation></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>−</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">-y</annotation></semantics></math> direction originate at <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>γ</mi><mn>2</mn></msub><mo>,</mo><msub><mi>γ</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">_2, _3</annotation></semantics></math>. Projection onto the <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y = 0</annotation></semantics></math> planes.
+</figcaption>
+</figure>
+<p>The idea, which one can see in , is that there is some compact set (possibly even finite) of lengths that would cause an intersection and outside which, all other lengths work.</p>
+<div class="proposition">
+<p><span id="prop:genus2bumps" data-label="prop:genus2bumps"></span> We can choose the lengths <span class="math inline">\(\ell(\delta_2), \ell(\delta_3), \ell(\gamma_2), \ell(\gamma_3)\)</span> to get an injective embedding of our curve.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> First, project onto the plane <span class="math inline">\(z = 0\)</span>. Here you can see that the infinite rays at <span class="math inline">\(\delta_1, \delta_4\)</span> do not intersect any part of the rough draft.</p>
+<p>Similarly, in the projection onto <span class="math inline">\(x = 0\)</span>, we can see that the rays at <span class="math inline">\(\gamma_1, \gamma_4\)</span> do not intersect any part of the rough draft.</p>
+<p>Now, consider the finite rays at <span class="math inline">\(\delta_2, \delta_3\)</span>. These point in the <span class="math inline">\(+y\)</span> direction and, in fact, all other rays that point in the <span class="math inline">\(+y\)</span> direction are finite. Meaning if <span class="math inline">\(\ell(\delta_2)\)</span> and <span class="math inline">\(\ell(\delta_3)\)</span> are large enough, then there are no more rays parallel to the <span class="math inline">\(\delta_2\)</span> and <span class="math inline">\(\delta_3\)</span> rays.</p>
+<p>Therefore, after a certain threshold, when we start three infinite rays in the directions <span class="math inline">\((-1,0,0), (0,0,-1)\)</span> and <span class="math inline">\((1,1,1)\)</span>, there are only finitely many lengths that would cause an intersection with any part of the rough draft.</p>
+<p>On the other hand, the ray at <span class="math inline">\(\delta_3\)</span> going in the <span class="math inline">\(-z\)</span> direction will intersect the finite ray at <span class="math inline">\(\delta_2\)</span> if <span class="math inline">\(\ell(\delta_3) \le \ell(\delta_2)\)</span>. If we assert that <span class="math inline">\(\ell(\delta_2) &lt; \ell(\delta_3)\)</span>, there are no issues.</p>
+<p>For the rays at <span class="math inline">\(\gamma_2, \gamma_3\)</span>, it is the same picture: a bounded set of lengths that would cause an intersection, afterwards the only issue is that the ray in the <span class="math inline">\((1,1,1)\)</span> direction at <span class="math inline">\(\gamma_2\)</span> might intersect the finite ray at <span class="math inline">\(\gamma_3\)</span>. So again, we assert that <span class="math inline">\(\ell(\gamma_3) &lt; \ell(\gamma_2)\)</span>.</p>
+<p>By construction, the infinite rays have directions <span class="math inline">\((-1,0,0)\)</span>, <span class="math inline">\((0,-1,0)\)</span>, <span class="math inline">\((0,0,-1)\)</span> or <span class="math inline">\((1,1,1)\)</span>. It it easy to see that rays in these directions intersect at infinity in <span class="math inline">\(\mb{TP}^3\)</span> if and only if they intersect in <span class="math inline">\(\R^3\)</span>.&nbsp;◻</p>
+</div>
+<p> is the hard part. Afterwards, smoothness and fully-faithfulness come for free from how we constructed the rough draft.</p>
+<div class="proposition">
+<p>If we choose the lengths <span class="math inline">\(\ell(\delta_2), \ell(\delta_3), \ell(\gamma_2), \ell(\gamma_3)\)</span> such that the tropicalization is injective it is also smooth and fully faithful.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Proof.</em> Since the map is injective, and along each edge the gcd of the slopes of the functions <span class="math inline">\(F_1, F_2, F_3\)</span> is <span class="math inline">\(1\)</span> (by construction), thus the weight of every edge is <span class="math inline">\(1\)</span>. Therefore, the map is fully-faithful.</p>
+<p>For smoothness (which is also by construction), we simply have to check all the vertices. For example, at <span class="math inline">\(\alpha_1\)</span> the outgoing directions are, according to Table <span class="math inline">\(\ref{tab:listofdivisors}\)</span>, <span class="math display">\[\begin{align*}
+(1,1,1) \text{ along the ray towards infinity}, \\
+(0,0,-1) \text{ along the ray towards } v, \\
+(-1,-1,0) \text{ along the ray towards } \alpha_2.
+\end{align*}\]</span> The lattice spanned by these three rays is <span class="math inline">\(\{ (x,y, z) \in \Z^3 \mid x-y = 0 \}\)</span>. This is clearly of rank <span class="math inline">\(2\)</span> and saturated.</p>
+<p>At <span class="math inline">\(v\)</span>, the rays are <span class="math display">\[\begin{align*}
+(0,0,1) \text{ along the ray towards } \gamma_1, \\
+(0,1,0) \text{ along the ray towards } \beta_1, \\
+(1,0,0) \text{ along the ray towards } \beta_5, \\
+(-1,-1,-1) \text{ along the ray towards } \alpha_5.
+\end{align*}\]</span> The lattice spanned here is <span class="math inline">\(\Z^3\)</span>.</p>
+<p>All other vertices can be checked similarly. Therefore, the tropicalization is smooth.&nbsp;◻</p>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-ABBR" class="csl-entry" role="listitem">
+Amini, Omid, Matthew Baker, Erwan Brugallé, and Joseph Rabinoff. 2015. <span>“<span class="nocase">Lifting harmonic morphisms I: metrized complexes and Berkovich skeleta</span>.”</span> <em>Research in the Mathematical Sciences</em> 2 (1): 7. <a href="https://doi.org/10.1186/s40687-014-0019-0">https://doi.org/10.1186/s40687-014-0019-0</a>.
+</div>
+<div id="ref-ABKS" class="csl-entry" role="listitem">
+An, Yang, Matthew Baker, Greg Kuperberg, and Farbod Shokrieh. 2014. <span>“Canonical Representatives for Divisor Classes on Tropical Curves and the Matrix-Tree Theorem.”</span> <em>Forum Math. Sigma</em> 2: e24, 25. <a href="https://doi.org/10.1017/fms.2014.25">https://doi.org/10.1017/fms.2014.25</a>.
+</div>
+<div id="ref-Baker" class="csl-entry" role="listitem">
+Baker, Matthew. 2008. <span>“Specialization of Linear Systems from Curves to Graphs.”</span> <em>Algebra Number Theory</em> 2 (6): 613–53. <a href="https://doi.org/10.2140/ant.2008.2.613">https://doi.org/10.2140/ant.2008.2.613</a>.
+</div>
+<div id="ref-BPR13" class="csl-entry" role="listitem">
+Baker, Matthew, Sam Payne, and Joseph Rabinoff. 2013. <span>“On the Structure of Non-<span>A</span>rchimedean Analytic Curves.”</span> In <em>Tropical and Non-<span>A</span>rchimedean Geometry</em>, vol. 605. Contemp. Math. Amer. Math. Soc., Providence, RI. <a href="https://doi.org/10.1090/conm/605/12113">https://doi.org/10.1090/conm/605/12113</a>.
+</div>
+<div id="ref-BPR16" class="csl-entry" role="listitem">
+Baker, Matthew, Sam Payne, and Joseph Rabinoff. 2016. <span>“Nonarchimedean Geometry, Trop­ic­al­iz­a­tion, and Metrics on Curves.”</span> <em>Algebr. Geom.</em> 3 (1): 63–105. <a href="https://doi.org/10.14231/AG-2016-004">https://doi.org/10.14231/AG-2016-004</a>.
+</div>
+<div id="ref-BR" class="csl-entry" role="listitem">
+Baker, Matthew, and Joseph Rabinoff. 2015. <span>“The Skeleton of the <span>J</span>acobian, the <span>J</span>acobian of the Skeleton, and Lifting Meromorphic Functions from Tropical to Algebraic Curves.”</span> <em>Int. Math. Res. Not. IMRN</em> 2015 (16): 7436–72. <a href="https://doi.org/10.1093/imrn/rnu168">https://doi.org/10.1093/imrn/rnu168</a>.
+</div>
+<div id="ref-Berk" class="csl-entry" role="listitem">
+Berkovich, Vladimir G. 1990. <em>Spectral Theory and Analytic Geometry over Non-<span>A</span>rchimedean Fields</em>. Vol. 33. Mathematical Surveys and Monographs. American Mathematical Society, Providence, RI.
+</div>
+<div id="ref-CDMY" class="csl-entry" role="listitem">
+Cartwright, Dustin, Andrew Dudzik, Madhusudan Manjunath, and Yuan Yao. 2016. <span>“Embeddings and Immersions of Tropical Curves.”</span> <em>Collect. Math.</em> 67 (1): 1–19. <a href="https://doi.org/10.1007/s13348-015-0149-8">https://doi.org/10.1007/s13348-015-0149-8</a>.
+</div>
+<div id="ref-CFPU" class="csl-entry" role="listitem">
+Cheung, Man-Wai, Lorenzo Fantini, Jennifer Park, and Martin Ulirsch. 2016. <span>“Faithful Realizability of Tropical Curves.”</span> <em>Int. Math. Res. Not. IMRN</em> 2016 (15): 4706–27. <a href="https://doi.org/10.1093/imrn/rnv269">https://doi.org/10.1093/imrn/rnv269</a>.
+</div>
+<div id="ref-Har" class="csl-entry" role="listitem">
+Hartshorne, Robin. 1977. <em>Algebraic Geometry</em>. Springer-Verlag, New York-Heidelberg.
+</div>
+<div id="ref-J" class="csl-entry" role="listitem">
+Jell, Philipp. 2020. <span>“Constructing Smooth and Fully Faithful Tropicalizations for <span>M</span> Umford Curves.”</span> <em>Selecta Math. (N.S.)</em> 26 (4): Paper No. 60, 23. <a href="https://doi.org/10.1007/s00029-020-00586-2">https://doi.org/10.1007/s00029-020-00586-2</a>.
+</div>
+<div id="ref-MZ" class="csl-entry" role="listitem">
+Mikhalkin, Grigory, and Ilia Zharkov. 2008. <span>“Tropical Curves, Their <span>J</span>acobians and Theta Functions.”</span> In <em><span class="nocase">Curves and Abelian Varieties</span></em>, vol. 465. Contemp. Math. Amer. Math. Soc., Providence, RI. <a href="https://doi.org/10.1090/conm/465/09104">https://doi.org/10.1090/conm/465/09104</a>.
+</div>
+<div id="ref-Payne" class="csl-entry" role="listitem">
+Payne, Sam. 2009. <span>“Analytification Is the Limit of All Tropicalizations.”</span> <em>Math. Res. Lett.</em> 16 (3): 543–56. <a href="https://doi.org/10.4310/MRL.2009.v16.n3.a13">https://doi.org/10.4310/MRL.2009.v16.n3.a13</a>.
+</div>
+<div id="ref-Thu" class="csl-entry" role="listitem">
+Thuillier, Amaury. 2005. <span>“<span class="nocase">Théorie du potentiel sur les courbes en géométrie analytique non archimédienne. Applications à la théorie d’Arakelov.</span>”</span> Thèse, <span>Universit<span>é</span> Rennes 1</span>. <a href="https://tel.archives-ouvertes.fr/tel-00010990">https://tel.archives-ouvertes.fr/tel-00010990</a>.
+</div>
+<div id="ref-Wag" class="csl-entry" role="listitem">
+Wagner, Till. 2017. <span>“Faithful Tropicalization of <span>Mumford</span> Curves of Genus Two.”</span> <em>Beitr<span>ä</span>ge Zur Algebra Und Geometrie / Contributions to Algebra and Geometry</em> 58 (1): 47–67. <a href="https://doi.org/10.1007/s13366-015-0272-4">https://doi.org/10.1007/s13366-015-0272-4</a>.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/introduction.html" class="pagination-link" aria-label="Introduction">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2023, 2026 Sera Gunn</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
