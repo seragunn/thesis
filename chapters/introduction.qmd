@@ -72,7 +72,7 @@ What Philipp Jell and I did (@sec-fft), was to take a skeleton $\Sigma$ again bu
 
 ### Smooth tropicalizations
 
-The combinatorial condition for a tropicalization to be *smooth* is that the primitive tangent vectors at each point $x$ span a saturated lattice of rank $\deg(x) - 1$. A lattice $L$ is *saturated* if whenever $d \cdot v \in L$ and $d \in \Z$, then $v \in L$. Thus, if the maximal vertex degree is $D$, we need at least $D - 1$ dimensions to get a smooth tropicalization. In particular, among all genus $g$ curves which can have a maximal vertex degree of $2g$, the minimum is $2g - 1$. In `\autoref{sec:res-of-singularities}`{=latex}, we construct a smooth tropicalization in $D + 2$ dimensions, so $3$ more from the theoretical smallest.
+The combinatorial condition for a tropicalization to be *smooth* is that the primitive tangent vectors at each point $x$ span a saturated lattice of rank $\deg(x) - 1$. A lattice $L$ is *saturated* if whenever $d \cdot v \in L$ and $d \in \Z$, then $v \in L$. Thus, if the maximal vertex degree is $D$, we need at least $D - 1$ dimensions to get a smooth tropicalization. In particular, among all genus $g$ curves which can have a maximal vertex degree of $2g$, the minimum is $2g - 1$. In @sec-res-of-singularities, we construct a smooth tropicalization in $D + 2$ dimensions, so $3$ more from the theoretical smallest.
 
 ## Berkovich analytic spaces and constructing tropicalizations
 
@@ -137,7 +137,7 @@ Descartes' rule gives a bound on the number of positive roots of a real polynomi
 
 In multiple variables, there is a theory of tropical intersections (e.g. [@JY]) which extends the classical Bernstein-Khovanskii-Kushnirenko (BKK) bound. The BKK bound says that the maximal number of roots in $(\C^*)^n$ to a system of Laurent polynomials is bounded by a combinatorial quantity known as a "mixed-volume."
 
-On the other hand, there is no complete multivariate Descartes' rule of signs. A summary of previous work on this problem is described in more detail in the introduction of `\autoref{ch:tsr}`{=latex}. For now, let us describe one influential paper of Itenberg and Roy [@IR].
+On the other hand, there is no complete multivariate Descartes' rule of signs. A summary of previous work on this problem is described in more detail in the introduction of @sec-tsr. For now, let us describe one influential paper of Itenberg and Roy [@IR].
 
 ### Itenberg and Roy's theorem and conjecture
 
@@ -203,10 +203,10 @@ For the tropical hyperfield, the combinatorial multiplicities defined earlier, a
 
 ## Tropical extensions
 
-In `\autoref{ch:ble}`{=latex}, I describe, among other things, a different proof of Baker and Lorscheid's factorization result for $\T[x]$. This proof extends to a more general setting called *tropical extensions*.
+In @sec-ble, I describe, among other things, a different proof of Baker and Lorscheid's factorization result for $\T[x]$. This proof extends to a more general setting called *tropical extensions*.
 A tropical extension of a hyperfield is analogous to extending a field $K$ to a valued field of series over $K$ such as Laurent series $K((t))$ or Puiseux series $K\{\!\{t\}\!\}$.
 
-In `\autoref{ch:ble}`{=latex}, I show that knowing how to factorize over $H$, implies we know how to factorize over any tropical extension of an ordered group $\Gamma$ by $H$. More concretely, if $f$ is a polynomial over the extension $H \rtimes \Gamma$, then it will have various initial forms $\In_w f \in H[x]$. I show that factorizations of $\In_w f$ lift. It is an easier result to show that if $f$ factors then so does $\In_w f$. Thus, we know (for univariate polynomials) that multiplicities of $f$ are equal to multiplicities of $\In_w f$ for an appropriate $w$.
+In @sec-ble, I show that knowing how to factorize over $H$, implies we know how to factorize over any tropical extension of an ordered group $\Gamma$ by $H$. More concretely, if $f$ is a polynomial over the extension $H \rtimes \Gamma$, then it will have various initial forms $\In_w f \in H[x]$. I show that factorizations of $\In_w f$ lift. It is an easier result to show that if $f$ factors then so does $\In_w f$. Thus, we know (for univariate polynomials) that multiplicities of $f$ are equal to multiplicities of $\In_w f$ for an appropriate $w$.
 
 For instance, $\T$ is an extension of $\R$ by the Boolean/Krasner hyperfield, $\K = \{0, 1\}$. The Krasner hyperfield is the hyperfield which arises from identifying all non-zero elements of a field together and calling this "$1$." In $\K$, we can factor out $(x + 1)$ a maximum of $d$ times from any polynomial of the form $x^m + \dots + x^{m + d}$. As an example of what this says, if we have a polynomial in $\C[x]$ whose support is $\{m, \dots, m + d\}$, then that polynomial will have exactly $d$ non-zero roots.
 
@@ -214,8 +214,8 @@ Applying my result to $\T[x]$, if $f$ has an edge in its Newton polygon of slope
 
 My result also applies to extensions by $\S$, for instance to the *tropical real hyperfield* which sees application in real tropical geometry (e.g. [@JSY]). An important corollary is that all of these tropical extensions (by $\K$ or $\S$) satisfy the *degree bound*: the sum of multiplicities of a polynomial is bounded by its degree. In the hyperfield literature, these extensions are exactly the *stringent* hyperfields [@BS], meaning that $x \boxplus y$ is always either a singleton or contains $0$.
 
-In `\autoref{ch:ble}`{=latex} we work with a more general class of algebras called *idylls*. This is largely for the convenience of being able to talk about polynomial rings as part of the category.[^1] However, it is also nice to know the broadest natural context in which Baker-Lorscheid multiplicities can be defined.
-Some notes about factorization algorithms that appear in the literature are presented in `\autoref{sec:factorization}`{=latex}.
+In @sec-ble we work with a more general class of algebras called *idylls*. This is largely for the convenience of being able to talk about polynomial rings as part of the category.[^1] However, it is also nice to know the broadest natural context in which Baker-Lorscheid multiplicities can be defined.
+Some notes about factorization algorithms that appear in the literature are presented in @sec-factorization.
 
 [^1]: Multiplication of polynomials over hyperfields also becomes set-valued but hyperrings must have single-valued products.
 
@@ -247,7 +247,7 @@ For the standard multiplicity, we just factor out $(x + y + z)$ as many times as
 
 An important lemma which we exploit numerous times, is that morphisms (of hyperfields) preserve factorizations. For instance, the morphism $\R \to \S$, or from a valued field to $\T$. With regards to relative multiplicities, this means that the maximum number of times we can factor out $(x - 1) \in \S[x]$ is at least as much as the number of times we can factor out a positive root in $\R[x]$.
 
-This lemma can be extended to initial forms which are composed from a morphism of hyperfields and a morphism of polynomial rings (multiplying a polynomial by a unit). These polynomial ring maps are described more categorically in `\autoref{ch:ble}`{=latex} than in `\autoref{ch:tsr}`{=latex}, but the conclusion is the same: taking initial forms gives an upper bound on multiplicities, which is exact in the univariate case (`\autoref{ch:ble}`{=latex}).
+This lemma can be extended to initial forms which are composed from a morphism of hyperfields and a morphism of polynomial rings (multiplying a polynomial by a unit). These polynomial ring maps are described more categorically in @sec-ble than in @sec-tsr, but the conclusion is the same: taking initial forms gives an upper bound on multiplicities, which is exact in the univariate case (@sec-ble).
 
 ::: {#exm-multiplicities}
 Let $a, b, r, s, t$ be positive real numbers and let
