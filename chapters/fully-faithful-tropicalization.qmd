@@ -86,8 +86,8 @@ Throughout this chapter, $K$ will denote an algebraically closed field which is 
 
 Most of our work in this chapter is concerned with tropicalizing curves in products of projective spaces. This is a special case of the more general theory of tropicalizing toric varieties as described in Payne's article [@Payne]. Although some results in this chapter are phrased in the more general language of toric varieties, it is sufficient for the reader to picture products of projective spaces.
 
-::: definition
-[]{#def:trop-proj label="def:trop-proj"} The *tropical projective space* $\mb{TP}^n$ is the quotient of $$
+::: {#def-trop-proj}
+The *tropical projective space* $\mb{TP}^n$ is the quotient of $$
 (\R \cup \{-\infty\})^{n + 1} \setminus \{(-\infty, \dots, -\infty)\}
 $$ under the following $\R$-action: $$
 \lambda \cdot (a_0, \dots, a_n) = (a_0 + \lambda, \dots, a_n + \lambda).
@@ -98,7 +98,7 @@ We define a map $\Log \colon \mb{P}_K^n \to \mb{TP}^n$ by $$
 \Log( [x_0 : \cdots : x_n] ) = [ \log |x_0|_K : \cdots : \log |x_n|_K ]
 $$ with the convention that $\log(0) = -\infty$.
 
-::: definition
+::: {#def-tropicalization}
 When $X$ is a projective variety over $K$ that intersects the torus, $(K^\times)^n$, its *tropicalization* is the closure (in the Euclidean topology) of the image of $X$ under $\Log$. We denote the tropicalization of $X$ by $\Trop(X)$.
 :::
 
@@ -175,15 +175,15 @@ When $X$ is a curve, there exists a distinguished set $\Gamma \subset \Xan$ call
 
 We start by defining skeletons for open discs and open annuli. More detail is given in [@BPR13 Section 2].
 
-::: definition
-[]{#def:open-annuli label="def:open-annuli"} Let $\mb{A}^{1,\an} = (\Spec K[T])^{\an}$. We call the sets $$B(r) \coloneqq \{x \in \mb{A}^{1,\an} : |T|_x < r\} \text{ and } A(r,s) \coloneqq \{x \in \mb{A}^{1,\an} : r < \log |T|_x < s\}$$ *open discs* and *open annuli* respectively. They are parameterized by real numbers $r, s$ which we call *logarithmic radii*. For an open annulus, we also allow $r = -\infty$ in which case $A(-\infty,s)$ is a *punctured disc*.
+::: {#def-open-annuli}
+Let $\mb{A}^{1,\an} = (\Spec K[T])^{\an}$. We call the sets $$B(r) \coloneqq \{x \in \mb{A}^{1,\an} : |T|_x < r\} \text{ and } A(r,s) \coloneqq \{x \in \mb{A}^{1,\an} : r < \log |T|_x < s\}$$ *open discs* and *open annuli* respectively. They are parameterized by real numbers $r, s$ which we call *logarithmic radii*. For an open annulus, we also allow $r = -\infty$ in which case $A(-\infty,s)$ is a *punctured disc*.
 
 The disc $B(t)$ has a distinguished element $\rho_{B(t)}$ defined by $$\abs{\sum a_i T^i}_{\rho_{B(t)}} = \max\limits_i |a_i| t^i.$$ As the disc $B(r)$ expands to $B(s)$ in the annulus, we take distinguished elements to form the set $$\Sigma(A(r,s)) \coloneqq \{ \rho_{B(t)} : r < \log t < s \}.$$ This is called the *skeleton* of $A(r,s)$.
 :::
 
 The annulus $A(r,s)$ canonically retracts onto $\Sigma(A(r,s))$ via $$\tau \colon \abs{\cdot}_x \longmapsto \rho_{B(\log |T|_x)}.$$ Berkovich showed that this is a strong deformation retraction [@Berk Proposition 4.1.6].
 
-::: definition
+::: {#def-semistable-vertex-set}
 For a smooth, projective curve $X/K$, a *semistable vertex set* $V$ of $X$ is a finite set of type II points in $\Xan$ such that $\Xan \setminus V$ is (isomorphic to) a disjoint union of finitely many open annuli and infinitely many open discs. Semistable vertex sets always exist [@BPR13 Proposition 4.22]. If $\chi(X) \le 0$, then a unique minimal skeleton exists \[*loc. cit.*, Corollary 4.23\].
 :::
 
@@ -205,7 +205,7 @@ We typically use the letter $\Gamma$ in this chapter for a finite skeleton and $
 
 Let $X$ be a smooth projective curve and let $\vf \colon X \to Y$ be a closed embedding of $X$ into a toric variety $Y$. Let $T$ be the dense torus in $Y$. Let $X^\circ = \vf^{-1}(T)$.
 
-::: definition
+::: {#def-completed-extended-skeleton}
 The *completed extended skeleton associated to $\vf$* is the set $\Sigma(\vf)$ of points in $\Xan$ that do not have an open neighborhood contained in $(X^\circ)^{\an}$ and isomorphic to an open disc. We write $\mathring{\Sigma}(\vf)$ for the skeleton $\Sigma(\vf)$ with its type I points removed.
 :::
 
@@ -251,7 +251,7 @@ These two facts about $\log|f|$ are referred to as the "slope formula" or "non-A
 
 More results about the connection between $\Div(X)$ and $\Div_\Lambda(\Gamma)$ may be found in [@Baker] and [@BR].
 
-::: definition
+::: {#def-break-divisor}
 An effective divisor $B$ on a metric graph $\Gamma$ is called a *break divisor* if there exists a graph model $G$ of $\Gamma$ and edges $e_1,\dots,e_g$ of $G$ forming the complement of a spanning tree such that $B = x_1 + \dots + x_g$ where $x_i \in e_i$.
 :::
 
@@ -259,7 +259,7 @@ Break divisors were first introduced by Mikhalkin and Zharkov [@MZ] and were use
 
 ### Mumford curves
 
-::: definition
+::: {#def-mumford-curve}
 A smooth, projective curve $X$ over $K$ is called a *Mumford curve* if the genus of $X$ is equal to the genus (i.e. the first Betti number) of its skeleton.
 :::
 
@@ -436,7 +436,7 @@ In addition to having distinct values of $F_1$ for $a_e$, we require the followi
 These conditions do not impose a significant restriction because: the points are to be chosen from an interval, the $\Lambda$-rational points are dense, and there are only finitely many choices to avoid.
 :::
 
-::: definition
+::: {#def-vf}
 For each edge $e$, let $\vf_e \colon e \to [0,\ell(e)]$ denote the isometry with $\vf_e(v(e)) = 0$ and $\vf_e(w(e)) = \ell(e)$. If $x \in \Gamma$ is not a vertex then it is contained in a unique edge $e$, and we will write $\vf(x)$ for $\vf_e(x)$.
 :::
 
@@ -743,8 +743,8 @@ Both these statements follow from @tab-rays that lists the endpoints of the rays
 
 Throughout this section, we fix a Mumford curve $X$ and a morphism $\varphi \colon X \to Y$ for a toric variety $Y$ that induces a fully faithful tropicalization.
 
-::: definition
-[]{#def:local-degree-of-non-smoothness label="def:local-degree-of-non-smoothness"} Let $\Trop_{\vf}(X)$ be the corresponding tropical curve in $\R^n$ and let $x \in \Trop_\vf(X)$. We define the *local degree of non-smoothness* of $\Trop_\vf(X)$ at $x$ to be $$\begin{align}
+::: {#def-local-degree-of-non-smoothness}
+Let $\Trop_{\vf}(X)$ be the corresponding tropical curve in $\R^n$ and let $x \in \Trop_\vf(X)$. We define the *local degree of non-smoothness* of $\Trop_\vf(X)$ at $x$ to be $$\begin{align}
   \label{eq local degree of smoothness}
   n_{\vf}(x) = \deg(x) - 1 - \max \{ k \mid &\text{ tangent vectors } v_1,\dots,v_k \\
   \nonumber                                         &\text{ span a saturated lattice of rank } k\}.
