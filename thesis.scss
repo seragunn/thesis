@@ -9,10 +9,12 @@ $asypurple: #8000FF;
 /*-- scss:rules --*/
 @import url('https://fonts.googleapis.com/css2?family=Homemade+Apple');
 
+// Fixes scrolling problem with popups in Firefox
 html {
     overflow-anchor: none;
 }
 
+// Hypersum
 .mjx-bigboxplus {
     display: inline-block;
     transform: scale(1.8);
@@ -28,6 +30,21 @@ html {
     color: $asypurple;
 }
 
+// Environments
+.proof,
+#prp-can-find-lifts {
+    position: relative;
+}
+
+.proof::after,
+#prp-can-find-lifts::after {
+    content: "◻";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+}
+
+// Epigraph width
 .w-50 {
     width: 80% !important;
 }
@@ -39,6 +56,7 @@ blockquote.epigraph {
     color: $quote-font-color;
 }
 
+// Colours
 .breadcrumb {
     background-color: initial;
 }

@@ -290,7 +290,7 @@ Let $D$ be a divisor on $X$ of degree $g$. Given any break divisor $B = x_1 + \d
 :::
 
 ::: {.proof}
-Theorem 3.2 of [@J]. ◻
+Theorem 3.2 of [@J].
 :::
 
 Another equivalent way of writing this theorem is the following.
@@ -302,7 +302,7 @@ Let $D = \sum_{i=1}^k a_i - \sum_{j = 1}^k b_j$ be a principal divisor on $\Gamm
 ::: {.proof}
 This follows from the lifting theorem applied with $$
 D = \sum_{i = 1}^{k} b_i - \sum_{i = g+1}^k a_i \text{ and }  B = \sum_{i=1}^{g} x_i.
-$$ ◻
+$$
 :::
 
 ### Constructions of the piecewise-linear functions and lifting
@@ -363,7 +363,7 @@ D_2' \coloneqq \sum_{e \in E} s(e) \left( v(e)' + w(e)' - p_e' - q_e' \right) +
 :::
 
 ::: {.proof}
-All three Propositions follow directly from @thm-lifting-theorem-convenient. ◻
+All three Propositions follow directly from @thm-lifting-theorem-convenient.
 :::
 
 We let $f_1, f_2, f_3 \in K(X)$ be such that $\divisor(f_i) = D'_i$ so that $\log \vert f_i \vert|_{\Gamma} = D_i$. Let $U$ be the open set of $X$ obtained by removing all the points $v'(e)$, $w'(e)$, $a_e'$, $b_e'$, $c_e'$, $d_e'$, $p_e'$, $q_e'$ for each edge $e$. Then we have the map $$\begin{align*}
@@ -383,7 +383,7 @@ We have to check that for each domain of linearity of the functions $\log \vert 
 
 On the finite edges we have $\log \vert f_i \vert = F_i$, so this can be checked directly (c.f. Figures `\ref{fig:F1-graph}`{=latex}, `\ref{fig:F3-graph}`{=latex}, `\ref{fig:F2-graphT'}`{=latex} and `\ref{fig:F2-graphT}`{=latex}. ).
 
-On an infinite edge, $e$, the slope of $\log \vert f_i \vert$ is the coefficient of $D_i$ at the finite endpoint of $e$. So again this can be checked case by case. ◻
+On an infinite edge, $e$, the slope of $\log \vert f_i \vert$ is the coefficient of $D_i$ at the finite endpoint of $e$. So again this can be checked case by case.
 :::
 
 ## The right choice of parameters {#sec-params}
@@ -501,7 +501,7 @@ By reflecting $x$ or $y$ about the middle of their respective edges $e_1$ and $e
 
 Now we have to show that after these replacements, we have $x = y$. First observe that `\ref{S:disjoint}`{=latex} and `\ref{S:F2lambda}`{=latex} imply that if at least one of $e_1, e_2$ is not in $T$, then $F_2(x) = F_2(y)$ imply that either $e_1 = e_2$ (in which case $F_1(x) = F_1(y)$ implies $x = y$) or both $\varphi(x) < \varphi(c_{e_1})$ and $\varphi(y) < \varphi(c_{e_2})$---which is the interval on which $F_2|_e = s(e)F_1|_e$ regardless of whether $e \in T$ or not.
 
-And now we have $$\dist_{e_1}(v(e_1), x) = F_1(x) = F_1(y) = \dist_{e_2}(v(e_2), x)$$ and $$s(e_1) \dist_{e_1}(v(e_1), x) = F_2(x) = F_2(y) = s(e_2) \dist_{e_2}(v(e_2), x).$$ It follows from these equations that $s(e_1) = s(e_2)$ and thus $e_1 = e_2$. Then the first equation implies $x = y$. ◻
+And now we have $$\dist_{e_1}(v(e_1), x) = F_1(x) = F_1(y) = \dist_{e_2}(v(e_2), x)$$ and $$s(e_1) \dist_{e_1}(v(e_1), x) = F_2(x) = F_2(y) = s(e_2) \dist_{e_2}(v(e_2), x).$$ It follows from these equations that $s(e_1) = s(e_2)$ and thus $e_1 = e_2$. Then the first equation implies $x = y$.
 :::
 
 ::: lemma
@@ -511,7 +511,7 @@ And now we have $$\dist_{e_1}(v(e_1), x) = F_1(x) = F_1(y) = \dist_{e_2}(v(e_2),
 ::: {.proof}
 Suppose $x, y \in \Gamma$ and $F(x) = F(y)$. If $F_1(x) = F_1(y) = 0$ then $x$ and $y$ are vertices and so $r(x) = F_3(x) = F_3(y) = r(y)$. Since $r$ takes distinct values on distinct vertices, this means $x = y$.
 
-Otherwise, if $F_1(x) = F_1(y) \neq 0$ then $x$ and $y$ are not vertices. It now follows from @lem-F1-F2 that $x$ and $y$ lie on the same edge. If $x, y \in [p_e,q_e]$ then $x = y$ since $F_3|_{[p_e,q_e]}$ is injective. Otherwise, @lem-F1-F2 gives us that $x = x'$ or $x$ is $y$ reflected about the midpoint of its edge. On the other hand, $F_3$ is antisymmetric on each edge so $F_3(x) = F_3(y)$ means that $x = y$. ◻
+Otherwise, if $F_1(x) = F_1(y) \neq 0$ then $x$ and $y$ are not vertices. It now follows from @lem-F1-F2 that $x$ and $y$ lie on the same edge. If $x, y \in [p_e,q_e]$ then $x = y$ since $F_3|_{[p_e,q_e]}$ is injective. Otherwise, @lem-F1-F2 gives us that $x = x'$ or $x$ is $y$ reflected about the midpoint of its edge. On the other hand, $F_3$ is antisymmetric on each edge so $F_3(x) = F_3(y)$ means that $x = y$.
 :::
 
 ### Infinite rays
@@ -560,7 +560,7 @@ Let $v$ denote the vertex closest to $x$. Then we have $$\dist_{e'}(v, x) = F_1(
 
 Now, looking at the third coordinates, we have $$r(v) = F_3(x) = F_3(c_{e} \text{ or } d_e) = r(v(e) \text{ or } w(e)).$$ By `\ref{R:distinct}`{=latex} we must have $v = v(e)$ or $v = w(e)$. Since the edges outside $T$ do not share a vertex, this means $e = e'$.
 
-Since $e = e'$ and $F_1(x) = F_1(c_{e})$, we either have $x = c_{e}$ or $x = d_{e}$. If we started with a $c$-ray, then $F_3(x) = F_3(c_e)$ implies $x = c_e$ because $F_3$ is antisymmetric on $[c_e,d_e]$ and likewise if we started with a $d$-ray. ◻
+Since $e = e'$ and $F_1(x) = F_1(c_{e})$, we either have $x = c_{e}$ or $x = d_{e}$. If we started with a $c$-ray, then $F_3(x) = F_3(c_e)$ implies $x = c_e$ because $F_3$ is antisymmetric on $[c_e,d_e]$ and likewise if we started with a $d$-ray.
 :::
 
 ::: lemma
@@ -576,7 +576,7 @@ On the other hand, by `\ref{S:c}`{=latex} or `\ref{S:disjoint}`{=latex} the dist
 \lambda = F_2(a_{e}) - F_2(x) > \max F_3 - \min F_3 \ge \abs{F_3(a_e \text{ or } b_e) - F_3(x)} = \lambda.
 $$ See @fig-ae-ray-gap for a picture of the situation.
 
-Since this is impossible, we must have $e' = e$. Now, from $F_1(x) = F_1(a_{e})$ we have either $x = a_{e}$ or $x = b_{e}$, and then we can use $F_3$ to distinguish between $a_e$ and $b_e$. ◻
+Since this is impossible, we must have $e' = e$. Now, from $F_1(x) = F_1(a_{e})$ we have either $x = a_{e}$ or $x = b_{e}$, and then we can use $F_3$ to distinguish between $a_e$ and $b_e$.
 :::
 
 ::: lemma
@@ -588,7 +588,7 @@ Suppose that $x \in \Gamma$ and $F(x) = F(a_e \text{ or } b_e) + (0,0, \pm \lamb
 
 For the $[a_e,a_e')$-ray, we have $F_3(b_e) > F_3(a_e) \ge F_3(a_e) - \lambda = F_3(x)$. So we can't have $x = b_e$, hence we must have $x = a_e$.
 
-Likewise, for the $[b_e,b_e')$-ray, we have $F_3(a_e) < F_3(b_e) \le F_3(b_e) + \lambda = F_3(x)$. ◻
+Likewise, for the $[b_e,b_e')$-ray, we have $F_3(a_e) < F_3(b_e) \le F_3(b_e) + \lambda = F_3(x)$.
 :::
 
 ::: lemma
@@ -608,7 +608,7 @@ If $e \notin T$ then already $F_2(p_e) + s(e)\lambda \ge F_2(p_e) > F_2(x)$ for 
 
 If $e \in T$ but $e' \notin T$ then we appeal to `\ref{S:F2lambda}`{=latex} to see that this is impossible.
 
-Thus, $e = e'$ and from now the argument is no longer symmetric. Next, since $F_1(p_e) = \max_{y \in e} F_1(y)$, it must be that $\lambda = 0$ and $x \in [p_e,q_e]$. Since $F_3$ is injective on this interval, we have $x = p_e$ or $x = q_e$ depending on whether we started with a $p$-ray or a $q$-ray. ◻
+Thus, $e = e'$ and from now the argument is no longer symmetric. Next, since $F_1(p_e) = \max_{y \in e} F_1(y)$, it must be that $\lambda = 0$ and $x \in [p_e,q_e]$. Since $F_3$ is injective on this interval, we have $x = p_e$ or $x = q_e$ depending on whether we started with a $p$-ray or a $q$-ray.
 :::
 
 <figure id="fig:ae-ray-gap" data-latex-placement="htbp">
@@ -630,7 +630,7 @@ Any pair of distinct $c$-rays or pair of distinct $d$-rays do not intersect.
 ::: {.proof}
 An intersection between two $c$-rays has the form $F(c_{e}) + (0,\lambda,0) = F(c_{e'}) + (0,\mu,0)$ for some $\lambda$ and $\mu$. Because we chose distinct values for $F_1(c_{e}) = \dist_{e}(c_{e}, v(e))$, and $F_1(c_{e}) = F_1(c_{e'})$, therefore $e = e'$.
 
-For $d$-rays, simply change $c$ to $d$ and $v(e)$ to $w(e)$. ◻
+For $d$-rays, simply change $c$ to $d$ and $v(e)$ to $w(e)$.
 :::
 
 ::: lemma
@@ -640,7 +640,7 @@ Any pair of distinct $p$-rays or pair of distinct $q$-rays do not intersect.
 ::: {.proof}
 Two $p$-rays look like $F(p_e) + (\lambda,s(e)\lambda,0) = F(p_{e'}) + (\mu,s(e)\mu,0)$. Because we chose distinct values of $F_3(p_e) = r(v(e)) + \dist_e(p_e, a_e)$, and $F_3(p_e) = F_3(p_{e'})$, therefore $e = e'$.
 
-Likewise, we chose distinct values for $F_3(q_e)$ so no pair of distinct $q$-rays can intersect. ◻
+Likewise, we chose distinct values for $F_3(q_e)$ so no pair of distinct $q$-rays can intersect.
 :::
 
 ::: lemma
@@ -648,7 +648,7 @@ Any pair of distinct $a$-rays or $b$-rays do not intersect.
 :::
 
 ::: {.proof}
-The first coordinate of every point in an $a$-ray or $b$-ray is $F_1(a_e)$. By `\ref{R:A-distinct}`{=latex}, these quantities are distinct. ◻
+The first coordinate of every point in an $a$-ray or $b$-ray is $F_1(a_e)$. By `\ref{R:A-distinct}`{=latex}, these quantities are distinct.
 :::
 
 ::: lemma
@@ -658,7 +658,7 @@ No pair of $a, b, c, d, p$, or $q$-rays intersect, except possibly $a$ with $b$,
 ::: {.proof}
 Note that the first coordinates of these rays are $F_1(a_e), F_1(c_e)$ and $F_1(p_e) + \lambda$ respectively. By the interval condition, these are ordered $$
 F_1(a_e) < F_1(c_e) < F_1(p_e) \le F_1(p_e) + \lambda.
-$$ ◻
+$$
 :::
 
 ::: lemma
@@ -666,7 +666,7 @@ An $a$-ray cannot intersect a $b$-ray.
 :::
 
 ::: {.proof}
-Because the values of $F_1(a_e) = F_1(b_e)$ are distinct, an $a$-ray can only possibly intersect the $b$-ray belonging to the same edge. But then $$F_3(a_e) - \lambda \le F_3(a_e) < F_3(b_e) \le F_3(b_e) + \mu$$ for all $\lambda, \mu \ge 0$. ◻
+Because the values of $F_1(a_e) = F_1(b_e)$ are distinct, an $a$-ray can only possibly intersect the $b$-ray belonging to the same edge. But then $$F_3(a_e) - \lambda \le F_3(a_e) < F_3(b_e) \le F_3(b_e) + \mu$$ for all $\lambda, \mu \ge 0$.
 :::
 
 ::: lemma
@@ -674,7 +674,7 @@ A $c$-ray cannot intersect a $d$-ray.
 :::
 
 ::: {.proof}
-Because the values of $F_1(c_e) = F_1(d_e)$ are distinct, a $c$-ray can only possibly intersect the $d$-ray belonging to the same edge. But then $F_3(c_e) < F_3(d_e)$. ◻
+Because the values of $F_1(c_e) = F_1(d_e)$ are distinct, a $c$-ray can only possibly intersect the $d$-ray belonging to the same edge. But then $F_3(c_e) < F_3(d_e)$.
 :::
 
 ::: lemma
@@ -682,7 +682,7 @@ A $p$-ray cannot intersect a $q$-ray.
 :::
 
 ::: {.proof}
-Because the values of $F_1(p_e) = F_1(q_e)$ are distinct, a $p$-ray can only possibly intersect the $q$-ray belonging to the same edge. But then $F_3(p_e) < F_3(q_e)$. ◻
+Because the values of $F_1(p_e) = F_1(q_e)$ are distinct, a $p$-ray can only possibly intersect the $q$-ray belonging to the same edge. But then $F_3(p_e) < F_3(q_e)$.
 :::
 
 ::: lemma
@@ -690,7 +690,7 @@ Two distinct vertex rays do not intersect.
 :::
 
 ::: {.proof}
-Note that the third coordinate of a vertex ray is $F_3(v) = r(v)$ and these values are distinct by `\ref{R:distinct}`{=latex}. ◻
+Note that the third coordinate of a vertex ray is $F_3(v) = r(v)$ and these values are distinct by `\ref{R:distinct}`{=latex}.
 :::
 
 ::: lemma
@@ -699,7 +699,7 @@ Note that the third coordinate of a vertex ray is $F_3(v) = r(v)$ and these valu
 
 ::: {.proof}
 Note that the first coordinate of a vertex ray is $$F_1(v) - \lambda \deg(v) = - \lambda \deg(v) \le 0 < F_1(c_e) < F_1(a_e) < F_1(p_e).
-$$ ◻
+$$
 :::
 
 ## Fully and totally faithfulness {#sec-compactifications}
@@ -715,7 +715,7 @@ Let $\Gamma$ be a finite skeleton of $X$. By simply adding a leaf edge to $\Gamm
 
 The rational functions $f_1,f_2,f_3$ constructed in Propositions -@prp-D3-lift, -@prp-D1-lift and -@prp-D2-lift define a rational map $X \to \G_m^3$. Identifying the dense torus of $Y$ with $\G_m^3$ and using the fact that both $X$ and $Y$ are proper, we obtain a morphism $\varphi \colon X \to Y$.
 
-By @prp-choosing-parameters, the map $\trop_{\varphi}\!|_{\mathring \Sigma(\varphi)}$ is injective. By @prp-inj-implies-faithful, this means that $\trop_{\varphi}$ is totally faithful. ◻
+By @prp-choosing-parameters, the map $\trop_{\varphi}\!|_{\mathring \Sigma(\varphi)}$ is injective. By @prp-inj-implies-faithful, this means that $\trop_{\varphi}$ is totally faithful.
 :::
 
 ::: lemma
@@ -727,7 +727,7 @@ Let us focus on `\ref{S:coprime}`{=latex} first. Pick any set of numbers $s(e)$ 
 
 Note further that for any vertex $v$ except $z$, their exists a vertex $w$ that lies closer to $z$ that $v$. For every $v$ fix such a choice $w_v$. Now working ones way closer to $z$, by each time changing $s(e_v)$, where $e_v$ is the edge joining $v$ and $w_v$, we get $S(6)$ to hold for all vertices except $z$. We now add a leaf edge $e$ at $z$ and are done, since we can pick $s(e)$ in a way such that `\ref{S:coprime}`{=latex} holds at $z$.
 
-The other properties can all be achieved by making the $s(e)$ very large with large differences between them. This can be achieved by adding multiples of $\prod_{v \in \Gamma} \deg(v)$ to the $s(e)$, so they remain coprime. ◻
+The other properties can all be achieved by making the $s(e)$ very large with large differences between them. This can be achieved by adding multiples of $\prod_{v \in \Gamma} \deg(v)$ to the $s(e)$, so they remain coprime.
 :::
 
 Now let us take a closer look at two particular toric varieties: $\Proj^3$ and $(\Proj^1)^3$. The functions $f_1, f_2, f_3$ are the ones constructed in Propositions -@prp-D3-lift, -@prp-D1-lift and -@prp-D2-lift with the parameters chosen as in @sec-params.
@@ -741,7 +741,7 @@ Let $\varphi \colon X \to (\Proj^1)^3; \; \; x \mapsto (f_1(x), f_2(x), f_3(x))$
 :::
 
 ::: {.proof}
-Both these statements follow from @tab-rays that lists the endpoints of the rays in the respective compactifications together with the requirements of @sec-distinctness that force the endpoints to be distinct. ◻
+Both these statements follow from @tab-rays that lists the endpoints of the rays in the respective compactifications together with the requirements of @sec-distinctness that force the endpoints to be distinct.
 :::
 
 ## Resolution of singularities {#sec-res-of-singularities}
@@ -802,7 +802,7 @@ If $z$ is a vertex with $n_{\varphi}(z) = 1$, then $\log \vert f \vert$ is const
 
 If $z$ is one of the points in the support of $D$, then it is contained in an edge of $\Sigma$. Denote by $w$ the vector in the direction of $e$ in $\Trop_{\varphi}(X)$. Then $z$ is of degree $3$ in $\Sigma'$ and the set of direction vectors is either $$\begin{align*}
 \{(w, 1); (w, 0); (0, -1)\} \text{ or } \{(w, -1) ; (w, 0) ; (0, 1) \}.
-\end{align*}$$ In particular, those span a saturated lattice of rank $2$ and $n_{\varphi'}(z) = 1$. ◻
+\end{align*}$$ In particular, those span a saturated lattice of rank $2$ and $n_{\varphi'}(z) = 1$.
 :::
 
 ::: {#cor-resolution-of-singularities}
@@ -813,7 +813,7 @@ x &\mapsto ( \varphi(x), f_1(x), \dots, f_{n(\varphi)} )
 :::
 
 ::: {.proof}
-This follows by applying @thm-resolution inductively until $n_{\varphi'}(z) = 0$ for all $z$. ◻
+This follows by applying @thm-resolution inductively until $n_{\varphi'}(z) = 0$ for all $z$.
 :::
 
 ### Application to our situation
@@ -836,7 +836,7 @@ $$ Unfortunately, no two of these span a saturated lattice of rank $2$. We concl
 
 Since all other $z \in \Sigma(\varphi)$ are at most trivalent, we conclude that $n(\varphi) = C - 1$.
 
-The result now follows from @cor-resolution-of-singularities and the fact that $C -1 + 3 = C + 2$. ◻
+The result now follows from @cor-resolution-of-singularities and the fact that $C -1 + 3 = C + 2$.
 :::
 
 ::: {#cor-smooth-tropicalization}
@@ -844,7 +844,7 @@ Let $X$ be a Mumford curve of genus $g$. Then there exists a map $X \to (\Proj^1
 :::
 
 ::: {.proof}
-The minimal skeleton of a genus $g$ Mumford curve has first Betti number $g$. Any vertex in a graph with genus $g$ has degree at most $2g$. Thus the Corollary follows from @thm-smooth-embedding. ◻
+The minimal skeleton of a genus $g$ Mumford curve has first Betti number $g$. Any vertex in a graph with genus $g$ has degree at most $2g$. Thus the Corollary follows from @thm-smooth-embedding.
 :::
 
 ## A genus 2 curve {#sec-genus2}
@@ -959,7 +959,7 @@ Having done this, we need to ensure smoothness, and this requires us to choose t
 ::: {#prp-can-find-lifts}
 The data in @tab-listofdivisors allows us, via @thm-lifting-theorem-convenient, to find rational functions $f_1,f_2,f_3$ on $\Xan$ whose divisors are $D_1, D_2,D_3$ and such that $\divisor(\log |f_i|) = \tau_* D_i$ for all $i$. As before, we let $F = (F_1,F_2,F_3)$.
 
-For convenience, we will assume that $F(v) = (0,0,0)$. ◻
+For convenience, we will assume that $F(v) = (0,0,0)$.
 :::
 
 ### Injective, smooth and fully-faithful {#sec-genus2isff}
@@ -1000,7 +1000,7 @@ The rays in the direction $(0,-1,0)$ are just the mirror image of those in the d
 
 The story is the similar for the rays in the direction $(1,1,1)$ and $(0,0,-1)$. For example, rays in the direction $(1,1,1)$ all start with $z \ge 0$ and rays in the direction $(0,0,-1)$ all start with $z \le 0$. So these types of rays don't intersect each other, nor the hexagons, nor the rays coming directly off of the hexagons.
 
-Finally, there is no intersection between infinite rays in any direction as we can see by checking the position with respect to various planes at each ray. Namely, the planes $x = y$, $z = 0$, $x + y = 0$ work. ◻
+Finally, there is no intersection between infinite rays in any direction as we can see by checking the position with respect to various planes at each ray. Namely, the planes $x = y$, $z = 0$, $x + y = 0$ work.
 :::
 
 <figure id="fig:genus2all" data-latex-placement="htbp">
@@ -1034,7 +1034,7 @@ On the other hand, the ray at $\delta_3$ going in the $-z$ direction will inters
 
 For the rays at $\gamma_2, \gamma_3$, it is the same picture: a bounded set of lengths that would cause an intersection, afterwards the only issue is that the ray in the $(1,1,1)$ direction at $\gamma_2$ might intersect the finite ray at $\gamma_3$. So again, we assert that $\ell(\gamma_3) < \ell(\gamma_2)$.
 
-By construction, the infinite rays have directions $(-1,0,0)$, $(0,-1,0)$, $(0,0,-1)$ or $(1,1,1)$. It it easy to see that rays in these directions intersect at infinity in $\mb{TP}^3$ if and only if they intersect in $\R^3$. ◻
+By construction, the infinite rays have directions $(-1,0,0)$, $(0,-1,0)$, $(0,0,-1)$ or $(1,1,1)$. It it easy to see that rays in these directions intersect at infinity in $\mb{TP}^3$ if and only if they intersect in $\R^3$.
 :::
 
 @prop-genus2bumps is the hard part. Afterwards, smoothness and fully-faithfulness come for free from how we constructed the rough draft.
@@ -1059,7 +1059,7 @@ At $v$, the rays are $$\begin{align*}
 (-1,-1,-1) \text{ along the ray towards } \alpha_5.
 \end{align*}$$ The lattice spanned here is $\Z^3$.
 
-All other vertices can be checked similarly. Therefore, the tropicalization is smooth. ◻
+All other vertices can be checked similarly. Therefore, the tropicalization is smooth.
 :::
 
 ## References
