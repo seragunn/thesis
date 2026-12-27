@@ -1,10 +1,14 @@
 ---
-title: "Construction of fully faithful tropicalizations for curves in ambient dimension 3"
 author:
   - Sera Gunn
   - Philipp Jell
 bibliography: ../references.bib
+crossref:
+  exr-title: "Question"
+  exr-prefix: "Question"
 ---
+
+# Construction of fully faithful tropicalizations for curves in ambient dimension 3 {#sec-fft}
 
 ## Introduction
 
@@ -12,7 +16,7 @@ Classically, it is well-known that while not every algebraic curve is a plane cu
 
 In this chapter, we study the following question, which might be seen as a tropical combination of these two facts.
 
-::: question
+::: {#exr-main-question}
 Let $X$ be a Mumford curve over a non-Archimedean field. Does there exist a map of $X$ to a three-dimensional toric variety such that the associated tropicalization is fully faithful?
 :::
 
@@ -30,8 +34,8 @@ We prove the following theorem (`\autoref{thm fully faithful}`{=latex}) and a co
 []{#ThmA label="ThmA"} Let $X$ be a smooth projective Mumford curve. Then there exist three rational functions $f_1, f_2, f_3$ on $X$ such that the tropicalization associated to the map $X \to (\mathbf{P}^1)^3, x \mapsto (f_1,f_2,f_3)$ is fully faithful.
 :::
 
-::: corollary*
-Let $Y$ be a proper toric variety of dimension three. Then there exists a morphism $\varphi \colon X \to Y$ such that the induced tropicalization is totally faithful.
+::: {.corollary}
+**Corollary** Let $Y$ be a proper toric variety of dimension three. Then there exists a morphism $\varphi \colon X \to Y$ such that the induced tropicalization is totally faithful.
 :::
 
 Our construction starts with three piecewise-linear functions on a skeleton of $\Xan$ that were chosen to have the correct combinatorial properties and then tweaked so that we could lift those piecewise-linear functions to rational functions on $X$. The choice of these piecewise linear functions was inspired by Baker's and Rabinoff's construction [@BR Section 8]. Here, Baker and Rabinoff construct a faithful tropicalization for any curve in ambient dimension 3. Since they only consider faithful tropicalizations, they get to fix a skeleton beforehand (as opposed to a complete extended skeleton) and then construct an embedding that maps that skeleton isometrically onto its image (as opposed to our situation, where the completed extended skeleton depends on the embedding). This means that Baker and Rabinoff get much more freedom when picking their functions and only require a weaker lifting theorem.
@@ -40,7 +44,7 @@ Our main tool is a lifting theorem (`\autoref{lifting thm}`{=latex}) of the seco
 
 Similar questions to ours have been considered. For example in the works of Cartwright, Dudzik, Manjunath, and Yao [@CDMY] and Cheung, Fantini, Park, and Ulirsch [@CFPU]. However, these results are a bit different in spirit, as the authors start with a given skeleton and then make a construction that works for *some* algebraic curve with that skeleton. We also only care about the skeleton of the curve in our construction, but the map we construct works for *every* curve with that skeleton.
 
-While the main body of our text deals with general Mumford curves, i.e. we do not use any additional properties, our main technique of lifting tropical meromorphic functions can also be used to construct nice tropicalizations for all curves with a given explicit skeleton. We exhibit this in `\autoref{sec:genus2}`{=latex} for a special skeleton of genus $2$.
+While the main body of our text deals with general Mumford curves, i.e. we do not use any additional properties, our main technique of lifting tropical meromorphic functions can also be used to construct nice tropicalizations for all curves with a given explicit skeleton. We exhibit this in @sec-genus2 for a special skeleton of genus $2$.
 
 ### Smooth tropicalizations
 
@@ -56,29 +60,29 @@ In `\autoref{thm:resolution}`{=latex}, we prove a resolution procedure for singu
 
 ### Structure
 
-In `\autoref{sec:prelim}`{=latex}, we recall the necessary background on tropicalization, Berkovich skeleta and (tropical) meromorphic functions.
+In @sec-prelim, we recall the necessary background on tropicalization, Berkovich skeleta and (tropical) meromorphic functions.
 
-In `\autoref{sec:construction}`{=latex} we construct three tropical meromorphic functions on the skeleton, depending on certain parameters, and we show that these functions are liftable.
+In @sec-construction we construct three tropical meromorphic functions on the skeleton, depending on certain parameters, and we show that these functions are liftable.
 
-In `\autoref{sec:params}`{=latex} we describe conditions on those parameters that will allow us to prove `\autoref{ThmA}`{=latex}.
+In @sec-params we describe conditions on those parameters that will allow us to prove `\autoref{ThmA}`{=latex}.
 
-In `\autoref{sec:injective}`{=latex} we show that if our parameters meet the conditions stated in `\autoref{sec:params}`{=latex}, the map induced by the lifts of the functions from `\autoref{sec:construction}`{=latex} induces a totally faithful tropicalization.
+In @sec-injective we show that if our parameters meet the conditions stated in @sec-params, the map induced by the lifts of the functions from @sec-construction induces a totally faithful tropicalization.
 
-In `\autoref{sec:compactifications}`{=latex} we complete the proof of `\autoref{ThmA}`{=latex} by showing that the conditions in `\autoref{sec:params}`{=latex} can always be met, and we show that tropicalizations is indeed already fully faithful.
+In @sec-compactifications we complete the proof of `\autoref{ThmA}`{=latex} by showing that the conditions in @sec-params can always be met, and we show that tropicalizations is indeed already fully faithful.
 
-In `\autoref{sec:res-of-singularities}`{=latex} we prove `\autoref{ThmB}`{=latex} via a resolution procedure for embedded tropical curves.
+In @sec-res-of-singularities we prove `\autoref{ThmB}`{=latex} via a resolution procedure for embedded tropical curves.
 
-In `\autoref{sec:genus2}`{=latex} we exhibit our lifting techniques on a more specific example of a genus $2$ skeleton.
+In @sec-genus2 we exhibit our lifting techniques on a more specific example of a genus $2$ skeleton.
 
 ### Acknowledgements
 
 The authors would like to thank Joe Rabinoff for fruitful discussions and Matt Baker and Walter Gubler for comments on a preliminary draft.
 
-## Preliminaries {#sec:prelim}
+## Preliminaries {#sec-prelim}
 
 Throughout this chapter, $K$ will denote an algebraically closed field which is complete with respect to a non-trivial, non-Archimedean absolute value $|\cdot|_K$. We denote the value group of $K$ by $\Lambda \coloneqq \log |K^\times| \subseteq \mb R$.
 
-### Tropicalization of curves in $\Proj^n$ {#sec:classical-tropicalization}
+### Tropicalization of curves in $\Proj^n$ {#sec-classical-tropicalization}
 
 Most of our work in this chapter is concerned with tropicalizing curves in products of projective spaces. This is a special case of the more general theory of tropicalizing toric varieties as described in Payne's article [@Payne]. Although some results in this chapter are phrased in the more general language of toric varieties, it is sufficient for the reader to picture products of projective spaces.
 
@@ -119,11 +123,11 @@ So if $v < u = 0$ or $u < v = 0$ or $0 < u = v$ then the boundary stratum is 1-d
 <figcaption>Boundary strata of <span class="math inline">$\mb{TP}^2$</span>. Parallel rays in the directions <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1,0)</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,-1)</annotation></semantics></math> or <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math> intersect the boundary in distinct points. Rays in any other direction intersect the closest corner.</figcaption>
 </figure>
 
-We will see in `\autoref{sec:injective}`{=latex} that this boundary strata does not have enough components to separate all of our extreme rays. Instead, we will work with $(\mb{TP}^1)^3$.
+We will see in @sec-injective that this boundary strata does not have enough components to separate all of our extreme rays. Instead, we will work with $(\mb{TP}^1)^3$.
 
 For $\mb{TP}^1$, `\autoref{def:trop-proj}`{=latex} is equivalent to the set $\R \cup \{\pm \infty\}$. The boundary strata of $(\mb{TP}^1)^n$ can be pictured as the $(n - 1)$-skeleton of an $n$-dimensional cube. For instance, in $(\mb{TP}^1)^3$, parallel rays in the directions $\pm (0,0,1), \pm (0,1,0), \pm (1,0,0)$ have distinct limits.
 
-### Metric graphs {#sec:metric-graphs}
+### Metric graphs {#sec-metric-graphs}
 
 Let $\Gamma$ be a topological space with a distance function $\dist \colon \Gamma \times \Gamma \to \mb R \cup \{\infty\}$. We call $\Gamma$ a *metric graph* if it admits a 1-dimensional simplicial structure where every edge $e$ (aka 1-simplex), with the induced distance function $\dist_e$ is isometric to a closed interval: $[0,l] \subseteq \mb R \cup \{\infty\}$. We allow the possibility of infinite edges---isometric to $[0,\infty]$--- but we require that these infinite edges be leaf edges.
 
@@ -167,7 +171,7 @@ When $X$ is a curve, there exists a distinguished set $\Gamma \subset \Xan$ call
 
 2.  There is a strong deformation retract $\tau \colon \Xan \to \Gamma$.
 
-3.  The map $\tau_* \colon \Div(X) \to \Div_\Lambda(\Gamma)$ is surjective and takes principal divisors to principal divisors. We define the divisor group of $\Gamma$ in `\autoref{sec:skel-div}`{=latex}.
+3.  The map $\tau_* \colon \Div(X) \to \Div_\Lambda(\Gamma)$ is surjective and takes principal divisors to principal divisors. We define the divisor group of $\Gamma$ in @sec-skel-div.
 
 We start by defining skeletons for open discs and open annuli. More detail is given in [@BPR13 Section 2].
 
@@ -211,17 +215,17 @@ If $Y$ is a product of $\mathbf{P}^1$'s, then $\vf$ is defined by a set of ratio
 
 ### Tropicalization of analytic curves
 
-If $Y$ is a projective space (or product of projective spaces) over $K$, then the map $\Log \colon Y \to \Trop(Y)$ defined in `\autoref{sec:classical-tropicalization}`{=latex} extends to the analytification, $Y^{\an}$. We call this map $\trop \colon Y^{\an} \to \Trop(Y)$.
+If $Y$ is a projective space (or product of projective spaces) over $K$, then the map $\Log \colon Y \to \Trop(Y)$ defined in @sec-classical-tropicalization extends to the analytification, $Y^{\an}$. We call this map $\trop \colon Y^{\an} \to \Trop(Y)$.
 
 More generally, if $Y$ is a toric variety, then there is a map $\trop \colon Y^{\an} \to \Trop(Y)$. See [@Payne Section 3] for the definition.
 
 ::: example
-When $Y = \mb P^1 = \operatorname{Proj}K[z_0, z_1]$, the map $\trop \colon \mb P^{1} \to \mb{TP}^1$ is given by $$\trop((p, |\cdot|_x)) = \log|z_1(p)|_x. \qedhere$$
+When $Y = \mb P^1 = \operatorname{Proj}K[z_0, z_1]$, the map $\trop \colon \mb P^{1} \to \mb{TP}^1$ is given by $$\trop((p, |\cdot|_x)) = \log|z_1(p)|_x. $$
 :::
 
 When there is a closed embedding $\vf$ of $X$ into the toric variety $Y$ (e.g. if $X$ is projective), we can use this to tropicalize $X$ via $$\trop_{\vf} \coloneqq \trop \circ \varphi^{\an} \colon \Xan \to \Trop(Y).$$ The image of $\Xan$ under $\trop_{\vf}$ is denoted $\Trop_{\vf}(X)$.
 
-### Fully faithful, totally faithful and smooth {#sec:ff-and-smooth}
+### Fully faithful, totally faithful and smooth {#sec-ff-and-smooth}
 
 Let $\varphi  \colon X \to Y$ be a map from $X$ to a toric variety $Y$, that is generically finite and whose image meets the dense torus $T$ of $Y$. Let $U \coloneqq \varphi^{-1}(T).$ Let $N$ be the cocharacter lattice of $T$ and $N_\R \coloneqq N \otimes_{\Z} \R$. The map $\trop_{\varphi}$ is called *totally faithful* (see [@CFPU]) if it induces an isometry from the associated open skeleton $\mathring \Sigma(\varphi)$ onto its image (which is exactly $\trop(\Xan) \cap N_\R$.) It is called *fully faithful* if it is further injective when restricted to $\Sigma(\varphi)$. This is equivalent to the statement that $\trop_{\varphi}$ is injective when restricted to $\varphi^{-1}(Y \setminus T)$.
 
@@ -231,7 +235,7 @@ Let $\varphi \colon X  \to Y$ be a closed embedding and let $\Sigma(\varphi)$ be
 
 Usually the conditions for smoothness for tropical curves do not reference fully faithfulness and instead weights. This is equivalent to our definition in view of [@J Section 5].
 
-### Divisors and rational functions on a metric graph {#sec:skel-div}
+### Divisors and rational functions on a metric graph {#sec-skel-div}
 
 If $\Gamma$ is a $\Lambda$-metric graph then a ($\Lambda$-rational) *divisor* on $\Gamma$ is a finite, formal integer-linear combination of $\Lambda$-rational points on $\Gamma$. These divisors form a free Abelian group, which we call $\Div_\Lambda(\Gamma)$.
 
@@ -269,9 +273,9 @@ While the question of which curves admit fully or totally faithful tropicalizati
 2.  There exists an embedding $\varphi \colon X \to Y$ for a toric variety $Y$ such that $\Trop_{\varphi}(X)$ is smooth.
 :::
 
-This theorem shows that, at least for the results of Section `\ref{sec:res-of-singularities}`{=latex}, we have to consider Mumford curves. The question of whether general smooth algebraic curves admit fully faithful tropicalizations is open for non-Mumford curves.
+This theorem shows that, at least for the results of Section `\ref{sec-res-of-singularities}`{=latex}, we have to consider Mumford curves. The question of whether general smooth algebraic curves admit fully faithful tropicalizations is open for non-Mumford curves.
 
-## Construction of fully faithful tropicalization in 3-space {#sec:construction}
+## Construction of fully faithful tropicalization in 3-space {#sec-construction}
 
 In this section, $X$ will denote a Mumford curve over a complete, algebraically closed, non-Archimedean valued field $K$ with analytification $\Xan$ and skeleton $\Gamma$. We take $G$ to be a graph model of $\Gamma$ with vertex set $V = V(G)$ and edge set $E = E(G)$.
 
@@ -283,8 +287,8 @@ We will define three piecewise-linear functions $F_1, F_2, F_3$ on $\Gamma$ whos
 []{#lifting thm label="lifting thm"} Let $D$ be a divisor on $X$ of degree $g$. Given any break divisor $B = x_1 + \dots + x_g$ on $\Gamma$ supported on 2-valent points, if $\tau_*D - B$ is principal then there exist liftings $x_1',\dots,x_g' \in X(K)$ such that $\tau_*x_i' = x_i$ and such that $D - \sum_{i = 1}^g x_i'$ is a principal divisor.
 :::
 
-::: proof
-*Proof.* Theorem 3.2 of [@J]. ◻
+::: {.proof}
+Theorem 3.2 of [@J]. ◻
 :::
 
 Another equivalent way of writing this theorem is the following.
@@ -293,10 +297,9 @@ Another equivalent way of writing this theorem is the following.
 []{#lifting thm convenient label="lifting thm convenient"} Let $D = \sum_{i=1}^k a_i - \sum_{j = 1}^k b_j$ be a principal divisor on $\Gamma$. Assume that $\sum_{i=1}^g a_i$ is a break divisor supported on 2-valent points. Then, given preimages $x_i$ and $y_j$ for all $i = g+1,\dots,k$ and all $j = 1,\dots,k$ such that $\tau(x_i) = a_i$ and $\tau(y_j) = b_j$, there exist $x_1,\dots,x_g \in X(K)$ with $\tau(x_i) = a_i$ such that $\sum_{i=1}^k x_i - \sum_{j=1}^k  y_i$ is a principal divisor on $X$.
 :::
 
-::: proof
-*Proof.* This follows from the lifting theorem applied with $$
+::: {.proof}
+This follows from the lifting theorem applied with $$
 D = \sum_{i = 1}^{k} b_i - \sum_{i = g+1}^k a_i \text{ and }  B = \sum_{i=1}^{g} x_i.
-\qedhere
 $$ ◻
 :::
 
@@ -304,9 +307,9 @@ $$ ◻
 
 We construct the piecewise-linear functions $F_1$, $F_2$ and $F_3$ by specifying their divisors. To construct these divisors, we will need to choose, for each edge $e$, points which will be labeled $c_e, a_e, p_e, q_e, b_e, d_e$ in the interior of $e$. This will be the order of the points in their respective edge. We also require that the pairs $c_e, d_e$ and $a_e, b_e$ and $p_e, q_e$ are symmetric about the middle of their edges.
 
-We will describe the exact position of these points inside their edges in `\autoref{sec:params}`{=latex}. The statements of this section do not depend on the choices made in `\autoref{sec:params}`{=latex}.
+We will describe the exact position of these points inside their edges in @sec-params. The statements of this section do not depend on the choices made in @sec-params.
 
-We pick the following additional data: For every edge $e$, we label one of its endpoints $v(e)$ and the other one $w(e)$ and we pick for each edge $e$ a positive integer $s(e)$. We will describe which vertex is $v(e)$ and which is $w(e)$ in `\autoref{sec:params}`{=latex} along with conditions for the integers $s(e)$.
+We pick the following additional data: For every edge $e$, we label one of its endpoints $v(e)$ and the other one $w(e)$ and we pick for each edge $e$ a positive integer $s(e)$. We will describe which vertex is $v(e)$ and which is $w(e)$ in @sec-params along with conditions for the integers $s(e)$.
 
 Let $\{e_1, \dots, e_g\}$ be the edges not in the spanning tree $T$ and note that the following divisors are all principal $$\begin{align*}
 D_1 &= \sum_{e \in E} v(e) + w(e) - p_e - q_e, \\
@@ -356,8 +359,8 @@ D_2' \coloneqq \sum_{e \in E} s(e) \left( v(e)' + w(e)' - p_e' - q_e' \right) +
 \end{align*}$$ is a principal divisor on $X$.
 :::
 
-::: proof
-*Proof.* All three Propositions follow directly from `\autoref{lifting thm convenient}`{=latex}. ◻
+::: {.proof}
+All three Propositions follow directly from `\autoref{lifting thm convenient}`{=latex}. ◻
 :::
 
 We let $f_1, f_2, f_3 \in K(X)$ be such that $\divisor(f_i) = D'_i$ so that $\log \vert f_i \vert|_{\Gamma} = D_i$. Let $U$ be the open set of $X$ obtained by removing all the points $v'(e)$, $w'(e)$, $a_e'$, $b_e'$, $c_e'$, $d_e'$, $p_e'$, $q_e'$ for each edge $e$. Then we have the map $$\begin{align*}
@@ -372,21 +375,21 @@ f \coloneqq (f_1, f_2, f_3) \colon U \to \mb G_m^3.
 Similarly, if $\trop_{\varphi}\!|_{\Sigma(\varphi)}$ is injective, then the tropicalization induced by $\varphi$ is fully faithful.
 :::
 
-::: proof
-*Proof.* We have to check that for each domain of linearity of the functions $\log \vert f_i \vert$, the gcd of their slopes is equal to $1$. The extended skeleton $\Sigma$ associated to $\varphi$ is given by taking $\Gamma$ and at each point $c_e, a_e, p_e, q_e, b_e, d_e$ adding a ray $[c_e, c'_e)$ and so on. Note that here it is crucial that we were able to select the points we obtained in `\autoref{D3 lift}`{=latex} and `\autoref{D1 lift}`{=latex} and reuse them in `\autoref{D2 lift}`{=latex}, otherwise we would have to potentially add multiple edges.
+::: {.proof}
+We have to check that for each domain of linearity of the functions $\log \vert f_i \vert$, the gcd of their slopes is equal to $1$. The extended skeleton $\Sigma$ associated to $\varphi$ is given by taking $\Gamma$ and at each point $c_e, a_e, p_e, q_e, b_e, d_e$ adding a ray $[c_e, c'_e)$ and so on. Note that here it is crucial that we were able to select the points we obtained in `\autoref{D3 lift}`{=latex} and `\autoref{D1 lift}`{=latex} and reuse them in `\autoref{D2 lift}`{=latex}, otherwise we would have to potentially add multiple edges.
 
 On the finite edges we have $\log \vert f_i \vert = F_i$, so this can be checked directly (c.f. Figures `\ref{fig:F1-graph}`{=latex}, `\ref{fig:F3-graph}`{=latex}, `\ref{fig:F2-graphT'}`{=latex} and `\ref{fig:F2-graphT}`{=latex}. ).
 
 On an infinite edge, $e$, the slope of $\log \vert f_i \vert$ is the coefficient of $D_i$ at the finite endpoint of $e$. So again this can be checked case by case. ◻
 :::
 
-## The right choice of parameters {#sec:params}
+## The right choice of parameters {#sec-params}
 
 We now describe conditions on the parameters for which, as we will show in the next section, the tropicalization map induced by $(f_1,f_2,f_3)$ will be fully faithful.
 
 By parameters, we mean: a subdivision of the skeleton $\Gamma$ of $\Xan$ that is suitable, the distance of the points $c_e, a_e, p_e, q_e, b_e$ and $d_e$ from the vertices as well as the values $r(v)$ for each vertex $v$ and $s(e)$ for each edge $e$.
 
-### Interval condition {#sec:interval-cond}
+### Interval condition {#sec-interval-cond}
 
 Except for the symmetry of the pairs $c_e, d_e$, $a_e, b_e$ and $p_e, q_e$ about their edge's midpoint, we have complete freedom on where we choose these points on the interior of each edge. The arrangement of these points is pictured in `\autoref{fig:interval}`{=latex} which we will now describe.
 
@@ -417,7 +420,7 @@ We also require two additional properties for the values of $r$:
 
 2.  []{#R:A-distinct label="R:A-distinct"} The distances $\dist(a_e,v(e)) = \dist(b_e,w(e)) = F_1(a_e)$ are distinct for each $e \in E(G)$.
 
-### Further requirements on locations {#sec:distinctness}
+### Further requirements on locations {#sec-distinctness}
 
 In addition to having distinct values of $F_1$ for $a_e$, we require the following conditions:
 
@@ -465,9 +468,9 @@ The idea is that $F_2(x) \approx F_2(p_{e'})$ and $$F_2(p_{e'}) \approx s(e') F_
 
 6.  []{#S:coprime label="S:coprime"} For each $v \in V$, $\deg(v)$ is coprime to $\sum_{e \ni v} s(e)$.
 
-## Injectivity {#sec:injective}
+## Injectivity {#sec-injective}
 
-In this section we continue with the notation from the previous section. Let $X$ be a Mumford curve with a finite skeleton $\Gamma$ and a graph model $(V, E)$, Assume that for each $e \in E$, we have chosen points $c_e,a_e, p_e, q_e, b_e, d_e$ satisfying the interval condition. Let $Y$ be a proper toric variety of dimension $3$, and $\varphi \colon X \to Y$ the morphism that is, on the dense torus, given by the functions $f_1,f_2,f_3$ constructed in Section `\ref{sec:construction}`{=latex}.
+In this section we continue with the notation from the previous section. Let $X$ be a Mumford curve with a finite skeleton $\Gamma$ and a graph model $(V, E)$, Assume that for each $e \in E$, we have chosen points $c_e,a_e, p_e, q_e, b_e, d_e$ satisfying the interval condition. Let $Y$ be a proper toric variety of dimension $3$, and $\varphi \colon X \to Y$ the morphism that is, on the dense torus, given by the functions $f_1,f_2,f_3$ constructed in Section `\ref{sec-construction}`{=latex}.
 
 Again, $F_1, F_2, F_3$ are piecewise linear functions with $F_i = \log |f_i|$. For convenience, we will choose $F_1$ and $F_2$ to take the value $0$ at any vertex in $V$.
 
@@ -487,8 +490,8 @@ The proof of this proposition is broken up into several lemmas. In each, we assu
 3.  $x, y \in [p_e, q_e]$.
 :::
 
-::: proof
-*Proof.* By reflecting $x$ or $y$ about the middle of their respective edges $e_1$ and $e_2$ if necessary, we may assume that $v(e_1)$ and $v(e_2)$ are the respective closest vertices. Further, if $x$ is contained in $[p_{e_1}, q_{e_1}]$, we may replace it by $p_{e_1}$ and the same goes for $y$ and $p_{e_2}$.
+::: {.proof}
+By reflecting $x$ or $y$ about the middle of their respective edges $e_1$ and $e_2$ if necessary, we may assume that $v(e_1)$ and $v(e_2)$ are the respective closest vertices. Further, if $x$ is contained in $[p_{e_1}, q_{e_1}]$, we may replace it by $p_{e_1}$ and the same goes for $y$ and $p_{e_2}$.
 
 Now we have to show that after these replacements, we have $x = y$. First observe that `\ref{S:disjoint}`{=latex} and `\ref{S:F2lambda}`{=latex} imply that if at least one of $e_1, e_2$ is not in $T$, then $F_2(x) = F_2(y)$ imply that either $e_1 = e_2$ (in which case $F_1(x) = F_1(y)$ implies $x = y$) or both $\varphi(x) < \varphi(c_{e_1})$ and $\varphi(y) < \varphi(c_{e_2})$---which is the interval on which $F_2|_e = s(e)F_1|_e$ regardless of whether $e \in T$ or not.
 
@@ -499,8 +502,8 @@ And now we have $$\dist_{e_1}(v(e_1), x) = F_1(x) = F_1(y) = \dist_{e_2}(v(e_2),
 []{#lem:injective-on-Gamma label="lem:injective-on-Gamma"} The map $F|_{\Gamma} \colon \Gamma \to \mb R^3$ is injective.
 :::
 
-::: proof
-*Proof.* Suppose $x, y \in \Gamma$ and $F(x) = F(y)$. If $F_1(x) = F_1(y) = 0$ then $x$ and $y$ are vertices and so $r(x) = F_3(x) = F_3(y) = r(y)$. Since $r$ takes distinct values on distinct vertices, this means $x = y$.
+::: {.proof}
+Suppose $x, y \in \Gamma$ and $F(x) = F(y)$. If $F_1(x) = F_1(y) = 0$ then $x$ and $y$ are vertices and so $r(x) = F_3(x) = F_3(y) = r(y)$. Since $r$ takes distinct values on distinct vertices, this means $x = y$.
 
 Otherwise, if $F_1(x) = F_1(y) \neq 0$ then $x$ and $y$ are not vertices. It now follows from `\autoref{lem:F1-F2}`{=latex} that $x$ and $y$ lie on the same edge. If $x, y \in [p_e,q_e]$ then $x = y$ since $F_3|_{[p_e,q_e]}$ is injective. Otherwise, `\autoref{lem:F1-F2}`{=latex} gives us that $x = x'$ or $x$ is $y$ reflected about the midpoint of its edge. On the other hand, $F_3$ is antisymmetric on each edge so $F_3(x) = F_3(y)$ means that $x = y$. ◻
 :::
@@ -540,8 +543,8 @@ The direction of each of these rays in the image $F(\Sigma)$ is given by looking
 The image of $[c_e,c_e')$ or $[d_e,d_e')$ under $F$ intersects the image of $\Gamma$ only at $c_e$ or $d_e$ respectively.
 :::
 
-::: proof
-*Proof.* The first two coordinates of the ray at $c_e$ and the ray at $d_e$ are identical, so we will only make a distinction between $c$-ray or $d$-ray when we start talking about the third coordinate.
+::: {.proof}
+The first two coordinates of the ray at $c_e$ and the ray at $d_e$ are identical, so we will only make a distinction between $c$-ray or $d$-ray when we start talking about the third coordinate.
 
 A point on $F([c_e,c_e'))$ or $F([d_e,d_e'))$ is of the form $$F(c_e \text{ or } d_e) + \lambda (0,1,0)$$ for some $\lambda \ge 0$. Suppose that some point of this ray coincides with $F(x)$ for some $x \in \Gamma$, belonging to an edge $e'$, which would mean $F(x) = F(c_e \text{ or } d_e) + (0,\lambda,0)$.
 
@@ -558,8 +561,8 @@ Since $e = e'$ and $F_1(x) = F_1(c_{e})$, we either have $x = c_{e}$ or $x = d_{
 []{#lem:ae-ray label="lem:ae-ray"} For $e \notin T$, the image of $[a_{e},a_{e}')$ and of $[b_{e},b_{e}')$ intersects the image of $\Gamma$ only at $a_{e}$ or $b_e$ respectively.
 :::
 
-::: proof
-*Proof.* As before, the first two coordinates of the $a_e$ and $b_e$-rays are identical, so we will only make a distinction between $a$-ray or $b$-ray for the third coordinate.
+::: {.proof}
+As before, the first two coordinates of the $a_e$ and $b_e$-rays are identical, so we will only make a distinction between $a$-ray or $b$-ray for the third coordinate.
 
 Suppose that $x \in \Gamma$ and $F(x) = F(a_e \text{ or } b_e) + \lambda(0,-1,\pm 1)$. Let $e'$ be an edge containing $x$. Since $F_1(x) = F_1(a_{e})$, we have $x \in [c_{e'}, p_{e'}]$ or $x \in [q_{e'}, d_{e'}]$ by the interval condition. Therefore, $F_2(x) \in [F_2(c_{e'}), F_2(p_{e'})]$.
 
@@ -574,8 +577,8 @@ Since this is impossible, we must have $e' = e$. Now, from $F_1(x) = F_1(a_{e})$
 For $e \in T$, the image of $[a_e,a_e')$ or $[b_e, b_e')$ intersects the image of $\Gamma$ only at $a_e$ or $b_e$ respectively.
 :::
 
-::: proof
-*Proof.* Suppose that $x \in \Gamma$ and $F(x) = F(a_e \text{ or } b_e) + (0,0, \pm \lambda)$ for some $\lambda \in \mb R_{\ge 0}$. Then in particular, $F_1(x) = F_1(a_e)$ and $F_2(x) = F_2(a_e)$ so by `\autoref{lem:F1-F2}`{=latex} we have $x = a_e$ or $x = b_e$.
+::: {.proof}
+Suppose that $x \in \Gamma$ and $F(x) = F(a_e \text{ or } b_e) + (0,0, \pm \lambda)$ for some $\lambda \in \mb R_{\ge 0}$. Then in particular, $F_1(x) = F_1(a_e)$ and $F_2(x) = F_2(a_e)$ so by `\autoref{lem:F1-F2}`{=latex} we have $x = a_e$ or $x = b_e$.
 
 For the $[a_e,a_e')$-ray, we have $F_3(b_e) > F_3(a_e) \ge F_3(a_e) - \lambda = F_3(x)$. So we can't have $x = b_e$, hence we must have $x = a_e$.
 
@@ -586,8 +589,8 @@ Likewise, for the $[b_e,b_e')$-ray, we have $F_3(a_e) < F_3(b_e) \le F_3(b_e) + 
 The image of $[p_e, p_e')$ or $[q_e,q_e')$ intersects the image of $\Gamma$ only at $p_e$ or $q_e$, respectively.
 :::
 
-::: proof
-*Proof.* Let $x \in \Gamma$ with $F(x) = F(p_e \text{ or } q_e) + \lambda(1,s(e),0)$ and $\lambda \ge 0$. Let $e'$ be an edge that contains $x$ and $e \neq e'$.
+::: {.proof}
+Let $x \in \Gamma$ with $F(x) = F(p_e \text{ or } q_e) + \lambda(1,s(e),0)$ and $\lambda \ge 0$. Let $e'$ be an edge that contains $x$ and $e \neq e'$.
 
 Suppose, for now, that $x$ is closest to $v(e')$ since this part of the argument is symmetrical.
 
@@ -617,8 +620,8 @@ These proofs are all quite short and just come down to requiring some parameters
 Any pair of distinct $c$-rays or pair of distinct $d$-rays do not intersect.
 :::
 
-::: proof
-*Proof.* An intersection between two $c$-rays has the form $F(c_{e}) + (0,\lambda,0) = F(c_{e'}) + (0,\mu,0)$ for some $\lambda$ and $\mu$. Because we chose distinct values for $F_1(c_{e}) = \dist_{e}(c_{e}, v(e))$, and $F_1(c_{e}) = F_1(c_{e'})$, therefore $e = e'$.
+::: {.proof}
+An intersection between two $c$-rays has the form $F(c_{e}) + (0,\lambda,0) = F(c_{e'}) + (0,\mu,0)$ for some $\lambda$ and $\mu$. Because we chose distinct values for $F_1(c_{e}) = \dist_{e}(c_{e}, v(e))$, and $F_1(c_{e}) = F_1(c_{e'})$, therefore $e = e'$.
 
 For $d$-rays, simply change $c$ to $d$ and $v(e)$ to $w(e)$. ◻
 :::
@@ -627,8 +630,8 @@ For $d$-rays, simply change $c$ to $d$ and $v(e)$ to $w(e)$. ◻
 Any pair of distinct $p$-rays or pair of distinct $q$-rays do not intersect.
 :::
 
-::: proof
-*Proof.* Two $p$-rays look like $F(p_e) + (\lambda,s(e)\lambda,0) = F(p_{e'}) + (\mu,s(e)\mu,0)$. Because we chose distinct values of $F_3(p_e) = r(v(e)) + \dist_e(p_e, a_e)$, and $F_3(p_e) = F_3(p_{e'})$, therefore $e = e'$.
+::: {.proof}
+Two $p$-rays look like $F(p_e) + (\lambda,s(e)\lambda,0) = F(p_{e'}) + (\mu,s(e)\mu,0)$. Because we chose distinct values of $F_3(p_e) = r(v(e)) + \dist_e(p_e, a_e)$, and $F_3(p_e) = F_3(p_{e'})$, therefore $e = e'$.
 
 Likewise, we chose distinct values for $F_3(q_e)$ so no pair of distinct $q$-rays can intersect. ◻
 :::
@@ -637,17 +640,17 @@ Likewise, we chose distinct values for $F_3(q_e)$ so no pair of distinct $q$-ray
 Any pair of distinct $a$-rays or $b$-rays do not intersect.
 :::
 
-::: proof
-*Proof.* The first coordinate of every point in an $a$-ray or $b$-ray is $F_1(a_e)$. By `\ref{R:A-distinct}`{=latex}, these quantities are distinct. ◻
+::: {.proof}
+The first coordinate of every point in an $a$-ray or $b$-ray is $F_1(a_e)$. By `\ref{R:A-distinct}`{=latex}, these quantities are distinct. ◻
 :::
 
 ::: lemma
 No pair of $a, b, c, d, p$, or $q$-rays intersect, except possibly $a$ with $b$, $c$ with $d$ and $p$ with $q$.
 :::
 
-::: proof
-*Proof.* Note that the first coordinates of these rays are $F_1(a_e), F_1(c_e)$ and $F_1(p_e) + \lambda$ respectively. By the interval condition, these are ordered $$
-F_1(a_e) < F_1(c_e) < F_1(p_e) \le F_1(p_e) + \lambda. \qedhere
+::: {.proof}
+Note that the first coordinates of these rays are $F_1(a_e), F_1(c_e)$ and $F_1(p_e) + \lambda$ respectively. By the interval condition, these are ordered $$
+F_1(a_e) < F_1(c_e) < F_1(p_e) \le F_1(p_e) + \lambda.
 $$ ◻
 :::
 
@@ -655,44 +658,44 @@ $$ ◻
 An $a$-ray cannot intersect a $b$-ray.
 :::
 
-::: proof
-*Proof.* Because the values of $F_1(a_e) = F_1(b_e)$ are distinct, an $a$-ray can only possibly intersect the $b$-ray belonging to the same edge. But then $$F_3(a_e) - \lambda \le F_3(a_e) < F_3(b_e) \le F_3(b_e) + \mu$$ for all $\lambda, \mu \ge 0$. ◻
+::: {.proof}
+Because the values of $F_1(a_e) = F_1(b_e)$ are distinct, an $a$-ray can only possibly intersect the $b$-ray belonging to the same edge. But then $$F_3(a_e) - \lambda \le F_3(a_e) < F_3(b_e) \le F_3(b_e) + \mu$$ for all $\lambda, \mu \ge 0$. ◻
 :::
 
 ::: lemma
 A $c$-ray cannot intersect a $d$-ray.
 :::
 
-::: proof
-*Proof.* Because the values of $F_1(c_e) = F_1(d_e)$ are distinct, a $c$-ray can only possibly intersect the $d$-ray belonging to the same edge. But then $F_3(c_e) < F_3(d_e)$. ◻
+::: {.proof}
+Because the values of $F_1(c_e) = F_1(d_e)$ are distinct, a $c$-ray can only possibly intersect the $d$-ray belonging to the same edge. But then $F_3(c_e) < F_3(d_e)$. ◻
 :::
 
 ::: lemma
 A $p$-ray cannot intersect a $q$-ray.
 :::
 
-::: proof
-*Proof.* Because the values of $F_1(p_e) = F_1(q_e)$ are distinct, a $p$-ray can only possibly intersect the $q$-ray belonging to the same edge. But then $F_3(p_e) < F_3(q_e)$. ◻
+::: {.proof}
+Because the values of $F_1(p_e) = F_1(q_e)$ are distinct, a $p$-ray can only possibly intersect the $q$-ray belonging to the same edge. But then $F_3(p_e) < F_3(q_e)$. ◻
 :::
 
 ::: lemma
 Two distinct vertex rays do not intersect.
 :::
 
-::: proof
-*Proof.* Note that the third coordinate of a vertex ray is $F_3(v) = r(v)$ and these values are distinct by `\ref{R:distinct}`{=latex}. ◻
+::: {.proof}
+Note that the third coordinate of a vertex ray is $F_3(v) = r(v)$ and these values are distinct by `\ref{R:distinct}`{=latex}. ◻
 :::
 
 ::: lemma
 []{#vertex c a p label="vertex c a p"} A vertex ray does not intersect an $c, d, a, b, p$, or $q$-ray.
 :::
 
-::: proof
-*Proof.* Note that the first coordinate of a vertex ray is $$F_1(v) - \lambda \deg(v) = - \lambda \deg(v) \le 0 < F_1(c_e) < F_1(a_e) < F_1(p_e). \qedhere
+::: {.proof}
+Note that the first coordinate of a vertex ray is $$F_1(v) - \lambda \deg(v) = - \lambda \deg(v) \le 0 < F_1(c_e) < F_1(a_e) < F_1(p_e).
 $$ ◻
 :::
 
-## Fully and totally faithfulness {#sec:compactifications}
+## Fully and totally faithfulness {#sec-compactifications}
 
 In this section we prove Theorem `\ref{ThmA}`{=latex} from the introduction. The majority of the work was done in the previous section. In this section we show that all the assumptions we made there can actually be achieved. We fix a Mumford curve $X$.
 
@@ -700,8 +703,8 @@ In this section we prove Theorem `\ref{ThmA}`{=latex} from the introduction. The
 []{#thm totally faithful label="thm totally faithful"} Let $Y$ be a proper toric variety of dimension three. Then there exists a morphism $\varphi \colon X \to Y$ such that the induced tropicalization is totally faithful.
 :::
 
-::: proof
-*Proof.* Let $\Gamma$ be a finite skeleton of $X$. By simply adding a leaf edge to $\Gamma$, we may assume that $\Gamma$ has a leaf edge. We pick a graph model $G = (V, E)$ for the $\Lambda$-metric graph $\Gamma$, and we chose the points $c_e,a_e, p_e, q_e, b_e, d_e$ satisfying the interval condition, and we pick values $r(v)$ such that `\ref{R:distinct}`{=latex} and `\ref{R:A-distinct}`{=latex} are satisfied. Now since we assumed that $\Gamma$ has a leaf edge, Lemma `\ref{Sispossible}`{=latex} shows that we can pick $s(e)$ for $e \in E$ such that `\ref{S:distinct}`{=latex}--`\ref{S:coprime}`{=latex} are satisfied.
+::: {.proof}
+Let $\Gamma$ be a finite skeleton of $X$. By simply adding a leaf edge to $\Gamma$, we may assume that $\Gamma$ has a leaf edge. We pick a graph model $G = (V, E)$ for the $\Lambda$-metric graph $\Gamma$, and we chose the points $c_e,a_e, p_e, q_e, b_e, d_e$ satisfying the interval condition, and we pick values $r(v)$ such that `\ref{R:distinct}`{=latex} and `\ref{R:A-distinct}`{=latex} are satisfied. Now since we assumed that $\Gamma$ has a leaf edge, Lemma `\ref{Sispossible}`{=latex} shows that we can pick $s(e)$ for $e \in E$ such that `\ref{S:distinct}`{=latex}--`\ref{S:coprime}`{=latex} are satisfied.
 
 The rational functions $f_1,f_2,f_3$ constructed in Propositions `\ref{D3 lift}`{=latex}, `\ref{D1 lift}`{=latex} and `\ref{D2 lift}`{=latex} define a rational map $X \to \G_m^3$. Identifying the dense torus of $Y$ with $\G_m^3$ and using the fact that both $X$ and $Y$ are proper, we obtain a morphism $\varphi \colon X \to Y$.
 
@@ -712,15 +715,15 @@ By Proposition `\ref{prop choosing parameters}`{=latex}, the map $\trop_{\varphi
 []{#Sispossible label="Sispossible"} If $\Gamma$ has a leaf edge, it is possible to pick $s(e)$ in a way such that they satisfy `\ref{S:distinct}`{=latex}--`\ref{S:coprime}`{=latex}.
 :::
 
-::: proof
-*Proof.* Let us focus on `\ref{S:coprime}`{=latex} first. Pick any set of numbers $s(e)$ for all $e \in E$. We pick a point $z$ that lies in the interior of an edge and subdivide $\Gamma$ by introducing $z$ as a vertex. Let $v$ and $w$ be two vertices of $\Gamma$, joint by an edge $e$. Note that one can always achieve that `\ref{S:coprime}`{=latex} holds at $v$ by changing $s(e)$ an appropriate amount.
+::: {.proof}
+Let us focus on `\ref{S:coprime}`{=latex} first. Pick any set of numbers $s(e)$ for all $e \in E$. We pick a point $z$ that lies in the interior of an edge and subdivide $\Gamma$ by introducing $z$ as a vertex. Let $v$ and $w$ be two vertices of $\Gamma$, joint by an edge $e$. Note that one can always achieve that `\ref{S:coprime}`{=latex} holds at $v$ by changing $s(e)$ an appropriate amount.
 
 Note further that for any vertex $v$ except $z$, their exists a vertex $w$ that lies closer to $z$ that $v$. For every $v$ fix such a choice $w_v$. Now working ones way closer to $z$, by each time changing $s(e_v)$, where $e_v$ is the edge joining $v$ and $w_v$, we get $S(6)$ to hold for all vertices except $z$. We now add a leaf edge $e$ at $z$ and are done, since we can pick $s(e)$ in a way such that `\ref{S:coprime}`{=latex} holds at $z$.
 
 The other properties can all be achieved by making the $s(e)$ very large with large differences between them. This can be achieved by adding multiples of $\prod_{v \in \Gamma} \deg(v)$ to the $s(e)$, so they remain coprime. ◻
 :::
 
-Now let us take a closer look at two particular toric varieties: $\Proj^3$ and $(\Proj^1)^3$. The functions $f_1, f_2, f_3$ are the ones constructed in Propositions `\ref{D3 lift}`{=latex}, `\ref{D1 lift}`{=latex} and `\ref{D2 lift}`{=latex} with the parameters chosen as in Section `\ref{sec:params}`{=latex}.
+Now let us take a closer look at two particular toric varieties: $\Proj^3$ and $(\Proj^1)^3$. The functions $f_1, f_2, f_3$ are the ones constructed in Propositions `\ref{D3 lift}`{=latex}, `\ref{D1 lift}`{=latex} and `\ref{D2 lift}`{=latex} with the parameters chosen as in Section `\ref{sec-params}`{=latex}.
 
 ::: proposition
 Let $\varphi \colon X \to \Proj^3; \; \; x \mapsto [f_1(x) : f_2(x) : f_3(x) : 1]$. Then the induced tropicalization is *not* fully faithful.
@@ -730,11 +733,11 @@ Let $\varphi \colon X \to \Proj^3; \; \; x \mapsto [f_1(x) : f_2(x) : f_3(x) : 1
 []{#thm fully faithful label="thm fully faithful"} Let $\varphi \colon X \to (\Proj^1)^3; \; \; x \mapsto (f_1(x), f_2(x), f_3(x))$. Then the induced tropicalization is fully faithful.
 :::
 
-::: proof
-*Proof.* Both these statements follow from `\autoref{tab:rays}`{=latex} that lists the endpoints of the rays in the respective compactifications together with the requirements of `\autoref{sec:distinctness}`{=latex} that force the endpoints to be distinct. ◻
+::: {.proof}
+Both these statements follow from `\autoref{tab:rays}`{=latex} that lists the endpoints of the rays in the respective compactifications together with the requirements of @sec-distinctness that force the endpoints to be distinct. ◻
 :::
 
-## Resolution of singularities {#sec:res-of-singularities}
+## Resolution of singularities {#sec-res-of-singularities}
 
 ### A conceptual approach
 
@@ -768,8 +771,8 @@ n_{\varphi'}(z) =
 <figcaption>The graph of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>F</mi><msub><mi>e</mi><mi>k</mi></msub></msub><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F_{e_k}(v)</annotation></semantics></math> along the edges <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>e</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">e_k(v)</annotation></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>e</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">e_0(v)</annotation></semantics></math>. The function <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>F</mi><msub><mi>e</mi><mi>k</mi></msub></msub><annotation encoding="application/x-tex">F_{e_k}</annotation></semantics></math> is constant <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> on all other edges.</figcaption>
 </figure>
 
-::: proof
-*Proof.* For each vertex $z$ in $\Sigma_{\varphi}$ such that $n_{\varphi'}(z) > 0$, pick tangent vectors $e(z)_2,\dots,e(z)_{k+1}$ which span a saturated lattice as in `\eqref{eq local degree of smoothness}`{=latex}. Further, fix two other adjacent edges $e(z)_0$ and $e(z)_1$. In both $e(z)_0$ and $e(z)_1$ we choose points $p(z)_i, q(z)_i, r(z)_i\in e(v)_i$ that are close to $z$, in the sense that they are closer to $z$ then to the other vertex of $e(z)_i$. Further they should satisfy $\dist(p(z)_i, z) = \dist(q(z)_i, r(z)_i)$.
+::: {.proof}
+For each vertex $z$ in $\Sigma_{\varphi}$ such that $n_{\varphi'}(z) > 0$, pick tangent vectors $e(z)_2,\dots,e(z)_{k+1}$ which span a saturated lattice as in `\eqref{eq local degree of smoothness}`{=latex}. Further, fix two other adjacent edges $e(z)_0$ and $e(z)_1$. In both $e(z)_0$ and $e(z)_1$ we choose points $p(z)_i, q(z)_i, r(z)_i\in e(v)_i$ that are close to $z$, in the sense that they are closer to $z$ then to the other vertex of $e(z)_i$. Further they should satisfy $\dist(p(z)_i, z) = \dist(q(z)_i, r(z)_i)$.
 
 We now let $$\begin{align*}
 D_z &= -p(z)_{1} - q(z)_{1} + r(z)_{1} + p(z)_{0} + q(z)_0 - r(z)_0 \text{ and } \\
@@ -801,8 +804,8 @@ x &\mapsto ( \varphi(x), f_1(x), \dots, f_{n(\varphi)} )
 \end{align*}$$ the associated embedding, $\Trop_\varphi'(X)$ is smooth.
 :::
 
-::: proof
-*Proof.* This follows by applying Theorem `\ref{thm:resolution}`{=latex} inductively until $n_{\varphi'}(z) = 0$ for all $z$. ◻
+::: {.proof}
+This follows by applying Theorem `\ref{thm:resolution}`{=latex} inductively until $n_{\varphi'}(z) = 0$ for all $z$. ◻
 :::
 
 ### Application to our situation
@@ -814,11 +817,11 @@ In this section, we prove the following theorem:
 :::
 
 ::: note
-This is $3$ more than the optimal bound of $C-1$ that is determined by the definition of smoothness in terms of spans of direction vectors (c.f. `\autoref{sec:ff-and-smooth}`{=latex}).
+This is $3$ more than the optimal bound of $C-1$ that is determined by the definition of smoothness in terms of spans of direction vectors (c.f. @sec-ff-and-smooth).
 :::
 
-::: proof
-*Proof.* Let $X \to (\Proj^1)^{3}$ be a map that induces by fully faithful tropicalization, as in `\autoref{thm fully faithful}`{=latex}. Note that the maximum degree of a vertex in $\Sigma(\varphi)$ is $C+1$, as we add one infinite edge at every vertex. Let $z$ be a vertex of $\Gamma$ and $e_1,\dots,e_k$ the adjacent edges. Let $e_0$ be the adjacent infinite edge in $\Sigma$. The tangent vectors in the tropicalization we constructed are of the form $$
+::: {.proof}
+Let $X \to (\Proj^1)^{3}$ be a map that induces by fully faithful tropicalization, as in `\autoref{thm fully faithful}`{=latex}. Note that the maximum degree of a vertex in $\Sigma(\varphi)$ is $C+1$, as we add one infinite edge at every vertex. Let $z$ be a vertex of $\Gamma$ and $e_1,\dots,e_k$ the adjacent edges. Let $e_0$ be the adjacent infinite edge in $\Sigma$. The tangent vectors in the tropicalization we constructed are of the form $$
 (1, s_{e_1}, 0), \dots , (1, s_{e_k}, 0), (k, - \sum s_{e_i}, 0).
 $$ Unfortunately, no two of these span a saturated lattice of rank $2$. We conclude that $n_{\varphi}(z) = \deg_{\Sigma}(x) - 2 = \deg_{\Gamma}(z) -1$.
 
@@ -831,11 +834,11 @@ The result now follows from `\autoref{Cor resolution of singularities}`{=latex} 
 []{#cor:smooth-tropicalization label="cor:smooth-tropicalization"} Let $X$ be a Mumford curve of genus $g$. Then there exists a map $X \to (\Proj^1)^{2g+2}$ that induces a smooth tropicalization of $X$.
 :::
 
-::: proof
-*Proof.* The minimal skeleton of a genus $g$ Mumford curve has first Betti number $g$. Any vertex in a graph with genus $g$ has degree at most $2g$. Thus the Corollary follows from Theorem `\ref{theorem smooth embedding}`{=latex}. ◻
+::: {.proof}
+The minimal skeleton of a genus $g$ Mumford curve has first Betti number $g$. Any vertex in a graph with genus $g$ has degree at most $2g$. Thus the Corollary follows from Theorem `\ref{theorem smooth embedding}`{=latex}. ◻
 :::
 
-## A genus 2 curve {#sec:genus2}
+## A genus 2 curve {#sec-genus2}
 
 A construction for tropicalizing certain genus 2 Mumford curves has been given by Wagner [@Wag]. For skeleta consisting of two loops joined at a common point, his construction is pictured in `\autoref{fig:wagner-construction}`{=latex}. In ambient dimension $2$, there is an intersection point. Wagner fixes this by adding in a third rational function to resolve the crossing in ambient dimension $3$.
 
@@ -878,7 +881,7 @@ We also need to consider the infinite rays. For example, at $\alpha_2$ we have a
 
 In order to construct this embedding properly, we first need to choose 4 points $\gamma_1,\dots,\gamma_4$ spaced equidistant between two previously marked points, let's say $\omega$ and $\alpha_1$ and another four points $\delta_1,\dots,\delta_4$ spaced equidistant between $\beta_1$ and $\beta_2$. These points provide for us break-divisors which we can feed into `\autoref{lifting thm convenient}`{=latex}. These points are also pictured in `\autoref{fig:genus2skeleton}`{=latex}.
 
-As in `\autoref{sec:construction}`{=latex}, we apply `\autoref{lifting thm convenient}`{=latex} to the data of `\autoref{tab:listofdivisors}`{=latex} where the break divisors are the sum of the circled quantities. This yields three piecewise-linear function $F_1, F_2, F_3$ from the extended skeleton to $\TT \mb P^1$.
+As in @sec-construction, we apply `\autoref{lifting thm convenient}`{=latex} to the data of `\autoref{tab:listofdivisors}`{=latex} where the break divisors are the sum of the circled quantities. This yields three piecewise-linear function $F_1, F_2, F_3$ from the extended skeleton to $\TT \mb P^1$.
 
 $\begin{array}[t]{c|c}
         \tau_* D_1 & D_1  \\ \hline
@@ -950,7 +953,7 @@ The data in `\autoref{tab:listofdivisors}`{=latex} allows us, via `\autoref{lift
 For convenience, we will assume that $F(v) = (0,0,0)$. $\qed$
 :::
 
-### Injective, smooth and fully-faithful {#sec:genus2isff}
+### Injective, smooth and fully-faithful {#sec-genus2isff}
 
 The goal of this section is to explain why this construction is smooth and fully-faithful and how to choose the appropriate parameters to make the construction injective.
 
@@ -967,8 +970,8 @@ The following Proposition is included for completeness, to show that we have a c
 The rough draft in `\autoref{fig:genus2roughDraft}`{=latex} does not contain any crossings.
 :::
 
-::: proof
-*Proof.* To start: the two hexagons do not cross each other because they are separated by the plane $x + y = 0$.
+::: {.proof}
+To start: the two hexagons do not cross each other because they are separated by the plane $x + y = 0$.
 
 Second, the rays starting at the hexagons do not cross the hexagons. These rays can all be separated by a plane that contains one of the edges of the hexagon at the vertex where the ray originates.
 
@@ -1009,8 +1012,8 @@ The idea, which one can see in `\autoref{fig:genus2xrays}`{=latex}, is that ther
 []{#prop:genus2bumps label="prop:genus2bumps"} We can choose the lengths $\ell(\delta_2), \ell(\delta_3), \ell(\gamma_2), \ell(\gamma_3)$ to get an injective embedding of our curve.
 :::
 
-::: proof
-*Proof.* First, project onto the plane $z = 0$. Here you can see that the infinite rays at $\delta_1, \delta_4$ do not intersect any part of the rough draft.
+::: {.proof}
+First, project onto the plane $z = 0$. Here you can see that the infinite rays at $\delta_1, \delta_4$ do not intersect any part of the rough draft.
 
 Similarly, in the projection onto $x = 0$, we can see that the rays at $\gamma_1, \gamma_4$ do not intersect any part of the rough draft.
 
@@ -1031,8 +1034,8 @@ By construction, the infinite rays have directions $(-1,0,0)$, $(0,-1,0)$, $(0,0
 If we choose the lengths $\ell(\delta_2), \ell(\delta_3), \ell(\gamma_2), \ell(\gamma_3)$ such that the tropicalization is injective it is also smooth and fully faithful.
 :::
 
-::: proof
-*Proof.* Since the map is injective, and along each edge the gcd of the slopes of the functions $F_1, F_2, F_3$ is $1$ (by construction), thus the weight of every edge is $1$. Therefore, the map is fully-faithful.
+::: {.proof}
+Since the map is injective, and along each edge the gcd of the slopes of the functions $F_1, F_2, F_3$ is $1$ (by construction), thus the weight of every edge is $1$. Therefore, the map is fully-faithful.
 
 For smoothness (which is also by construction), we simply have to check all the vertices. For example, at $\alpha_1$ the outgoing directions are, according to Table `\ref{tab:listofdivisors}`{=latex}, $$\begin{align*}
 (1,1,1) \text{ along the ray towards infinity}, \\

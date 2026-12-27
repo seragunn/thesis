@@ -68,7 +68,7 @@ A tropicalization is *faithful* on a skeleton $\Sigma$ if all the tropical weigh
 
 This is a nice application of lifting divisors but it was only a part of the tropical picture. For the tropical curve to be balanced, it is necessary for there to be rays extending outwards from the skeleton to oppose the change in slopes of the coordinate functions. Due to the nature of their construction, the rays in the Baker-Rabinoff construction have a large tropical weight and so the lattice length metric does not agree with the abstract metric graph on these rays.
 
-What Philipp Jell and I did (`\autoref{ch:fft}`{=latex}), was to take a skeleton $\Sigma$ again but now considering the rays needed for balancing, used slightly different coordinate functions so that when we add in these extra rays to form the so-called *extended skeleton*, the whole tropical curve is isometric to the extended skeleton. Meaning again, the slopes have GCD $1$ everywhere so that all the tropical weights are $1$. We call these tropicalizations *fully-faithful*.
+What Philipp Jell and I did (@sec-fft), was to take a skeleton $\Sigma$ again but now considering the rays needed for balancing, used slightly different coordinate functions so that when we add in these extra rays to form the so-called *extended skeleton*, the whole tropical curve is isometric to the extended skeleton. Meaning again, the slopes have GCD $1$ everywhere so that all the tropical weights are $1$. We call these tropicalizations *fully-faithful*.
 
 ### Smooth tropicalizations
 
