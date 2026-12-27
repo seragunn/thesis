@@ -22,7 +22,7 @@ This last property implies that $|z|_p \coloneqq p^{-v_p(z)}$ satisfies the (ult
 
 Given a curve $X \subset (\Q_p^*)^n$, we can consider the image $v_p(X(\overline{\Q_p})) \subset \Q^n$ and then take the Euclidean closure to obtain a set in $\R^n$ called its *tropicalization*, denoted
 $$\begin{equation}
- \label{eq:def-trop}
+ \label{eq-def-trop}
     \Trop(X) = \overline{\{(v_p(x_1), \dots, v_p(x_n)) : (x_1,\dots,x_n) \in X(\overline{\Q_p})\}}.
 \end{equation}$$
 
@@ -36,7 +36,7 @@ Given a complicated polynomial, such as
 $$
 f(x, y) = p^3 + px + py + px^2 + xy + py^2 + p^3x^3 + px^2y + pxy^2 + p^3y^3,
 $$
-it is harder to use \eqref{eq:def-trop} to draw the tropicalization.
+it is harder to use @eq-def-trop to draw the tropicalization.
 Fortunately, there is a trick! First, plot the points $(i, j)$ for $(i, j) \in \supp(f)$ and imagine lifting them to a height of $v_p(c_{i,j}) \in \R^3$, where $c_{i,j}$ is the coefficient of $x^iy^j$. Then, imagine wrapping those points from the bottom in plastic. Keep track of the edges and faces created in this process and use those to construct a subdivision of the Newton polygon $\conv(\supp(f)) \subset \R^2$. This subdivision is called the Newton complex, denoted $\Newt(f)$. The tropicalization, $\Trop(V(f))$, is dual to $\Newt(f)$, after rotating $180^\circ$. This is a *tropical elliptic
 curve* (@fig-trop-elliptic). The vertices of the tropical curve correspond to maximal cells in the Newton complex. To get the coordinates of a vertex, the quantities $v_p(c_{i,j}) + ix + jy$ should be equal (and minimal) for all $(i, j)$ in that maximal cell.
 
@@ -58,7 +58,7 @@ A metric graph is a graph where every edge has a length. In the context of tropi
 
 ![Tropicalization of a metric graph.](../figures/intro-elliptic-tropicalization.svg){#fig-elliptic-tropicalization width="100%" fig-alt="Turning a metric graph into a tropical curve by using piecewise-linear coordinate functions."}
 
-Notice that tropical curves, as defined in \eqref{eq:def-trop} and pictured in @fig-trop-elliptic, can be obtained from metric graphs using piecewise-linear coordinate functions (@fig-elliptic-tropicalization). For curves over $\Q_p$, these coordinate functions have integral slopes and have rational lengths in the lattice length metric.
+Notice that tropical curves, as defined in @eq-def-trop and pictured in @fig-trop-elliptic, can be obtained from metric graphs using piecewise-linear coordinate functions (@fig-elliptic-tropicalization). For curves over $\Q_p$, these coordinate functions have integral slopes and have rational lengths in the lattice length metric.
 
 Baker and Rabinoff, in an application of their theory [@BR Section 8], describe tropicalization maps which are isometries (tropical weights are all $1$) on something called a *skeleton*. They worked with a fixed skeleton, which is something obtained by taking an abstract tropical curve and contracting some leaf vertices. If this contraction is done recursively for every leaf vertex, we obtain something called a *minimal skeleton* (in @fig-elliptic-tropicalization this would be the circle/hexagon of the tropical curve).
 
@@ -259,12 +259,12 @@ Since we have a morphism $\R \to \S$, we know that multiplicities in $\S$ bound 
 
 If we take the resultant of $f,g$ and $l \coloneqq 1 + ux + vy$, we get a polynomial in $u, v$ whose signs are pictured in @fig-LW-resultant. Then, we set $v = 0$ to get a set of univariate polynomials in $u$:
 $$\begin{equation}
- \label{eq:bottom-row}
+ \label{eq-bottom-row}
         1 - u + u^2 \pm u^3 + u^4 - u^5 \pm u^6.
 \end{equation}$$
 This is the bottom row from the picture. We could consider the other edges of the triangle in the picture, but the minimum occurs for the bottom row (the boundary multiplicity).
 
-Observe that for any choice of signs we make for $u^3$ and $u^6$ in \eqref{eq:bottom-row}, the maximum number of times we can factor out $(1 + u)$ is bounded by $3$.
+Observe that for any choice of signs we make for $u^3$ and $u^6$ in @eq-bottom-row, the maximum number of times we can factor out $(1 + u)$ is bounded by $3$.
 It follows, therefore, that the maximal number of times we can factor out $(1 + u + v)$ from any choice of signs for the resultant, is also bounded by $3$.
 
 So to summarize:

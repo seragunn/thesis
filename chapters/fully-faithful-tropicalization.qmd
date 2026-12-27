@@ -275,7 +275,7 @@ While the question of which curves admit fully or totally faithful tropicalizati
 2.  There exists an embedding $\varphi \colon X \to Y$ for a toric variety $Y$ such that $\Trop_{\varphi}(X)$ is smooth.
 :::
 
-This theorem shows that, at least for the results of @sec-resolution-of-singularities, we have to consider Mumford curves. The question of whether general smooth algebraic curves admit fully faithful tropicalizations is open for non-Mumford curves.
+This theorem shows that, at least for the results of @sec-res-of-singularities, we have to consider Mumford curves. The question of whether general smooth algebraic curves admit fully faithful tropicalizations is open for non-Mumford curves.
 
 ## Construction of fully faithful tropicalization in 3-space {#sec-construction}
 
@@ -486,8 +486,8 @@ Let points be chosen on each edge satisfying the interval condition. Choose para
 
 The proof of this proposition is broken up into several lemmas. In each, we assume the conditions of @prp-choosing-parameters hold.
 
-::: lemma
-[]{#lem:F1-F2 label="lem:F1-F2"} Suppose that $x, y \in \Gamma \setminus V$ such that $F_1(x) = F_1(y)$ and $F_2(x) = F_2(y)$. Then $x$ and $y$ are contained in the same edge $e$ of $\Gamma$ and one of the following holds
+::: {#lem-F1-F2}
+Suppose that $x, y \in \Gamma \setminus V$ such that $F_1(x) = F_1(y)$ and $F_2(x) = F_2(y)$. Then $x$ and $y$ are contained in the same edge $e$ of $\Gamma$ and one of the following holds
 
 1.  $x = y$,
 
@@ -504,8 +504,8 @@ Now we have to show that after these replacements, we have $x = y$. First observ
 And now we have $$\dist_{e_1}(v(e_1), x) = F_1(x) = F_1(y) = \dist_{e_2}(v(e_2), x)$$ and $$s(e_1) \dist_{e_1}(v(e_1), x) = F_2(x) = F_2(y) = s(e_2) \dist_{e_2}(v(e_2), x).$$ It follows from these equations that $s(e_1) = s(e_2)$ and thus $e_1 = e_2$. Then the first equation implies $x = y$.
 :::
 
-::: lemma
-[]{#lem:injective-on-Gamma label="lem:injective-on-Gamma"} The map $F|_{\Gamma} \colon \Gamma \to \mb R^3$ is injective.
+::: {#lem-injective-on-Gamma}
+The map $F|_{\Gamma} \colon \Gamma \to \mb R^3$ is injective.
 :::
 
 ::: {.proof}
@@ -545,7 +545,7 @@ In this section, we prove that image of the $a, b, c, d, p$, and $q$ rays do not
 
 The direction of each of these rays in the image $F(\Sigma)$ is given by looking at the sum of the incoming slopes at the point in $F$. For reference, these directions are also recorded in @tab-rays.
 
-::: lemma
+::: {#lem-image-of-c-or-d-ray}
 The image of $[c_e,c_e')$ or $[d_e,d_e')$ under $F$ intersects the image of $\Gamma$ only at $c_e$ or $d_e$ respectively.
 :::
 
@@ -563,8 +563,8 @@ Now, looking at the third coordinates, we have $$r(v) = F_3(x) = F_3(c_{e} \text
 Since $e = e'$ and $F_1(x) = F_1(c_{e})$, we either have $x = c_{e}$ or $x = d_{e}$. If we started with a $c$-ray, then $F_3(x) = F_3(c_e)$ implies $x = c_e$ because $F_3$ is antisymmetric on $[c_e,d_e]$ and likewise if we started with a $d$-ray.
 :::
 
-::: lemma
-[]{#lem:ae-ray label="lem:ae-ray"} For $e \notin T$, the image of $[a_{e},a_{e}')$ and of $[b_{e},b_{e}')$ intersects the image of $\Gamma$ only at $a_{e}$ or $b_e$ respectively.
+::: {#lem-ae-ray}
+For $e \notin T$, the image of $[a_{e},a_{e}')$ and of $[b_{e},b_{e}')$ intersects the image of $\Gamma$ only at $a_{e}$ or $b_e$ respectively.
 :::
 
 ::: {.proof}
@@ -579,7 +579,7 @@ $$ See @fig-ae-ray-gap for a picture of the situation.
 Since this is impossible, we must have $e' = e$. Now, from $F_1(x) = F_1(a_{e})$ we have either $x = a_{e}$ or $x = b_{e}$, and then we can use $F_3$ to distinguish between $a_e$ and $b_e$.
 :::
 
-::: lemma
+::: {#lem-image-of-a-or-ob-ray}
 For $e \in T$, the image of $[a_e,a_e')$ or $[b_e, b_e')$ intersects the image of $\Gamma$ only at $a_e$ or $b_e$ respectively.
 :::
 
@@ -591,7 +591,7 @@ For the $[a_e,a_e')$-ray, we have $F_3(b_e) > F_3(a_e) \ge F_3(a_e) - \lambda = 
 Likewise, for the $[b_e,b_e')$-ray, we have $F_3(a_e) < F_3(b_e) \le F_3(b_e) + \lambda = F_3(x)$.
 :::
 
-::: lemma
+::: {#lem-image-of-p-or-q-ray}
 The image of $[p_e, p_e')$ or $[q_e,q_e')$ intersects the image of $\Gamma$ only at $p_e$ or $q_e$, respectively.
 :::
 
@@ -623,7 +623,7 @@ Thus, $e = e'$ and from now the argument is no longer symmetric. Next, since $F_
 These proofs are all quite short and just come down to requiring some parameters being distinct.
 :::
 
-::: lemma
+::: {#lem-c-d-ray-non-intersection}
 Any pair of distinct $c$-rays or pair of distinct $d$-rays do not intersect.
 :::
 
@@ -633,7 +633,7 @@ An intersection between two $c$-rays has the form $F(c_{e}) + (0,\lambda,0) = F(
 For $d$-rays, simply change $c$ to $d$ and $v(e)$ to $w(e)$.
 :::
 
-::: lemma
+::: {#lem-p-q-ray-non-intersection}
 Any pair of distinct $p$-rays or pair of distinct $q$-rays do not intersect.
 :::
 
@@ -643,7 +643,7 @@ Two $p$-rays look like $F(p_e) + (\lambda,s(e)\lambda,0) = F(p_{e'}) + (\mu,s(e)
 Likewise, we chose distinct values for $F_3(q_e)$ so no pair of distinct $q$-rays can intersect.
 :::
 
-::: lemma
+::: {#lem-pair-of-a-or-b-ray-non-intersection}
 Any pair of distinct $a$-rays or $b$-rays do not intersect.
 :::
 
@@ -651,7 +651,7 @@ Any pair of distinct $a$-rays or $b$-rays do not intersect.
 The first coordinate of every point in an $a$-ray or $b$-ray is $F_1(a_e)$. By `\ref{R:A-distinct}`{=latex}, these quantities are distinct.
 :::
 
-::: lemma
+::: {#lem-ray-intersection-possibilities}
 No pair of $a, b, c, d, p$, or $q$-rays intersect, except possibly $a$ with $b$, $c$ with $d$ and $p$ with $q$.
 :::
 
@@ -661,7 +661,7 @@ F_1(a_e) < F_1(c_e) < F_1(p_e) \le F_1(p_e) + \lambda.
 $$
 :::
 
-::: lemma
+::: {#lem-a-b-ray-non-intersection}
 An $a$-ray cannot intersect a $b$-ray.
 :::
 
@@ -669,7 +669,7 @@ An $a$-ray cannot intersect a $b$-ray.
 Because the values of $F_1(a_e) = F_1(b_e)$ are distinct, an $a$-ray can only possibly intersect the $b$-ray belonging to the same edge. But then $$F_3(a_e) - \lambda \le F_3(a_e) < F_3(b_e) \le F_3(b_e) + \mu$$ for all $\lambda, \mu \ge 0$.
 :::
 
-::: lemma
+::: {#lem-c-d-ray-non-intersection}
 A $c$-ray cannot intersect a $d$-ray.
 :::
 
@@ -677,7 +677,8 @@ A $c$-ray cannot intersect a $d$-ray.
 Because the values of $F_1(c_e) = F_1(d_e)$ are distinct, a $c$-ray can only possibly intersect the $d$-ray belonging to the same edge. But then $F_3(c_e) < F_3(d_e)$.
 :::
 
-::: lemma
+
+::: {#lem-p-q-ray-non-intersection}
 A $p$-ray cannot intersect a $q$-ray.
 :::
 
@@ -685,7 +686,7 @@ A $p$-ray cannot intersect a $q$-ray.
 Because the values of $F_1(p_e) = F_1(q_e)$ are distinct, a $p$-ray can only possibly intersect the $q$-ray belonging to the same edge. But then $F_3(p_e) < F_3(q_e)$.
 :::
 
-::: lemma
+::: {#lem-vertex-ray-non-intersection}
 Two distinct vertex rays do not intersect.
 :::
 
@@ -693,8 +694,8 @@ Two distinct vertex rays do not intersect.
 Note that the third coordinate of a vertex ray is $F_3(v) = r(v)$ and these values are distinct by `\ref{R:distinct}`{=latex}.
 :::
 
-::: lemma
-[]{#vertex c a p label="vertex c a p"} A vertex ray does not intersect an $c, d, a, b, p$, or $q$-ray.
+::: {#lem-vertex-c-a-p}
+A vertex ray does not intersect an $c, d, a, b, p$, or $q$-ray.
 :::
 
 ::: {.proof}
@@ -711,15 +712,15 @@ Let $Y$ be a proper toric variety of dimension three. Then there exists a morphi
 :::
 
 ::: {.proof}
-Let $\Gamma$ be a finite skeleton of $X$. By simply adding a leaf edge to $\Gamma$, we may assume that $\Gamma$ has a leaf edge. We pick a graph model $G = (V, E)$ for the $\Lambda$-metric graph $\Gamma$, and we chose the points $c_e,a_e, p_e, q_e, b_e, d_e$ satisfying the interval condition, and we pick values $r(v)$ such that `\ref{R:distinct}`{=latex} and `\ref{R:A-distinct}`{=latex} are satisfied. Now since we assumed that $\Gamma$ has a leaf edge, Lemma `\ref{Sispossible}`{=latex} shows that we can pick $s(e)$ for $e \in E$ such that `\ref{S:distinct}`{=latex}--`\ref{S:coprime}`{=latex} are satisfied.
+Let $\Gamma$ be a finite skeleton of $X$. By simply adding a leaf edge to $\Gamma$, we may assume that $\Gamma$ has a leaf edge. We pick a graph model $G = (V, E)$ for the $\Lambda$-metric graph $\Gamma$, and we chose the points $c_e,a_e, p_e, q_e, b_e, d_e$ satisfying the interval condition, and we pick values $r(v)$ such that `\ref{R:distinct}`{=latex} and `\ref{R:A-distinct}`{=latex} are satisfied. Now since we assumed that $\Gamma$ has a leaf edge, @lem-Sispossible shows that we can pick $s(e)$ for $e \in E$ such that `\ref{S:distinct}`{=latex}--`\ref{S:coprime}`{=latex} are satisfied.
 
 The rational functions $f_1,f_2,f_3$ constructed in Propositions -@prp-D3-lift, -@prp-D1-lift and -@prp-D2-lift define a rational map $X \to \G_m^3$. Identifying the dense torus of $Y$ with $\G_m^3$ and using the fact that both $X$ and $Y$ are proper, we obtain a morphism $\varphi \colon X \to Y$.
 
 By @prp-choosing-parameters, the map $\trop_{\varphi}\!|_{\mathring \Sigma(\varphi)}$ is injective. By @prp-inj-implies-faithful, this means that $\trop_{\varphi}$ is totally faithful.
 :::
 
-::: lemma
-[]{#Sispossible label="Sispossible"} If $\Gamma$ has a leaf edge, it is possible to pick $s(e)$ in a way such that they satisfy `\ref{S:distinct}`{=latex}--`\ref{S:coprime}`{=latex}.
+::: {#lem-Sispossible}
+If $\Gamma$ has a leaf edge, it is possible to pick $s(e)$ in a way such that they satisfy `\ref{S:distinct}`{=latex}--`\ref{S:coprime}`{=latex}.
 :::
 
 ::: {.proof}
