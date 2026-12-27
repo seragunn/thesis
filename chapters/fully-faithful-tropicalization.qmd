@@ -50,7 +50,7 @@ While the main body of our text deals with general Mumford curves, i.e. we do n
 
 We consider another property of tropicalizations: smoothness. Roughly speaking, an embedded tropical curve is smooth if locally, at every vertex, the tropical curve looks like the 1-dimensional fan in $\R^k$ whose rays are $e_1,\dots,e_k, -\sum e_i$.
 
-We define in @def-local-degree-of-non-smoothness an invariant of an embedded tropical curve that measures how singular that tropical curve is. We prove the following resolution of singularities result (`\autoref{Cor resolution of singularities}`{=latex}) by showing that we can inductively lower this invariant via re-embedding.
+We define in @def-local-degree-of-non-smoothness an invariant of an embedded tropical curve that measures how singular that tropical curve is. We prove the following resolution of singularities result (@cor-resolution-of-singularities) by showing that we can inductively lower this invariant via re-embedding.
 
 ::: {#ThmB .maintheorem}
 **Theorem B** Let $X$ be a Mumford curve and $\varphi \colon X \to Y$ a map that induces a fully faithful tropicalization of $X$. Then there exist functions $f_1,\dots,f_n$ on $X$ such that $\varphi' \coloneqq \varphi \times (f_1,\dots,f_n) \colon X \to Y \times (\Proj^1)^n$ induces a fully faithful tropicalization of $X$ and such that $\Trop_{\varphi'}(X)$ is a smooth tropical curve.
@@ -197,8 +197,8 @@ A *completed semistable vertex set* is defined the same as a semistable vertex s
 
 The skeleton associated to a completed semistable vertex set is called a *completed skeleton*. It is defined similarly. The main difference is that the addition of type I points turns some open discs of $\Xan \setminus V$ into punctured discs. The skeleton of a punctured disc is an edge of infinite length.
 
-::: convention
-We typically use the letter $\Gamma$ in this chapter for a finite skeleton and $\Sigma$ for a completed skeleton.
+::: {.convention}
+**Convention** We typically use the letter $\Gamma$ in this chapter for a finite skeleton and $\Sigma$ for a completed skeleton.
 :::
 
 #### Skeleta associated to toric embeddings
@@ -273,7 +273,7 @@ While the question of which curves admit fully or totally faithful tropicalizati
 2.  There exists an embedding $\varphi \colon X \to Y$ for a toric variety $Y$ such that $\Trop_{\varphi}(X)$ is smooth.
 :::
 
-This theorem shows that, at least for the results of Section `\ref{sec-res-of-singularities}`{=latex}, we have to consider Mumford curves. The question of whether general smooth algebraic curves admit fully faithful tropicalizations is open for non-Mumford curves.
+This theorem shows that, at least for the results of @sec-resolution-of-singularities, we have to consider Mumford curves. The question of whether general smooth algebraic curves admit fully faithful tropicalizations is open for non-Mumford curves.
 
 ## Construction of fully faithful tropicalization in 3-space {#sec-construction}
 
@@ -470,7 +470,7 @@ The idea is that $F_2(x) \approx F_2(p_{e'})$ and $$F_2(p_{e'}) \approx s(e') F_
 
 ## Injectivity {#sec-injective}
 
-In this section we continue with the notation from the previous section. Let $X$ be a Mumford curve with a finite skeleton $\Gamma$ and a graph model $(V, E)$, Assume that for each $e \in E$, we have chosen points $c_e,a_e, p_e, q_e, b_e, d_e$ satisfying the interval condition. Let $Y$ be a proper toric variety of dimension $3$, and $\varphi \colon X \to Y$ the morphism that is, on the dense torus, given by the functions $f_1,f_2,f_3$ constructed in Section `\ref{sec-construction}`{=latex}.
+In this section we continue with the notation from the previous section. Let $X$ be a Mumford curve with a finite skeleton $\Gamma$ and a graph model $(V, E)$, Assume that for each $e \in E$, we have chosen points $c_e,a_e, p_e, q_e, b_e, d_e$ satisfying the interval condition. Let $Y$ be a proper toric variety of dimension $3$, and $\varphi \colon X \to Y$ the morphism that is, on the dense torus, given by the functions $f_1,f_2,f_3$ constructed in @sec-construction.
 
 Again, $F_1, F_2, F_3$ are piecewise linear functions with $F_i = \log |f_i|$. For convenience, we will choose $F_1$ and $F_2$ to take the value $0$ at any vertex in $V$.
 
@@ -723,7 +723,7 @@ Note further that for any vertex $v$ except $z$, their exists a vertex $w$ that 
 The other properties can all be achieved by making the $s(e)$ very large with large differences between them. This can be achieved by adding multiples of $\prod_{v \in \Gamma} \deg(v)$ to the $s(e)$, so they remain coprime. ◻
 :::
 
-Now let us take a closer look at two particular toric varieties: $\Proj^3$ and $(\Proj^1)^3$. The functions $f_1, f_2, f_3$ are the ones constructed in Propositions `\ref{D3 lift}`{=latex}, `\ref{D1 lift}`{=latex} and `\ref{D2 lift}`{=latex} with the parameters chosen as in Section `\ref{sec-params}`{=latex}.
+Now let us take a closer look at two particular toric varieties: $\Proj^3$ and $(\Proj^1)^3$. The functions $f_1, f_2, f_3$ are the ones constructed in Propositions `\ref{D3 lift}`{=latex}, `\ref{D1 lift}`{=latex} and `\ref{D2 lift}`{=latex} with the parameters chosen as in @sec-params.
 
 ::: proposition
 Let $\varphi \colon X \to \Proj^3; \; \; x \mapsto [f_1(x) : f_2(x) : f_3(x) : 1]$. Then the induced tropicalization is *not* fully faithful.
@@ -797,8 +797,8 @@ If $z$ is one of the points in the support of $D$, then it is contained in an ed
 \end{align*}$$ In particular, those span a saturated lattice of rank $2$ and $n_{\varphi'}(z) = 1$. ◻
 :::
 
-::: corollary
-[]{#Cor resolution of singularities label="Cor resolution of singularities"} Let $n(\varphi) = \max_{z \in \Sigma} (n_{\varphi}(x))$. Then there exist $n(\varphi)$ rational functions $f_1,\dots,f_{n(\varphi)}$ on $X$ such that if we denote by $$\begin{align*}
+::: {#cor-resolution-of-singularities}
+Let $n(\varphi) = \max_{z \in \Sigma} (n_{\varphi}(x))$. Then there exist $n(\varphi)$ rational functions $f_1,\dots,f_{n(\varphi)}$ on $X$ such that if we denote by $$\begin{align*}
 \varphi' \colon X &\to Y \times (\Proj^1)^{n(\vf)}, \\
 x &\mapsto ( \varphi(x), f_1(x), \dots, f_{n(\varphi)} )
 \end{align*}$$ the associated embedding, $\Trop_\varphi'(X)$ is smooth.
@@ -827,11 +827,11 @@ $$ Unfortunately, no two of these span a saturated lattice of rank $2$. We concl
 
 Since all other $z \in \Sigma(\varphi)$ are at most trivalent, we conclude that $n(\varphi) = C - 1$.
 
-The result now follows from `\autoref{Cor resolution of singularities}`{=latex} and the fact that $C -1 + 3 = C + 2$. ◻
+The result now follows from @cor-resolution-of-singularities and the fact that $C -1 + 3 = C + 2$. ◻
 :::
 
-::: corollary
-[]{#cor:smooth-tropicalization label="cor:smooth-tropicalization"} Let $X$ be a Mumford curve of genus $g$. Then there exists a map $X \to (\Proj^1)^{2g+2}$ that induces a smooth tropicalization of $X$.
+::: {#cor-smooth-tropicalization}
+Let $X$ be a Mumford curve of genus $g$. Then there exists a map $X \to (\Proj^1)^{2g+2}$ that induces a smooth tropicalization of $X$.
 :::
 
 ::: {.proof}
