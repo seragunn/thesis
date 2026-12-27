@@ -210,7 +210,7 @@ Let $X$ be a smooth projective curve and let $\vf \colon X \to Y$ be a closed em
 The *completed extended skeleton associated to $\vf$* is the set $\Sigma(\vf)$ of points in $\Xan$ that do not have an open neighborhood contained in $(X^\circ)^{\an}$ and isomorphic to an open disc. We write $\mathring{\Sigma}(\vf)$ for the skeleton $\Sigma(\vf)$ with its type I points removed.
 :::
 
-::: example
+::: {#exm-product-of-P1}
 If $Y$ is a product of $\mathbf{P}^1$'s, then $\vf$ is defined by a set of rational functions and $X^\circ$ is the set of points that are neither zeroes nor poles of those functions. The skeleton $\Sigma(\vf)$ contains all of those zeroes and poles as type I points.
 :::
 
@@ -220,7 +220,7 @@ If $Y$ is a projective space (or product of projective spaces) over $K$, then th
 
 More generally, if $Y$ is a toric variety, then there is a map $\trop \colon Y^{\an} \to \Trop(Y)$. See [@Payne Section 3] for the definition.
 
-::: example
+::: {#exm-trop-P1}
 When $Y = \mb P^1 = \operatorname{Proj}K[z_0, z_1]$, the map $\trop \colon \mb P^{1} \to \mb{TP}^1$ is given by $$\trop((p, |\cdot|_x)) = \log|z_1(p)|_x. $$
 :::
 
