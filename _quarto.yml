@@ -8,7 +8,9 @@ book:
   chapters:
     - index.qmd
     - chapters/introduction.qmd
-    - chapters/fully-faithful-tropicalization.qmd
+    - part: "Divisors on Metric Graphs"
+      chapters:
+        - chapters/fully-faithful-tropicalization.qmd
   page-footer:
     left: "© 2023, 2026 Sera Gunn"
 
