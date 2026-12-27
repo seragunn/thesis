@@ -478,12 +478,17 @@ window.Quarto = {
 <li><p>If <span class="math inline">\(0 \le u &lt; v\)</span> then <span class="math inline">\([0 : a + tu + b + tv] = [-tv : a + t(u - v) : b]\)</span> and <span class="math inline">\(\lim R = [-\infty : -\infty : 0]\)</span>. Similarly if <span class="math inline">\(0 \le v &lt; u\)</span>.</p></li>
 <li><p>If <span class="math inline">\(0 &lt; u = v\)</span> then <span class="math inline">\([0 : a + tu : b + tu] = [-tu : a : b]\)</span> and <span class="math inline">\(\lim R = [-\infty : a : b]\)</span>.</p></li>
 </ol>
-<p>So if <span class="math inline">\(v &lt; u = 0\)</span> or <span class="math inline">\(u &lt; v = 0\)</span> or <span class="math inline">\(0 &lt; u = v\)</span> then the boundary stratum is 1-dimensional. Otherwise, the boundary stratum is just a single point. <span class="quarto-unresolved-ref">?fig-strata</span> illustrates this. For general <span class="math inline">\(n\)</span>, the boundary strata of <span class="math inline">\(\mb{TP}^n\)</span> forms a simplex.</p>
-<figure id="fig:strata" data-latex-placement="thbp" class="figure">
-<figcaption>
-Boundary strata of <span class="math inline"><span class="math inline">\(\mb{TP}^2\)</span></span>. Parallel rays in the directions <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1,0)</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,-1)</annotation></semantics></math> or <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math> intersect the boundary in distinct points. Rays in any other direction intersect the closest corner.
+<p>So if <span class="math inline">\(v &lt; u = 0\)</span> or <span class="math inline">\(u &lt; v = 0\)</span> or <span class="math inline">\(0 &lt; u = v\)</span> then the boundary stratum is 1-dimensional. Otherwise, the boundary stratum is just a single point. <a href="#fig-strata" class="quarto-xref">Figure&nbsp;<span>3.1</span></a> illustrates this. For general <span class="math inline">\(n\)</span>, the boundary strata of <span class="math inline">\(\mb{TP}^n\)</span> forms a simplex.</p>
+<div id="fig-strata" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-strata-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/fft-strata.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-strata-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.1: Boundary strata of <span class="math inline">\(\mb{TP}^2\)</span>. Parallel rays in the directions <span class="math inline">\((-1,0)\)</span>, <span class="math inline">\((0,-1)\)</span> or <span class="math inline">\((1,1)\)</span> intersect the boundary in distinct points. Rays in any other direction intersect the closest corner.
 </figcaption>
 </figure>
+</div>
 <p>We will see in <a href="#sec-injective" class="quarto-xref"><span>Section 3.5</span></a> that this boundary strata does not have enough components to separate all of our extreme rays. Instead, we will work with <span class="math inline">\((\mb{TP}^1)^3\)</span>.</p>
 <p>For <span class="math inline">\(\mb{TP}^1\)</span>, <a href="#def-trop-proj" class="quarto-xref">Definition&nbsp;<span>3.1</span></a> is equivalent to the set <span class="math inline">\(\R \cup \{\pm \infty\}\)</span>. The boundary strata of <span class="math inline">\((\mb{TP}^1)^n\)</span> can be pictured as the <span class="math inline">\((n - 1)\)</span>-skeleton of an <span class="math inline">\(n\)</span>-dimensional cube. For instance, in <span class="math inline">\((\mb{TP}^1)^3\)</span>, parallel rays in the directions <span class="math inline">\(\pm (0,0,1), \pm (0,1,0), \pm (1,0,0)\)</span> have distinct limits.</p>
 </section>
@@ -629,23 +634,16 @@ D_2 &amp;= \sum_{e \in E} s(e) \left( v(e) + w(e) - p_e - q_e \right) +
 \sum_{i = 1}^g -c_{e_i} + a_{e_i} + b_{e_i} - d_{e_i}, \\
 D_3 &amp;= \sum_{e \in E} a_e - b_e.
 \end{align*}\]</span> Let <span class="math inline">\(F_i\)</span> be a piecewise-linear function such that <span class="math inline">\(\divisor(F_i) = D_i\)</span>. The graphs of <span class="math inline">\(F_i\)</span> are depicted in Figures <span class="math inline">\(\ref{fig:F1-graph}\)</span>, <span class="math inline">\(\ref{fig:F3-graph}\)</span>, <span class="math inline">\(\ref{fig:F2-graphT'}\)</span> and <span class="math inline">\(\ref{fig:F2-graphT}\)</span>. Our graphs look similar to the graphs of the functions used by Baker and Rabinoff (and depicted in <span class="citation" data-cites="BR">(<a href="#ref-BR" role="doc-biblioref">Baker and Rabinoff 2015, fig. 1</a>)</span>), however they are tweaked to fit with our lifting theorem. Notice for example the slight bumps in Figure <span class="math inline">\(\ref{fig:F2-graphT}\)</span>, which are there specifically to allow application of our lifting theorem.</p>
-<figure id="fig:F2-graphT" data-latex-placement="hbp" class="figure">
-<div class="minipage">
-
+<div id="fig-F2-graphT" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-F2-graphT-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/fft-F2-graphT.svg" class="img-fluid figure-img">
 </div>
-<div class="minipage">
-
-</div>
-<div class="minipage">
-
-</div>
-<div class="minipage">
-
-</div>
-<figcaption>
-The graph of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>F</mi><mn>2</mn></msub><msub><mo stretchy="false" form="prefix">|</mo><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">F_2|_{e}</annotation></semantics></math> for <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>e</mi><mo>∉</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">e T</annotation></semantics></math>.
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-F2-graphT-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.2: The graph of <span class="math inline">\(F_2|_{e}\)</span> for <span class="math inline">\(e \notin T\)</span>.
 </figcaption>
 </figure>
+</div>
 <p>We now want to lift these functions to <span class="math inline">\(\Xan\)</span> by lifting their divisors using <a href="#thm-lifting-theorem-convenient" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>.</p>
 <div id="prp-D3-lift" class="theorem proposition">
 <p><span class="theorem-title"><strong>Proposition 3.1</strong></span> For every <span class="math inline">\(e\)</span> there exist lifts <span class="math inline">\(a'_e, b'_e \in X(K)\)</span> of <span class="math inline">\(a_e, b_e\)</span> such that <span class="math display">\[\begin{align*}
@@ -691,16 +689,21 @@ f \coloneqq (f_1, f_2, f_3) \colon U \to \mb G_m^3.
 <p>By parameters, we mean: a subdivision of the skeleton <span class="math inline">\(\Gamma\)</span> of <span class="math inline">\(\Xan\)</span> that is suitable, the distance of the points <span class="math inline">\(c_e, a_e, p_e, q_e, b_e\)</span> and <span class="math inline">\(d_e\)</span> from the vertices as well as the values <span class="math inline">\(r(v)\)</span> for each vertex <span class="math inline">\(v\)</span> and <span class="math inline">\(s(e)\)</span> for each edge <span class="math inline">\(e\)</span>.</p>
 <section id="sec-interval-cond" class="level3" data-number="3.4.1">
 <h3 data-number="3.4.1" class="anchored" data-anchor-id="sec-interval-cond"><span class="header-section-number">3.4.1</span> Interval condition</h3>
-<p>Except for the symmetry of the pairs <span class="math inline">\(c_e, d_e\)</span>, <span class="math inline">\(a_e, b_e\)</span> and <span class="math inline">\(p_e, q_e\)</span> about their edge’s midpoint, we have complete freedom on where we choose these points on the interior of each edge. The arrangement of these points is pictured in <span class="quarto-unresolved-ref">?fig-interval</span> which we will now describe.</p>
+<p>Except for the symmetry of the pairs <span class="math inline">\(c_e, d_e\)</span>, <span class="math inline">\(a_e, b_e\)</span> and <span class="math inline">\(p_e, q_e\)</span> about their edge’s midpoint, we have complete freedom on where we choose these points on the interior of each edge. The arrangement of these points is pictured in <a href="#fig-interval" class="quarto-xref">Figure&nbsp;<span>3.3</span></a> which we will now describe.</p>
 <p>Map each edge <span class="math inline">\(e\)</span> to the real line so that it has one of its vertices, <span class="math inline">\(v(e)\)</span>, at <span class="math inline">\(0\)</span> and the other vertex, <span class="math inline">\(w(e)\)</span> at <span class="math inline">\(\ell(e) =\)</span> the length of <span class="math inline">\(e\)</span>.</p>
 <p>Then, we require that the points <span class="math inline">\(v(e), c_e, a_e, p_e\)</span> can be grouped into disjoint intervals according to what kind of point they are. Namely, every point <span class="math inline">\(c_e\)</span> should lie to the left of any point <span class="math inline">\(a_{e'}\)</span>, should lie to the left of any point <span class="math inline">\(p_{e''}\)</span>. The most restrictive requirement is that we want a point <span class="math inline">\(p_e\)</span> to be to the left of the midpoint of any other edge.</p>
 <p>We require that symmetric conditions hold if all the edges are right-aligned at their vertex <span class="math inline">\(w(e)\)</span>. That is, <span class="math inline">\(q_e\)</span> should be to the right of every midpoint and every point <span class="math inline">\(b_{e'}\)</span> should be to the right of <span class="math inline">\(q_e\)</span> and every point <span class="math inline">\(d_{e''}\)</span> should be to the right of <span class="math inline">\(b_{e'}\)</span>.</p>
 <p>We will call this requirement on the arrangement of the points, the <em>interval condition</em>.</p>
-<figure id="fig:interval" data-latex-placement="htbp" class="figure">
-<figcaption>
-Where the points lie on the real line.
+<div id="fig-interval" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-interval-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/fft-interval.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-interval-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.3: Where the points lie on the real line.
 </figcaption>
 </figure>
+</div>
 </section>
 <section id="conditions-for-rv" class="level3" data-number="3.4.2">
 <h3 data-number="3.4.2" class="anchored" data-anchor-id="conditions-for-rv"><span class="header-section-number">3.4.2</span> Conditions for <span class="math inline">\(r(v)\)</span></h3>
@@ -744,7 +747,7 @@ F_2(c_{e'}) - F_2(p_{e}) &gt; \max_{y \in \Gamma} F_3(y) - \min_{y \in \Gamma} F
 \]</span></p></li>
 </ol>
 <div class="note">
-<p><em>Note.</em> <span class="quarto-unresolved-ref">?fig-ae-ray-gap</span> on page&nbsp; shows what <span class="math inline">\(\ref{S:c}\)</span> and <span class="math inline">\(\ref{S:disjoint}\)</span> are designed to accomplish.</p>
+<p><em>Note.</em> <a href="#fig-ae-ray-gap" class="quarto-xref">Figure&nbsp;<span>3.4</span></a> on page&nbsp; shows what <span class="math inline">\(\ref{S:c}\)</span> and <span class="math inline">\(\ref{S:disjoint}\)</span> are designed to accomplish.</p>
 </div>
 <ol start="5" type="1">
 <li><span id="S:F2lambda" data-label="S:F2lambda"></span> For all <span class="math inline">\(e \in T\)</span> and <span class="math inline">\(e' \notin T\)</span>. If <span class="math inline">\(x \in e'\)</span> with <span class="math inline">\(\vf(p_e) \le \vf(x) \le \vf(q_e)\)</span> then <span class="math inline">\(F_2(x) &gt; F_2(p_e) + s(e)\lambda\)</span> for any <span class="math inline">\(\lambda \le \max F_3 - \min F_3\)</span>.</li>
@@ -831,7 +834,7 @@ F_2(c_{e'}) - F_2(p_{e}) &gt; \max_{y \in \Gamma} F_3(y) - \min_{y \in \Gamma} F
 <p>Suppose that <span class="math inline">\(x \in \Gamma\)</span> and <span class="math inline">\(F(x) = F(a_e \text{ or } b_e) + \lambda(0,-1,\pm 1)\)</span>. Let <span class="math inline">\(e'\)</span> be an edge containing <span class="math inline">\(x\)</span>. Since <span class="math inline">\(F_1(x) = F_1(a_{e})\)</span>, we have <span class="math inline">\(x \in [c_{e'}, p_{e'}]\)</span> or <span class="math inline">\(x \in [q_{e'}, d_{e'}]\)</span> by the interval condition. Therefore, <span class="math inline">\(F_2(x) \in [F_2(c_{e'}), F_2(p_{e'})]\)</span>.</p>
 <p>On the other hand, by <span class="math inline">\(\ref{S:c}\)</span> or <span class="math inline">\(\ref{S:disjoint}\)</span> the distance between <span class="math inline">\(F_2(x)\)</span> and <span class="math inline">\(F_2(a_{e})\)</span> is quite large if <span class="math inline">\(e' \ne e\)</span>. Specifically, if <span class="math inline">\(e' \ne e\)</span> we have <span class="math display">\[
 \lambda = F_2(a_{e}) - F_2(x) &gt; \max F_3 - \min F_3 \ge \abs{F_3(a_e \text{ or } b_e) - F_3(x)} = \lambda.
-\]</span> See <span class="quarto-unresolved-ref">?fig-ae-ray-gap</span> for a picture of the situation.</p>
+\]</span> See <a href="#fig-ae-ray-gap" class="quarto-xref">Figure&nbsp;<span>3.4</span></a> for a picture of the situation.</p>
 <p>Since this is impossible, we must have <span class="math inline">\(e' = e\)</span>. Now, from <span class="math inline">\(F_1(x) = F_1(a_{e})\)</span> we have either <span class="math inline">\(x = a_{e}\)</span> or <span class="math inline">\(x = b_{e}\)</span>, and then we can use <span class="math inline">\(F_3\)</span> to distinguish between <span class="math inline">\(a_e\)</span> and <span class="math inline">\(b_e\)</span>.</p>
 </div>
 <div id="lem-image-of-a-or-ob-ray" class="theorem lemma">
@@ -854,11 +857,16 @@ F_2(c_{e'}) - F_2(p_{e}) &gt; \max_{y \in \Gamma} F_3(y) - \min_{y \in \Gamma} F
 <p>If <span class="math inline">\(e \in T\)</span> but <span class="math inline">\(e' \notin T\)</span> then we appeal to <span class="math inline">\(\ref{S:F2lambda}\)</span> to see that this is impossible.</p>
 <p>Thus, <span class="math inline">\(e = e'\)</span> and from now the argument is no longer symmetric. Next, since <span class="math inline">\(F_1(p_e) = \max_{y \in e} F_1(y)\)</span>, it must be that <span class="math inline">\(\lambda = 0\)</span> and <span class="math inline">\(x \in [p_e,q_e]\)</span>. Since <span class="math inline">\(F_3\)</span> is injective on this interval, we have <span class="math inline">\(x = p_e\)</span> or <span class="math inline">\(x = q_e\)</span> depending on whether we started with a <span class="math inline">\(p\)</span>-ray or a <span class="math inline">\(q\)</span>-ray.</p>
 </div>
-<figure id="fig:ae-ray-gap" data-latex-placement="htbp" class="figure">
-<figcaption>
-Situation in <a href="#lem-ae-ray" class="quarto-xref">Lemma&nbsp;<span>3.4</span></a>
+<div id="fig-ae-ray-gap" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ae-ray-gap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/fft-ae-ray-gap.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ae-ray-gap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.4: Situation in <a href="#lem-ae-ray" class="quarto-xref">Lemma&nbsp;<span>3.4</span></a>.
 </figcaption>
 </figure>
+</div>
 <section id="comparing-between-rays" class="level4" data-number="3.5.1.1">
 <h4 data-number="3.5.1.1" class="anchored" data-anchor-id="comparing-between-rays"><span class="header-section-number">3.5.1.1</span> Comparing between rays</h4>
 <div class="note">
@@ -980,11 +988,16 @@ n_{\varphi'}(z) =
 \end{cases}
 \end{align*}\]</span> for all <span class="math inline">\(z \in \Sigma(\varphi)\)</span>.</p>
 </div>
-<figure id="figure resolution" data-latex-placement="htbp" class="figure">
-<figcaption>
-The graph of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>F</mi><msub><mi>e</mi><mi>k</mi></msub></msub><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F_{e_k}(v)</annotation></semantics></math> along the edges <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>e</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">e_k(v)</annotation></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>e</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>v</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">e_0(v)</annotation></semantics></math>. The function <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>F</mi><msub><mi>e</mi><mi>k</mi></msub></msub><annotation encoding="application/x-tex">F_{e_k}</annotation></semantics></math> is constant <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> on all other edges.
+<div id="fig-resolution" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-resolution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/fft-resolution.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-resolution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.5: The graph of <span class="math inline">\(F_{e_k}(v)\)</span> along the edges <span class="math inline">\(e_k(v)\)</span> and <span class="math inline">\(e_0(v)\)</span>. The function <span class="math inline">\(F_{e_k}\)</span> is constant <span class="math inline">\(0\)</span> on all other edges.
 </figcaption>
 </figure>
+</div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>For each vertex <span class="math inline">\(z\)</span> in <span class="math inline">\(\Sigma_{\varphi}\)</span> such that <span class="math inline">\(n_{\varphi'}(z) &gt; 0\)</span>, pick tangent vectors <span class="math inline">\(e(z)_2,\dots,e(z)_{k+1}\)</span> which span a saturated lattice as in <span class="math inline">\(\eqref{eq local degree of smoothness}\)</span>. Further, fix two other adjacent edges <span class="math inline">\(e(z)_0\)</span> and <span class="math inline">\(e(z)_1\)</span>. In both <span class="math inline">\(e(z)_0\)</span> and <span class="math inline">\(e(z)_1\)</span> we choose points <span class="math inline">\(p(z)_i, q(z)_i, r(z)_i\in e(v)_i\)</span> that are close to <span class="math inline">\(z\)</span>, in the sense that they are closer to <span class="math inline">\(z\)</span> then to the other vertex of <span class="math inline">\(e(z)_i\)</span>. Further they should satisfy <span class="math inline">\(\dist(p(z)_i, z) = \dist(q(z)_i, r(z)_i)\)</span>.</p>
 <p>We now let <span class="math display">\[\begin{align*}
@@ -1041,29 +1054,44 @@ x &amp;\mapsto ( \varphi(x), f_1(x), \dots, f_{n(\varphi)} )
 </section>
 <section id="sec-genus2" class="level2" data-number="3.8">
 <h2 data-number="3.8" class="anchored" data-anchor-id="sec-genus2"><span class="header-section-number">3.8</span> A genus 2 curve</h2>
-<p>A construction for tropicalizing certain genus 2 Mumford curves has been given by Wagner <span class="citation" data-cites="Wag">(<a href="#ref-Wag" role="doc-biblioref">Wagner 2017</a>)</span>. For skeleta consisting of two loops joined at a common point, his construction is pictured in <span class="quarto-unresolved-ref">?fig-wagner-construction</span>. In ambient dimension <span class="math inline">\(2\)</span>, there is an intersection point. Wagner fixes this by adding in a third rational function to resolve the crossing in ambient dimension <span class="math inline">\(3\)</span>.</p>
-<figure id="fig:wagner-construction" data-latex-placement="htbp" class="figure">
-<figcaption>
-First step of Wagner’s construction of a tropicalization of a genus two curve with an intersection circled.
+<p>A construction for tropicalizing certain genus 2 Mumford curves has been given by Wagner <span class="citation" data-cites="Wag">(<a href="#ref-Wag" role="doc-biblioref">Wagner 2017</a>)</span>. For skeleta consisting of two loops joined at a common point, his construction is pictured in <a href="#fig-wagner-construction" class="quarto-xref">Figure&nbsp;<span>3.6</span></a>. In ambient dimension <span class="math inline">\(2\)</span>, there is an intersection point. Wagner fixes this by adding in a third rational function to resolve the crossing in ambient dimension <span class="math inline">\(3\)</span>.</p>
+<div id="fig-wagner-construction" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-wagner-construction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/fft-wagner-construction.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-wagner-construction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.6: First step of Wagner’s construction of a tropicalization of a genus two curve with an intersection circled.
 </figcaption>
 </figure>
+</div>
 <p>Wagner’s construction does not consider the singularity at the four-valent vertex and further analysis is required to show this point can be made smooth.</p>
 <p>In this section, we show how to approach such tropicalization questions combinatorially from a rough-draft picture and how resolving this four-valent point comes “for free” with our approach.</p>
 <section id="picturing-the-construction" class="level3" data-number="3.8.1">
 <h3 data-number="3.8.1" class="anchored" data-anchor-id="picturing-the-construction"><span class="header-section-number">3.8.1</span> Picturing the construction</h3>
-<p>Picturing how the skeleton should be embedded in <span class="math inline">\(\mb{TP}^{3}\)</span> tells us how to construct the divisors. The first picture we visualize is just two hexagons attached at a common vertex and contained in the planes <span class="math inline">\(z = 0\)</span> and <span class="math inline">\(x = y\)</span> respectively. Second, we figure out how all the infinite rays should go so that the rays have directions <span class="math inline">\((-1,0,0)\)</span> or <span class="math inline">\((0,-1,0)\)</span> or <span class="math inline">\((0,0,-1)\)</span> or <span class="math inline">\((1,1,1)\)</span> so that we can guarantee that they do not intersect in the boundary strata of <span class="math inline">\(\mb{TP}^3\)</span>. This gives us the picture of <span class="quarto-unresolved-ref">?fig-genus2roughDraft</span>.</p>
-<figure id="fig:genus2roughDraft" data-latex-placement="htbp" class="figure">
-<figcaption>
-First draft of how the genus 2 skeleton is embedded in <span class="math inline"><span class="math inline">\(\mb{TP}^3\)</span></span>.
+<p>Picturing how the skeleton should be embedded in <span class="math inline">\(\mb{TP}^{3}\)</span> tells us how to construct the divisors. The first picture we visualize is just two hexagons attached at a common vertex and contained in the planes <span class="math inline">\(z = 0\)</span> and <span class="math inline">\(x = y\)</span> respectively. Second, we figure out how all the infinite rays should go so that the rays have directions <span class="math inline">\((-1,0,0)\)</span> or <span class="math inline">\((0,-1,0)\)</span> or <span class="math inline">\((0,0,-1)\)</span> or <span class="math inline">\((1,1,1)\)</span> so that we can guarantee that they do not intersect in the boundary strata of <span class="math inline">\(\mb{TP}^3\)</span>. This gives us the picture of <a href="#fig-genus2roughDraft" class="quarto-xref">Figure&nbsp;<span>3.7</span></a>.</p>
+<div id="fig-genus2roughDraft" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-genus2roughDraft-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/fft-genus2roughDraft.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-genus2roughDraft-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.7: First draft of how the genus 2 skeleton is embedded in <span class="math inline">\(\mb{TP}^3\)</span>.
 </figcaption>
 </figure>
+</div>
 <p>Let <span class="math inline">\(\Xan\)</span> be the analytification of a curve whose skeleton consists of two loops, <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span>, connected at a common point, <span class="math inline">\(\omega\)</span>.</p>
-<p>In order to form the hexagons, we need to choose <span class="math inline">\(5\)</span> points spaced equidistant around each loop of the skeleton. To that end, let <span class="math inline">\(\alpha_1,\dots,\alpha_5\)</span> be points spaced equidistant around <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta_1,\dots,\beta_5\)</span> equidistant around <span class="math inline">\(\beta\)</span>. See <span class="quarto-unresolved-ref">?fig-genus2skeleton</span>.</p>
-<figure id="fig:genus2skeleton" data-latex-placement="tbp" class="figure">
-<figcaption>
-Skeleton <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi mathvariant="normal">Γ</mi><annotation encoding="application/x-tex"></annotation></semantics></math> of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>.
+<p>In order to form the hexagons, we need to choose <span class="math inline">\(5\)</span> points spaced equidistant around each loop of the skeleton. To that end, let <span class="math inline">\(\alpha_1,\dots,\alpha_5\)</span> be points spaced equidistant around <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta_1,\dots,\beta_5\)</span> equidistant around <span class="math inline">\(\beta\)</span>. See <a href="#fig-genus2skeleton" class="quarto-xref">Figure&nbsp;<span>3.8</span></a>.</p>
+<div id="fig-genus2skeleton" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-genus2skeleton-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/fft-genus2skeleton.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-genus2skeleton-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.8: Skeleton <span class="math inline">\(\Gamma\)</span> of <span class="math inline">\(X\)</span>.
 </figcaption>
 </figure>
+</div>
 <p>We will arrange so that <span class="math inline">\(\alpha\)</span> is the hexagon in the <span class="math inline">\(x = y\)</span> plane and <span class="math inline">\(\beta\)</span> is in the <span class="math inline">\(z = 0\)</span> plane.</p>
 <p>For the first divisor, we note that the <span class="math inline">\(x\)</span>-coordinate stays constant between <span class="math inline">\(\omega\)</span> and <span class="math inline">\(\alpha_1\)</span>, then decreases linearly, with slope <span class="math inline">\(1\)</span>, from <span class="math inline">\(\alpha_1\)</span> to <span class="math inline">\(\alpha_3\)</span> and so on. Writing down where the slope changes gives us the divisor <span class="math display">\[\alpha_1 - \alpha_3 - \alpha_4 + \beta_2 + \beta_3 - \beta_5.\]</span></p>
 <p>Doing the same for the <span class="math inline">\(y\)</span>-coordinate, gives us the divisor <span class="math display">\[\alpha_1 - \alpha_3 - \alpha_4 - \beta_1 + \beta_3 + \beta_4.\]</span> The <span class="math inline">\(\alpha\)</span>-hexagon is contained in the <span class="math inline">\(x = y\)</span> plane, so it makes sense that the first three terms of each divisor are identical. However, this presents a problem because we need the lifting theorem to choose lifts for us on a break-divisor and we don’t have any points we can allow the lifting theorem to choose for us on the <span class="math inline">\(\alpha\)</span>-cycle.</p>
@@ -1126,12 +1154,17 @@ Skeleton <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><sema
 <li><p>for a lift with two subscripts, e.g.&nbsp;<span class="math inline">\(x_{i,j}\)</span>, the first subscript represents the index of the corresponding point of <span class="math inline">\(\Gamma\)</span> (so <span class="math inline">\(x_{i,j}\)</span> is a lift of <span class="math inline">\(\alpha_i\)</span>). The second subscript corresponds to which divisor the lift is for (e.g.&nbsp;<span class="math inline">\(x_{i,j}\)</span> is a lift for <span class="math inline">\(D_j\)</span>). If the second subscript is <span class="math inline">\(0\)</span>, the lift appears in all three of <span class="math inline">\(D_1,D_2,D_3\)</span> (and again, the lift is consistent).</p></li>
 </ul>
 <p>We choose multiple lifts of the same point of <span class="math inline">\(\Gamma\)</span> in order to ensure the resulting tropicalization is “injective at infinity” i.e.&nbsp;we have an embedding in <span class="math inline">\(\mb{TP}^3\)</span>. This is achieved by choosing the lifts in such a way that all the infinite rays have directions <span class="math inline">\((-1,0,0), (0,-1,0), (0,0,-1)\)</span> or <span class="math inline">\((1,1,1)\)</span>.</p>
-<p>Having done this, we need to ensure smoothness, and this requires us to choose the lifts over a point <span class="math inline">\(p\)</span> to share a common initial segment of length <span class="math inline">\(\ell(p)\)</span> as in <span class="quarto-unresolved-ref">?fig-genus2commonedge</span>.</p>
-<figure id="fig:genus2commonedge" data-latex-placement="htbp" class="figure">
-<figcaption>
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>α</mi><mn>2</mn></msub><annotation encoding="application/x-tex">_2</annotation></semantics></math> and its lifts (dashed lines are infinite).
+<p>Having done this, we need to ensure smoothness, and this requires us to choose the lifts over a point <span class="math inline">\(p\)</span> to share a common initial segment of length <span class="math inline">\(\ell(p)\)</span> as in <a href="#fig-genus2commonedge" class="quarto-xref">Figure&nbsp;<span>3.9</span></a>.</p>
+<div id="fig-genus2commonedge" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-genus2commonedge-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/fft-genus2commonedge.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-genus2commonedge-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.9: <span class="math inline">\(\alpha_2\)</span> and its lifts (dashed lines are infinite).
 </figcaption>
 </figure>
+</div>
 <div id="prp-can-find-lifts" class="theorem proposition">
 <p><span class="theorem-title"><strong>Proposition 3.7</strong></span> The data in <span class="citation" data-cites="tab-listofdivisors">(<a href="#ref-tab-listofdivisors" role="doc-biblioref"><strong>tab-listofdivisors?</strong></a>)</span> allows us, via <a href="#thm-lifting-theorem-convenient" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>, to find rational functions <span class="math inline">\(f_1,f_2,f_3\)</span> on <span class="math inline">\(\Xan\)</span> whose divisors are <span class="math inline">\(D_1, D_2,D_3\)</span> and such that <span class="math inline">\(\divisor(\log |f_i|) = \tau_* D_i\)</span> for all <span class="math inline">\(i\)</span>. As before, we let <span class="math inline">\(F = (F_1,F_2,F_3)\)</span>.</p>
 <p>For convenience, we will assume that <span class="math inline">\(F(v) = (0,0,0)\)</span>.</p>
@@ -1140,41 +1173,56 @@ Skeleton <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><sema
 <section id="sec-genus2isff" class="level3" data-number="3.8.3">
 <h3 data-number="3.8.3" class="anchored" data-anchor-id="sec-genus2isff"><span class="header-section-number">3.8.3</span> Injective, smooth and fully-faithful</h3>
 <p>The goal of this section is to explain why this construction is smooth and fully-faithful and how to choose the appropriate parameters to make the construction injective.</p>
-<p>First, we will explain how the picture we started with (<span class="quarto-unresolved-ref">?fig-genus2roughDraft</span>) does not have any crossings. After that, we will explain how to choose the data corresponding to <span class="math inline">\(\gamma_1,\dots,\gamma_4,\delta_1,\dots,\delta_4\)</span> to get an injective lift.</p>
-<figure id="fig:genus2planes" data-latex-placement="tbp" class="figure">
-<figcaption>
-The <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>x</mi><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x = y</annotation></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z = 0</annotation></semantics></math> planes in our construction. Dashed lines represent where the other hexagons are (outside the planes).
+<p>First, we will explain how the picture we started with (<a href="#fig-genus2roughDraft" class="quarto-xref">Figure&nbsp;<span>3.7</span></a>) does not have any crossings. After that, we will explain how to choose the data corresponding to <span class="math inline">\(\gamma_1,\dots,\gamma_4,\delta_1,\dots,\delta_4\)</span> to get an injective lift.</p>
+<div id="fig-genus2planes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-genus2planes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/fft-genus2planes.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-genus2planes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.10: The <span class="math inline">\(x = y\)</span> and <span class="math inline">\(z = 0\)</span> planes in our construction. Dashed lines represent where the other hexagons are (outside the planes).
 </figcaption>
 </figure>
-<p>The following Proposition is included for completeness, to show that we have a crossing-free tropical variety in <span class="quarto-unresolved-ref">?fig-genus2roughDraft</span>. If the reader is sufficiently convinced by the image in <span class="quarto-unresolved-ref">?fig-genus2roughDraft</span>, they may prefer to continue reading the proof in <span class="citation" data-cites="prop-genus2bumps">(<a href="#ref-prop-genus2bumps" role="doc-biblioref"><strong>prop-genus2bumps?</strong></a>)</span>.</p>
+</div>
+<p>The following Proposition is included for completeness, to show that we have a crossing-free tropical variety in <a href="#fig-genus2roughDraft" class="quarto-xref">Figure&nbsp;<span>3.7</span></a>. If the reader is sufficiently convinced by the image in <a href="#fig-genus2roughDraft" class="quarto-xref">Figure&nbsp;<span>3.7</span></a>, they may prefer to continue reading the proof in <a href="#prp-genus2bumps" class="quarto-xref">Proposition&nbsp;<span>3.9</span></a>.</p>
 <div id="prp-no-crossings" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 3.8</strong></span> The rough draft in <span class="quarto-unresolved-ref">?fig-genus2roughDraft</span> does not contain any crossings.</p>
+<p><span class="theorem-title"><strong>Proposition 3.8</strong></span> The rough draft in <a href="#fig-genus2roughDraft" class="quarto-xref">Figure&nbsp;<span>3.7</span></a> does not contain any crossings.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>To start: the two hexagons do not cross each other because they are separated by the plane <span class="math inline">\(x + y = 0\)</span>.</p>
 <p>Second, the rays starting at the hexagons do not cross the hexagons. These rays can all be separated by a plane that contains one of the edges of the hexagon at the vertex where the ray originates.</p>
-<p>Also, the rays starting at the hexagons do not intersect other such rays. We can see this in <span class="quarto-unresolved-ref">?fig-genus2planes</span> or by writing down the rays.</p>
-<p>For example, the rays of the <span class="math inline">\(\beta\)</span> hexagon have <span class="math inline">\(z = 0\)</span> and do not have a chance of intersecting most of the rays of the <span class="math inline">\(\alpha\)</span> hexagon. If we extend the lines of the <span class="math inline">\(\beta\)</span> hexagon to infinity in <span class="quarto-unresolved-ref">?fig-genus2planes</span>, they separate all the rays, including the one ray of the <span class="math inline">\(\alpha\)</span> hexagon.</p>
+<p>Also, the rays starting at the hexagons do not intersect other such rays. We can see this in <a href="#fig-genus2planes" class="quarto-xref">Figure&nbsp;<span>3.10</span></a> or by writing down the rays.</p>
+<p>For example, the rays of the <span class="math inline">\(\beta\)</span> hexagon have <span class="math inline">\(z = 0\)</span> and do not have a chance of intersecting most of the rays of the <span class="math inline">\(\alpha\)</span> hexagon. If we extend the lines of the <span class="math inline">\(\beta\)</span> hexagon to infinity in <a href="#fig-genus2planes" class="quarto-xref">Figure&nbsp;<span>3.10</span></a>, they separate all the rays, including the one ray of the <span class="math inline">\(\alpha\)</span> hexagon.</p>
 <p>Lastly, we have all the infinite rays that branch off of another ray. Let us first consider those rays in the direction <span class="math inline">\((-1,0,0)\)</span>. Of course, none of these rays will intersect each other because they are parallel.</p>
 <p>Neither will they intersect the rays in the direction <span class="math inline">\((0,-1,0)\)</span> since every ray in the direction <span class="math inline">\((-1,0,0)\)</span> lies on one side of the plane <span class="math inline">\(x = y\)</span> and every ray in the direction <span class="math inline">\((0,-1,0)\)</span> on the other.</p>
-<p>Nor will they intersect the hexagons or the rays coming off of the hexagons which we can see by examining the position of each of the rays with respect to the planes <span class="math inline">\(x = y\)</span>, <span class="math inline">\(z = 0\)</span> or <span class="math inline">\(x + y = 0\)</span>. <span class="quarto-unresolved-ref">?fig-genus2planes</span> gives some insight to this.</p>
+<p>Nor will they intersect the hexagons or the rays coming off of the hexagons which we can see by examining the position of each of the rays with respect to the planes <span class="math inline">\(x = y\)</span>, <span class="math inline">\(z = 0\)</span> or <span class="math inline">\(x + y = 0\)</span>. <a href="#fig-genus2planes" class="quarto-xref">Figure&nbsp;<span>3.10</span></a> gives some insight to this.</p>
 <p>For example, at <span class="math inline">\(\alpha_2\)</span>, the ray in the <span class="math inline">\((-1,0,0)\)</span> direction has <span class="math inline">\(z &gt; 0\)</span> and <span class="math inline">\(x \le y\)</span>. So it will not intersect anything with <span class="math inline">\(z \le 0\)</span>, nor anything with <span class="math inline">\(x &gt; y\)</span>, and it only intersects the plane <span class="math inline">\(x = y\)</span> at one point. This excludes everything. In fact, by checking each ray, we see that these three planes (<span class="math inline">\(x = y\)</span>, <span class="math inline">\(z = 0\)</span> and <span class="math inline">\(x + y = 0\)</span>) are enough to separate each ray.</p>
 <p>The rays in the direction <span class="math inline">\((0,-1,0)\)</span> are just the mirror image of those in the direction <span class="math inline">\((-1,0,0)\)</span> after reflecting in the <span class="math inline">\(x = y\)</span> plane. So anything we said about the <span class="math inline">\((-1,0,0)\)</span>-rays holds for the <span class="math inline">\((0,-1,0)\)</span> rays.</p>
 <p>The story is the similar for the rays in the direction <span class="math inline">\((1,1,1)\)</span> and <span class="math inline">\((0,0,-1)\)</span>. For example, rays in the direction <span class="math inline">\((1,1,1)\)</span> all start with <span class="math inline">\(z \ge 0\)</span> and rays in the direction <span class="math inline">\((0,0,-1)\)</span> all start with <span class="math inline">\(z \le 0\)</span>. So these types of rays don’t intersect each other, nor the hexagons, nor the rays coming directly off of the hexagons.</p>
 <p>Finally, there is no intersection between infinite rays in any direction as we can see by checking the position with respect to various planes at each ray. Namely, the planes <span class="math inline">\(x = y\)</span>, <span class="math inline">\(z = 0\)</span>, <span class="math inline">\(x + y = 0\)</span> work.</p>
 </div>
-<figure id="fig:genus2all" data-latex-placement="htbp" class="figure">
-<figcaption>
-Position of the new rays added from the rough draft.
+<div id="fig-genus2all" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-genus2all-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/fft-genus2all.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-genus2all-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.11: Position of the new rays added from the rough draft.
 </figcaption>
 </figure>
-<p>Now let us look at the construction in <span class="citation" data-cites="tab-listofdivisors">(<a href="#ref-tab-listofdivisors" role="doc-biblioref"><strong>tab-listofdivisors?</strong></a>)</span> which has some extra bits added to it, pictured in <span class="quarto-unresolved-ref">?fig-genus2all</span>. The bumps at <span class="math inline">\(\delta_1,\dots,\delta_4\)</span> and <span class="math inline">\(\gamma_1,\dots,\gamma_4\)</span> are small enough that they should not impact injectivity. But we can also make the bumps arbitrarily small if we are concerned by decreasing the distances between <span class="math inline">\(\delta_1\)</span> and <span class="math inline">\(\delta_2\)</span> and between <span class="math inline">\(\gamma_1\)</span> and <span class="math inline">\(\gamma_2\)</span>.</p>
-<figure id="fig:genus2xrays" data-latex-placement="htbp" class="figure">
-<figcaption>
-Where the rays in <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>−</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">-x</annotation></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>−</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">-y</annotation></semantics></math> direction originate at <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><msub><mi>γ</mi><mn>2</mn></msub><mo>,</mo><msub><mi>γ</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">_2, _3</annotation></semantics></math>. Projection onto the <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math> and <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y = 0</annotation></semantics></math> planes.
+</div>
+<p>Now let us look at the construction in <span class="citation" data-cites="tab-listofdivisors">(<a href="#ref-tab-listofdivisors" role="doc-biblioref"><strong>tab-listofdivisors?</strong></a>)</span> which has some extra bits added to it, pictured in <a href="#fig-genus2all" class="quarto-xref">Figure&nbsp;<span>3.11</span></a>. The bumps at <span class="math inline">\(\delta_1,\dots,\delta_4\)</span> and <span class="math inline">\(\gamma_1,\dots,\gamma_4\)</span> are small enough that they should not impact injectivity. But we can also make the bumps arbitrarily small if we are concerned by decreasing the distances between <span class="math inline">\(\delta_1\)</span> and <span class="math inline">\(\delta_2\)</span> and between <span class="math inline">\(\gamma_1\)</span> and <span class="math inline">\(\gamma_2\)</span>.</p>
+<div id="fig-genus2xrays" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-genus2xrays-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/fft-genus2xrays.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-genus2xrays-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.12: Where the rays in <span class="math inline">\(-x\)</span> and <span class="math inline">\(-y\)</span> direction originate at <span class="math inline">\(\gamma_2,\gamma_3\)</span>. Projection onto the <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(y = 0\)</span> planes.
 </figcaption>
 </figure>
-<p>The idea, which one can see in <span class="quarto-unresolved-ref">?fig-genus2xrays</span>, is that there is some compact set (possibly even finite) of lengths that would cause an intersection and outside which, all other lengths work.</p>
+</div>
+<p>The idea, which one can see in <a href="#fig-genus2xrays" class="quarto-xref">Figure&nbsp;<span>3.12</span></a>, is that there is some compact set (possibly even finite) of lengths that would cause an intersection and outside which, all other lengths work.</p>
 <div id="prp-genus2bumps" class="theorem proposition">
 <p><span class="theorem-title"><strong>Proposition 3.9</strong></span> We can choose the lengths <span class="math inline">\(\ell(\delta_2), \ell(\delta_3), \ell(\gamma_2), \ell(\gamma_3)\)</span> to get an injective embedding of our curve.</p>
 </div>
