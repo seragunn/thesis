@@ -338,14 +338,14 @@ D_3 &= \sum_{e \in E} a_e - b_e.
 
 We now want to lift these functions to $\Xan$ by lifting their divisors using @thm-lifting-theorem-convenient.
 
-::: proposition
-[]{#D3 lift label="D3 lift"} For every $e$ there exist lifts $a'_e, b'_e \in X(K)$ of $a_e, b_e$ such that $$\begin{align*}
+::: {#prp-D3-lift}
+For every $e$ there exist lifts $a'_e, b'_e \in X(K)$ of $a_e, b_e$ such that $$\begin{align*}
 D'_3 \coloneqq \sum_{e \in E} a'_e - b'_e
 \end{align*}$$ is a principal divisor on X.
 :::
 
-::: proposition
-[]{#D1 lift label="D1 lift"} For every point in $\{ v(e), w(e), p_e, q_e \mid e \in E \}$ there exist a lift in $X(K)$, which we denote by $v(e)', w(e)', p'_e, q'_e$ respectively such that $$\begin{align*}
+::: {#prp-D1-lift}
+For every point in $\{ v(e), w(e), p_e, q_e \mid e \in E \}$ there exist a lift in $X(K)$, which we denote by $v(e)', w(e)', p'_e, q'_e$ respectively such that $$\begin{align*}
 D'_1 \coloneqq \sum_{e \in E} v(e)' + w(e)' - p'_e - q'_e
 \end{align*}$$ is a principal divisor on $X$.
 :::
@@ -355,8 +355,8 @@ D'_1 \coloneqq \sum_{e \in E} v(e)' + w(e)' - p'_e - q'_e
 In the previous two propositions, we did not prescribe any lifts for the points in the support of $D_3$ or $D_1$. However, in the lifting theorem allows us to prescribe all but $g$ lifts. In the following proposition we will do just that, using the full power of @thm-lifting-theorem-convenient.
 :::
 
-::: proposition
-[]{#D2 lift label="D2 lift"} Suppose that for every point in $\{a_e, b_e, v(e), w(e), p_e, q_e \mid e \in E \}$, we are given lifts $a'_e, b'_e, v(e)', w(e)', p'_e, q'_e \in X(K)$ respectively. Then for every $i = 1,\dots,g$, there exist lifts $c'_{e_i}$ and $d'_{e_i}$ of $c_{e_i}$ and $d_{e_i}$ such that $$\begin{align*}
+::: {#prp-D2-lift}
+Suppose that for every point in $\{a_e, b_e, v(e), w(e), p_e, q_e \mid e \in E \}$, we are given lifts $a'_e, b'_e, v(e)', w(e)', p'_e, q'_e \in X(K)$ respectively. Then for every $i = 1,\dots,g$, there exist lifts $c'_{e_i}$ and $d'_{e_i}$ of $c_{e_i}$ and $d_{e_i}$ such that $$\begin{align*}
 D_2' \coloneqq \sum_{e \in E} s(e) \left( v(e)' + w(e)' - p_e' - q_e' \right) +
 \sum_{i = 1}^g -c_{e_i}' + a_{e_i}' + b_{e_i}' - d_{e_i}'
 \end{align*}$$ is a principal divisor on $X$.
@@ -372,14 +372,14 @@ f \coloneqq (f_1, f_2, f_3) \colon U \to \mb G_m^3.
 \varphi \colon X \to Y.
 \end{align*}$$
 
-::: proposition
-[]{#prop inj implies faithful label="prop inj implies faithful"} Assume that for a vertex $v$ of $\Sigma(\varphi)$, the number of adjacent edges is coprime to $\sum_{e : v \in e} s(e)$ and that $\trop_{\varphi}\!|_{\mathring \Sigma(\varphi)}$ is injective. Then the tropicalization induced by $\varphi$ is totally faithful.
+::: {#prp-inj-implies-faithful}
+Assume that for a vertex $v$ of $\Sigma(\varphi)$, the number of adjacent edges is coprime to $\sum_{e : v \in e} s(e)$ and that $\trop_{\varphi}\!|_{\mathring \Sigma(\varphi)}$ is injective. Then the tropicalization induced by $\varphi$ is totally faithful.
 
 Similarly, if $\trop_{\varphi}\!|_{\Sigma(\varphi)}$ is injective, then the tropicalization induced by $\varphi$ is fully faithful.
 :::
 
 ::: {.proof}
-We have to check that for each domain of linearity of the functions $\log \vert f_i \vert$, the gcd of their slopes is equal to $1$. The extended skeleton $\Sigma$ associated to $\varphi$ is given by taking $\Gamma$ and at each point $c_e, a_e, p_e, q_e, b_e, d_e$ adding a ray $[c_e, c'_e)$ and so on. Note that here it is crucial that we were able to select the points we obtained in `\autoref{D3 lift}`{=latex} and `\autoref{D1 lift}`{=latex} and reuse them in `\autoref{D2 lift}`{=latex}, otherwise we would have to potentially add multiple edges.
+We have to check that for each domain of linearity of the functions $\log \vert f_i \vert$, the gcd of their slopes is equal to $1$. The extended skeleton $\Sigma$ associated to $\varphi$ is given by taking $\Gamma$ and at each point $c_e, a_e, p_e, q_e, b_e, d_e$ adding a ray $[c_e, c'_e)$ and so on. Note that here it is crucial that we were able to select the points we obtained in @prp-D3-lift and @prp-D1-lift and reuse them in @prp-D2-lift, otherwise we would have to potentially add multiple edges.
 
 On the finite edges we have $\log \vert f_i \vert = F_i$, so this can be checked directly (c.f. Figures `\ref{fig:F1-graph}`{=latex}, `\ref{fig:F3-graph}`{=latex}, `\ref{fig:F2-graphT'}`{=latex} and `\ref{fig:F2-graphT}`{=latex}. ).
 
@@ -480,11 +480,11 @@ In this section we continue with the notation from the previous section. Let $X$
 
 Again, $F_1, F_2, F_3$ are piecewise linear functions with $F_i = \log |f_i|$. For convenience, we will choose $F_1$ and $F_2$ to take the value $0$ at any vertex in $V$.
 
-::: proposition
-[]{#prop choosing parameters label="prop choosing parameters"} Let points be chosen on each edge satisfying the interval condition. Choose parameters $r(v)$ and $s(e)$ satisfying `\ref{R:distinct}`{=latex} and `\ref{R:A-distinct}`{=latex} and `\ref{S:distinct}`{=latex}--`\ref{S:coprime}`{=latex}. Then the map $\trop_{\varphi}\!|_{\mathring \Sigma} \colon \mathring \Sigma \to  \mb R^3$ is injective.
+::: {#prp-choosing-parameters}
+Let points be chosen on each edge satisfying the interval condition. Choose parameters $r(v)$ and $s(e)$ satisfying `\ref{R:distinct}`{=latex} and `\ref{R:A-distinct}`{=latex} and `\ref{S:distinct}`{=latex}--`\ref{S:coprime}`{=latex}. Then the map $\trop_{\varphi}\!|_{\mathring \Sigma} \colon \mathring \Sigma \to  \mb R^3$ is injective.
 :::
 
-The proof of this proposition is broken up into several lemmas. In each, we assume the conditions of `\autoref{prop choosing parameters}`{=latex} hold.
+The proof of this proposition is broken up into several lemmas. In each, we assume the conditions of @prp-choosing-parameters hold.
 
 ::: lemma
 []{#lem:F1-F2 label="lem:F1-F2"} Suppose that $x, y \in \Gamma \setminus V$ such that $F_1(x) = F_1(y)$ and $F_2(x) = F_2(y)$. Then $x$ and $y$ are contained in the same edge $e$ of $\Gamma$ and one of the following holds
@@ -713,9 +713,9 @@ Let $Y$ be a proper toric variety of dimension three. Then there exists a morphi
 ::: {.proof}
 Let $\Gamma$ be a finite skeleton of $X$. By simply adding a leaf edge to $\Gamma$, we may assume that $\Gamma$ has a leaf edge. We pick a graph model $G = (V, E)$ for the $\Lambda$-metric graph $\Gamma$, and we chose the points $c_e,a_e, p_e, q_e, b_e, d_e$ satisfying the interval condition, and we pick values $r(v)$ such that `\ref{R:distinct}`{=latex} and `\ref{R:A-distinct}`{=latex} are satisfied. Now since we assumed that $\Gamma$ has a leaf edge, Lemma `\ref{Sispossible}`{=latex} shows that we can pick $s(e)$ for $e \in E$ such that `\ref{S:distinct}`{=latex}--`\ref{S:coprime}`{=latex} are satisfied.
 
-The rational functions $f_1,f_2,f_3$ constructed in Propositions `\ref{D3 lift}`{=latex}, `\ref{D1 lift}`{=latex} and `\ref{D2 lift}`{=latex} define a rational map $X \to \G_m^3$. Identifying the dense torus of $Y$ with $\G_m^3$ and using the fact that both $X$ and $Y$ are proper, we obtain a morphism $\varphi \colon X \to Y$.
+The rational functions $f_1,f_2,f_3$ constructed in Propositions -@prp-D3-lift, -@prp-D1-lift and -@prp-D2-lift define a rational map $X \to \G_m^3$. Identifying the dense torus of $Y$ with $\G_m^3$ and using the fact that both $X$ and $Y$ are proper, we obtain a morphism $\varphi \colon X \to Y$.
 
-By Proposition `\ref{prop choosing parameters}`{=latex}, the map $\trop_{\varphi}\!|_{\mathring \Sigma(\varphi)}$ is injective. By Proposition `\ref{prop inj implies faithful}`{=latex}, this means that $\trop_{\varphi}$ is totally faithful. ◻
+By @prp-choosing-parameters, the map $\trop_{\varphi}\!|_{\mathring \Sigma(\varphi)}$ is injective. By @prp-inj-implies-faithful, this means that $\trop_{\varphi}$ is totally faithful. ◻
 :::
 
 ::: lemma
@@ -730,9 +730,9 @@ Note further that for any vertex $v$ except $z$, their exists a vertex $w$ that 
 The other properties can all be achieved by making the $s(e)$ very large with large differences between them. This can be achieved by adding multiples of $\prod_{v \in \Gamma} \deg(v)$ to the $s(e)$, so they remain coprime. ◻
 :::
 
-Now let us take a closer look at two particular toric varieties: $\Proj^3$ and $(\Proj^1)^3$. The functions $f_1, f_2, f_3$ are the ones constructed in Propositions `\ref{D3 lift}`{=latex}, `\ref{D1 lift}`{=latex} and `\ref{D2 lift}`{=latex} with the parameters chosen as in @sec-params.
+Now let us take a closer look at two particular toric varieties: $\Proj^3$ and $(\Proj^1)^3$. The functions $f_1, f_2, f_3$ are the ones constructed in Propositions -@prp-D3-lift, -@prp-D1-lift and -@prp-D2-lift with the parameters chosen as in @sec-params.
 
-::: proposition
+::: {#prp-not-fully-faithful}
 Let $\varphi \colon X \to \Proj^3; \; \; x \mapsto [f_1(x) : f_2(x) : f_3(x) : 1]$. Then the induced tropicalization is *not* fully faithful.
 :::
 
@@ -956,10 +956,10 @@ Having done this, we need to ensure smoothness, and this requires us to choose t
 <figcaption><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><msub><mi>α</mi><mn>2</mn></msub><annotation encoding="application/x-tex">\alpha_2</annotation></semantics></math> and its lifts (dashed lines are infinite).</figcaption>
 </figure>
 
-::: proposition
+::: {#prp-can-find-lifts}
 The data in @tab-listofdivisors allows us, via @thm-lifting-theorem-convenient, to find rational functions $f_1,f_2,f_3$ on $\Xan$ whose divisors are $D_1, D_2,D_3$ and such that $\divisor(\log |f_i|) = \tau_* D_i$ for all $i$. As before, we let $F = (F_1,F_2,F_3)$.
 
-For convenience, we will assume that $F(v) = (0,0,0)$. $\qed$
+For convenience, we will assume that $F(v) = (0,0,0)$. ◻
 :::
 
 ### Injective, smooth and fully-faithful {#sec-genus2isff}
@@ -975,7 +975,7 @@ First, we will explain how the picture we started with (@fig-genus2roughDraft) d
 
 The following Proposition is included for completeness, to show that we have a crossing-free tropical variety in @fig-genus2roughDraft. If the reader is sufficiently convinced by the image in @fig-genus2roughDraft, they may prefer to continue reading the proof in @prop-genus2bumps.
 
-::: proposition
+::: {#prp-no-crossings}
 The rough draft in @fig-genus2roughDraft does not contain any crossings.
 :::
 
@@ -1017,8 +1017,8 @@ Now let us look at the construction in @tab-listofdivisors which has some extra 
 
 The idea, which one can see in @fig-genus2xrays, is that there is some compact set (possibly even finite) of lengths that would cause an intersection and outside which, all other lengths work.
 
-::: proposition
-[]{#prop:genus2bumps label="prop:genus2bumps"} We can choose the lengths $\ell(\delta_2), \ell(\delta_3), \ell(\gamma_2), \ell(\gamma_3)$ to get an injective embedding of our curve.
+::: {#prp-genus2bumps}
+We can choose the lengths $\ell(\delta_2), \ell(\delta_3), \ell(\gamma_2), \ell(\gamma_3)$ to get an injective embedding of our curve.
 :::
 
 ::: {.proof}
@@ -1039,7 +1039,7 @@ By construction, the infinite rays have directions $(-1,0,0)$, $(0,-1,0)$, $(0,0
 
 @prop-genus2bumps is the hard part. Afterwards, smoothness and fully-faithfulness come for free from how we constructed the rough draft.
 
-::: proposition
+::: {#prp-genus2-smooth-ff}
 If we choose the lengths $\ell(\delta_2), \ell(\delta_3), \ell(\gamma_2), \ell(\gamma_3)$ such that the tropicalization is injective it is also smooth and fully faithful.
 :::
 
