@@ -1,0 +1,27 @@
+\documentclass{standalone}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{tikz-3dplot}
+\usetikzlibrary{calc,arrows.meta,decorations.pathreplacing}
+\begin{document}
+\begin{tikzpicture}
+    \foreach \x/\y in {0/0, 4/0, 0/4}
+      \filldraw (\x,\y) circle (0.5mm);
+
+    \draw (0,0) -- (4,0) -- (0,4) -- (0,0);
+
+    \draw [dotted] (1.172, 1.172) circle (5mm); % In-center at 4 - 2sqrt(2)
+
+    \foreach \x in {1, 1.344} {
+      \filldraw (\x,0) circle (0.5mm);
+      \filldraw (0,\x) circle (0.5mm);
+      \draw (\x,0) -- (\x,0.703);
+      \draw (0,\x) -- (0.703,\x);
+    }
+
+    \draw (1.382,1.625) -- (1.89,2.12);
+    \draw (1.625,1.382) -- (2.12,1.89);
+    \filldraw (1.89,2.12) circle (0.5mm);
+    \filldraw (2.12,1.89) circle (0.5mm);
+  \end{tikzpicture}
+\end{document}

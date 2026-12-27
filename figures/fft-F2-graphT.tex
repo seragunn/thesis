@@ -1,0 +1,87 @@
+\documentclass{standalone}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{tikz-3dplot}
+\usetikzlibrary{calc,arrows.meta,decorations.pathreplacing}
+\begin{document}
+\begin{tabular}{cc}
+\begin{tikzpicture}[scale=0.6]
+  %the base line
+  \draw  (1,-1) -- (8,-1);
+
+  %the graph
+  \draw (1,0) -- (4,3) -- (5,3) -- (8,0);
+
+  \node[below] at (1,-1) {$v(e)$};
+  %\node[below] at (2,-1) {$c_e$};
+  %\node[below] at (3,-1) {$a_e$};
+  \node[below] at (4,-1) {$p_e$};
+  \node[below] at (5,-1) {$q_e$};
+  %\node[below] at (6,-1) {$b_e$};
+  %\node[below] at (7,-1) {$d_e$};
+  \node[below] at (8,-1) {$w(e)$};
+  %\node[below] at (5,5) {\phantom{a}};
+
+  \node[rotate=45, above] at (2.5,1.5) {slope 1};
+\end{tikzpicture} & \begin{tikzpicture}[scale=0.6]
+  %the base line
+  \draw  (1,-1) -- (8,-1);
+
+  %the graph
+  \draw (1,0) -- (3,0) -- (6,3) -- (8,3);
+
+  \node[below] at (1,-1) {$v(e)$};
+  %\node[below] at (2,-1) {$c_e$};
+  \node[below] at (3,-1) {$a_e$};
+  %\node[below] at (4,-1) {$p_e$};
+  %\node[below] at (5,-1) {$q_e$};
+  \node[below] at (6,-1) {$b_e$};
+  %\node[below] at (7,-1) {$d_e$};
+  \node[below] at (8,-1) {$w(e)$};
+
+  \node[rotate=45, above] at (4.5, 1.5) {slope 1};
+
+  \node[above right] at (1,0) {$r(v(e))$};
+  \node[above left] at (8,3) {$r(w(e))$};
+
+  \end{tikzpicture}\\
+\begin{tikzpicture}[scale=0.6]
+    %the base line
+    \draw  (1,-1) -- (8,-1);
+
+    %the graph
+    \draw (1,0) -- (4,5) -- (5,5) -- (8,0);
+
+    \node[below] at (1,-1) {$v(e)$};
+    %\node[below] at (2,-1) {$c_e$};
+    %\node[below] at (3,-1) {$a_e$};
+    \node[below] at (4,-1) {$p_e$};
+    \node[below] at (5,-1) {$q_e$};
+    %\node[below] at (6,-1) {$b_e$};
+    %\node[below] at (7,-1) {$d_e$};
+    \node[below] at (8,-1) {$w(e)$};
+
+    \node[rotate=59.03, above] at (2.5,2.5) {slope $s(e)$};
+
+    \end{tikzpicture} & \begin{tikzpicture}[scale=0.6]
+  %the base line
+  \draw  (1,-1) -- (8,-1);
+
+  %the graph
+  \draw (1,0) -- (2,2) -- (3,3) -- (4,5) -- (5,5) -- (6,3) -- (7,2)  -- (8,0);
+
+  \node[below] at (1,-1) {$v(e)$};
+  \node[below] at (2,-1) {$c_e$};
+  \node[below] at (3,-1) {$a_e$};
+  \node[below] at (4,-1) {$p_e$};
+  \node[below] at (5,-1) {$q_e$};
+  \node[below] at (6,-1) {$b_e$};
+  \node[below] at (7,-1) {$d_e$};
+  \node[below] at (8,-1) {$w(e)$};
+
+  \node[rotate=63.44, above] at (1.5,1) {slope $s(e)$};
+  \node[rotate=-45,   below] at (6.5,2.5) {slope $s(e) - 1$};
+  \node[rotate=63.44, above] at (3.5,4) {slope $s(e)$};
+\end{tikzpicture}
+\end{tabular}
+\end{document}

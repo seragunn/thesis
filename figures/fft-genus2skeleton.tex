@@ -1,0 +1,30 @@
+\documentclass{standalone}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{tikz-3dplot}
+\usetikzlibrary{calc,arrows.meta,decorations.pathreplacing}
+\begin{document}
+\begin{tikzpicture}[scale=0.7]
+    \draw (2.5,0) circle (2.5);
+    \draw (-2,0) circle (2);
+    \filldraw (0,0) circle (0.5mm);
+
+    \draw [right] (0,0) node {$\omega$};
+
+    \foreach \x in {1,...,5} {
+      % dots at each point
+      \filldraw[black] (-2,0) + ({60*\x}:2) circle(0.5mm);
+      \filldraw[black] (2.5,0) + ({180 - 60*\x}:2.5) circle(0.5mm);
+      % labels
+      \draw (-2,0) + ({60*\x}:1.6) node {$\alpha_{\x}$};
+      \draw[black] (2.5,0) + ({180 - 60*\x}:2.1) node {$\beta_{\x}$};
+    }
+
+    \foreach \x in {1,...,4} {
+      \filldraw[black] (-2,0) + ({12*\x}:2) circle (0.5mm);
+      \filldraw[black] (2.5,0) + ({120 - 12*\x}:2.5) circle (0.5mm);
+      \draw (-2,0) + ({12*\x}:2.4) node {$\gamma_{\x}$};
+      \draw (2.5,0) + ({120 - 12*\x}:2.9) node {$\delta_{\x}$};
+    }
+  \end{tikzpicture}
+\end{document}

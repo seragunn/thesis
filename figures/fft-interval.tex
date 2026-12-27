@@ -1,0 +1,27 @@
+\documentclass{standalone}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{tikz-3dplot}
+\usetikzlibrary{calc,arrows.meta,decorations.pathreplacing}
+\begin{document}
+\begin{tikzpicture}[scale=0.95]
+    \draw (-0.3,0) -- (12.3,0);
+    \draw (0,0.25) -- (0,-0.25) node[below] {$v(e)$};
+
+    \draw(-0.3,-1) -- (12.3,-1);
+    \draw (12,-0.75) -- (12,-1.25) node[below] {$w(e)$};
+
+    \draw (5.8,0.25) rectangle (6.2,-1.25);
+    \node[above] at (6,0.25) {midpoints};
+
+    \foreach \x/\xtext in {1/$c_e$, 3/$a_e$, 5/$p_e$} {
+      \draw [{Arc Barb[width=5mm]}-{Arc Barb[width=5mm]}] (\x-0.6,0) -- (\x+0.6,0) {};
+      \node[below] at (\x,-0.25) {\xtext};
+    }
+
+    \foreach \x/\xtext in {7/$q_e$, 9/$b_e$, 11/$d_e$} {
+      \draw [{Arc Barb[width=5mm]}-{Arc Barb[width=5mm]}] (\x-0.6,-1) -- (\x+0.6,-1) {};
+      \node[below] at (\x,-1.25) {\xtext};
+    }
+  \end{tikzpicture}
+\end{document}
