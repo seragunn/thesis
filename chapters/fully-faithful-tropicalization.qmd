@@ -135,7 +135,8 @@ Explicitly, there exists a set of vertices $V$ and set of edges $E$. Every edge 
 
 A choice of $G = (V, E)$ is called a *graph model* of $\Gamma$. We forget about all the distance functions and topologies on $E$ and just remember the lengths. In this way, $G$ is a graph where each edge $e \cong [0,l]$ has an associated length $l$. If $G$ is a graph model of $\Gamma$, then so is any length-respecting subdivision of $G$. When the graph model is fixed, we may refer to edges and vertices of $G$ as edges and vertices of $\Gamma$.
 
-::: note
+::: {.note}
+*Note.* 
 Usually one would call $G$ a "weighted graph" but since the term "weight" is used in relation to the tropical balancing condition, we avoid this here.
 :::
 
@@ -245,7 +246,8 @@ If $\tau \colon \Xan \to \Gamma$ is the deformation retraction of $\Xan$ onto it
 
 Let $f \in K(X)^*$ be a rational function. Then $\log|f|$ is a function on $\Xan$. If $F$ is the restriction of $\log|f|$ to $\Gamma$, then it is known that $F$ is a $\Lambda$-rational function. Moreover, $$\tau_*\divisor(f) = \divisor(F).$$ This means that $\tau_*$ takes principal divisors to principal divisors.
 
-::: note
+::: {.note}
+*Note.* 
 These two facts about $\log|f|$ are referred to as the "slope formula" or "non-Arch­i­me­dean Poincaré-Lelong formula" in the literature. The formula was first stated and proved in our terminology by Baker, Payne and Rabinoff [@BPR13], Theorem 5.15. The original result is due to Thuiller [@Thu] who phrased it in terms of potential theory. Thuiller's formulation closely resembles the classical formula for complex manifolds.
 :::
 
@@ -348,7 +350,8 @@ D'_1 \coloneqq \sum_{e \in E} v(e)' + w(e)' - p'_e - q'_e
 \end{align*}$$ is a principal divisor on $X$.
 :::
 
-::: note
+::: {.note}
+*Note.* 
 In the previous two propositions, we did not prescribe any lifts for the points in the support of $D_3$ or $D_1$. However, in the lifting theorem allows us to prescribe all but $g$ lifts. In the following proposition we will do just that, using the full power of @thm-lifting-theorem-convenient.
 :::
 
@@ -432,7 +435,8 @@ In addition to having distinct values of $F_1$ for $a_e$, we require the followi
 
 - and finally, we require that $F_3(p_e) \ne F_3(q_{e'})$ for any $e, e' \in E$.
 
-::: note
+::: {.note}
+*Note.* 
 These conditions do not impose a significant restriction because: the points are to be chosen from an interval, the $\Lambda$-rational points are dense, and there are only finitely many choices to avoid.
 :::
 
@@ -456,13 +460,15 @@ Recall that to define $F_2$ we have to choose for each edge, $e$, an integer $s(
     F_2(c_{e'}) - F_2(p_{e}) > \max_{y \in \Gamma} F_3(y) - \min_{y \in \Gamma} F_3(y).
     $$
 
-::: note
+::: {.note}
+*Note.* 
 @fig-ae-ray-gap on page `\pageref{fig:ae-ray-gap}`{=latex} shows what `\ref{S:c}`{=latex} and `\ref{S:disjoint}`{=latex} are designed to accomplish.
 :::
 
 5.  []{#S:F2lambda label="S:F2lambda"} For all $e \in T$ and $e' \notin T$. If $x \in e'$ with $\vf(p_e) \le \vf(x) \le \vf(q_e)$ then $F_2(x) > F_2(p_e) + s(e)\lambda$ for any $\lambda \le \max F_3 - \min F_3$.
 
-::: note
+::: {.note}
+*Note.* 
 The idea is that $F_2(x) \approx F_2(p_{e'})$ and $$F_2(p_{e'}) \approx s(e') F_1(p_{e'}) \gg s(e)F_1(p_e) = F_2(p_e).$$ This is to get around the fact that $F_2|_{e'}$ is not simply equal to $s(e')F_1|_{e'}$ as is the case in the construction of Baker and Rabinoff [@BR Theorem 8.2].
 :::
 
@@ -612,7 +618,8 @@ Thus, $e = e'$ and from now the argument is no longer symmetric. Next, since $F_
 
 #### Comparing between rays
 
-::: note
+::: {.note}
+*Note.* 
 These proofs are all quite short and just come down to requiring some parameters being distinct.
 :::
 
@@ -751,7 +758,8 @@ Let $\Trop_{\vf}(X)$ be the corresponding tropical curve in $\R^n$ and let $x \i
 \end{align}$$
 :::
 
-::: note
+::: {.note}
+*Note.* 
 Consider the tropical curve in Figure `\ref{fig:wagner-construction}`{=latex}. The circled point $x$ has degree $4$, one can find two tangent vectors that span $\Z^2$, but any three will still span $\Z^2$. We conclude that $n_\varphi(x) = 1$.
 
 In general, $x$ is a smooth point if and only if $n_{\vf}(x) = 0$.
@@ -816,7 +824,8 @@ In this section, we prove the following theorem:
 Let $X$ be a Mumford curve. Let $C$ be the maximal degree of a vertex on the minimal skeleton $\Gamma$ of $X$. Then there exists a map $X \to (\Proj^1)^{C+2}$ that induces a smooth tropicalization of $X$.
 :::
 
-::: note
+::: {.note}
+*Note.* 
 This is $3$ more than the optimal bound of $C-1$ that is determined by the definition of smoothness in terms of spans of direction vectors (c.f. @sec-ff-and-smooth).
 :::
 
