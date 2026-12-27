@@ -297,12 +297,20 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Divisors on Metric Graphs</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/fully-faithful-tropicalization.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Construction of fully faithful tropicalizations for curves in ambient dimension 3</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -391,7 +399,7 @@ Figure&nbsp;2.1: A genus <span class="math inline">\(1\)</span> graph.
 </ul>
 <p>This last property implies that <span class="math inline">\(|z|_p \coloneqq p^{-v_p(z)}\)</span> satisfies the (ultra)triangle inequality <span class="math inline">\(|w + z|_p \le \max\{|w|_p, |z|_p\} \le |w|_p + |z|_p\)</span>. We call this a <em>non-Archimedean absolute value</em>.</p>
 <p>Given a curve <span class="math inline">\(X \subset (\Q_p^*)^n\)</span>, we can consider the image <span class="math inline">\(v_p(X(\overline{\Q_p})) \subset \Q^n\)</span> and then take the Euclidean closure to obtain a set in <span class="math inline">\(\R^n\)</span> called its <em>tropicalization</em>, denoted <span class="math display">\[\begin{equation}
-\label{eq:def-trop}
+\label{eq-def-trop}
     \Trop(X) = \overline{\{(v_p(x_1), \dots, v_p(x_n)) : (x_1,\dots,x_n) \in X(\overline{\Q_p})\}}.
 \end{equation}\]</span></p>
 <div id="exm-tropical-line-algebra" class="theorem example">
@@ -409,7 +417,7 @@ Figure&nbsp;2.2: The tropical line <span class="math inline">\(\Trop(V(x + y = 1
 </div>
 <p>Given a complicated polynomial, such as <span class="math display">\[
 f(x, y) = p^3 + px + py + px^2 + xy + py^2 + p^3x^3 + px^2y + pxy^2 + p^3y^3,
-\]</span> it is harder to use <span class="math inline">\(\eqref{eq:def-trop}\)</span> to draw the tropicalization. Fortunately, there is a trick! First, plot the points <span class="math inline">\((i, j)\)</span> for <span class="math inline">\((i, j) \in \supp(f)\)</span> and imagine lifting them to a height of <span class="math inline">\(v_p(c_{i,j}) \in \R^3\)</span>, where <span class="math inline">\(c_{i,j}\)</span> is the coefficient of <span class="math inline">\(x^iy^j\)</span>. Then, imagine wrapping those points from the bottom in plastic. Keep track of the edges and faces created in this process and use those to construct a subdivision of the Newton polygon <span class="math inline">\(\conv(\supp(f)) \subset \R^2\)</span>. This subdivision is called the Newton complex, denoted <span class="math inline">\(\Newt(f)\)</span>. The tropicalization, <span class="math inline">\(\Trop(V(f))\)</span>, is dual to <span class="math inline">\(\Newt(f)\)</span>, after rotating <span class="math inline">\(180^\circ\)</span>. This is a <em>tropical elliptic curve</em> (<a href="#fig-trop-elliptic" class="quarto-xref">Figure&nbsp;<span>2.3</span></a>). The vertices of the tropical curve correspond to maximal cells in the Newton complex. To get the coordinates of a vertex, the quantities <span class="math inline">\(v_p(c_{i,j}) + ix + jy\)</span> should be equal (and minimal) for all <span class="math inline">\((i, j)\)</span> in that maximal cell.</p>
+\]</span> it is harder to use <span class="quarto-unresolved-ref">?eq-def-trop</span> to draw the tropicalization. Fortunately, there is a trick! First, plot the points <span class="math inline">\((i, j)\)</span> for <span class="math inline">\((i, j) \in \supp(f)\)</span> and imagine lifting them to a height of <span class="math inline">\(v_p(c_{i,j}) \in \R^3\)</span>, where <span class="math inline">\(c_{i,j}\)</span> is the coefficient of <span class="math inline">\(x^iy^j\)</span>. Then, imagine wrapping those points from the bottom in plastic. Keep track of the edges and faces created in this process and use those to construct a subdivision of the Newton polygon <span class="math inline">\(\conv(\supp(f)) \subset \R^2\)</span>. This subdivision is called the Newton complex, denoted <span class="math inline">\(\Newt(f)\)</span>. The tropicalization, <span class="math inline">\(\Trop(V(f))\)</span>, is dual to <span class="math inline">\(\Newt(f)\)</span>, after rotating <span class="math inline">\(180^\circ\)</span>. This is a <em>tropical elliptic curve</em> (<a href="#fig-trop-elliptic" class="quarto-xref">Figure&nbsp;<span>2.3</span></a>). The vertices of the tropical curve correspond to maximal cells in the Newton complex. To get the coordinates of a vertex, the quantities <span class="math inline">\(v_p(c_{i,j}) + ix + jy\)</span> should be equal (and minimal) for all <span class="math inline">\((i, j)\)</span> in that maximal cell.</p>
 <div id="fig-trop-elliptic" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-trop-elliptic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -451,7 +459,7 @@ Figure&nbsp;2.5: Tropicalization of a metric graph.
 </figcaption>
 </figure>
 </div>
-<p>Notice that tropical curves, as defined in <span class="math inline">\(\eqref{eq:def-trop}\)</span> and pictured in <a href="#fig-trop-elliptic" class="quarto-xref">Figure&nbsp;<span>2.3</span></a>, can be obtained from metric graphs using piecewise-linear coordinate functions (<a href="#fig-elliptic-tropicalization" class="quarto-xref">Figure&nbsp;<span>2.5</span></a>). For curves over <span class="math inline">\(\Q_p\)</span>, these coordinate functions have integral slopes and have rational lengths in the lattice length metric.</p>
+<p>Notice that tropical curves, as defined in <span class="quarto-unresolved-ref">?eq-def-trop</span> and pictured in <a href="#fig-trop-elliptic" class="quarto-xref">Figure&nbsp;<span>2.3</span></a>, can be obtained from metric graphs using piecewise-linear coordinate functions (<a href="#fig-elliptic-tropicalization" class="quarto-xref">Figure&nbsp;<span>2.5</span></a>). For curves over <span class="math inline">\(\Q_p\)</span>, these coordinate functions have integral slopes and have rational lengths in the lattice length metric.</p>
 <p>Baker and Rabinoff, in an application of their theory <span class="citation" data-cites="BR">(<a href="#ref-BR" role="doc-biblioref">Baker and Rabinoff 2015, sec. 8</a>)</span>, describe tropicalization maps which are isometries (tropical weights are all <span class="math inline">\(1\)</span>) on something called a <em>skeleton</em>. They worked with a fixed skeleton, which is something obtained by taking an abstract tropical curve and contracting some leaf vertices. If this contraction is done recursively for every leaf vertex, we obtain something called a <em>minimal skeleton</em> (in <a href="#fig-elliptic-tropicalization" class="quarto-xref">Figure&nbsp;<span>2.5</span></a> this would be the circle/hexagon of the tropical curve).</p>
 <p>A tropicalization is <em>faithful</em> on a skeleton <span class="math inline">\(\Sigma\)</span> if all the tropical weights are <span class="math inline">\(1\)</span>, meaning the lattice length between two points is the same as the metric length in the corresponding metric graph. With their fixed skeleton <span class="math inline">\(\Sigma\)</span>, they define three piecewise-linear coordinate functions whose slopes everywhere have a GCD of <span class="math inline">\(1\)</span> (so that there is never a common multiple in any direction vector). They use their lifting theorem to construct three rational functions on the original curve <span class="math inline">\(X\)</span> (which give an embedding <span class="math inline">\(X \to \P^3\)</span>) such that the tropicalization of this image is described on <span class="math inline">\(\Sigma\)</span>, by the piecewise-linear coordinate functions.</p>
 <div id="fig-BR-construction" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three piecewise-linear coordinate functions along an edge.">
@@ -635,10 +643,10 @@ Figure&nbsp;2.11: Sign compatible subdivision, quotient with induced subdivision
         g &amp;= 1+rx^3-sy^3-tx^3y^3=0.
 \end{align*}\]</span> Since we have a morphism <span class="math inline">\(\R \to \S\)</span>, we know that multiplicities in <span class="math inline">\(\S\)</span> bound the number of positive common roots of <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span>.</p>
 <p>If we take the resultant of <span class="math inline">\(f,g\)</span> and <span class="math inline">\(l \coloneqq 1 + ux + vy\)</span>, we get a polynomial in <span class="math inline">\(u, v\)</span> whose signs are pictured in <a href="#fig-LW-resultant" class="quarto-xref">Figure&nbsp;<span>2.10</span></a>. Then, we set <span class="math inline">\(v = 0\)</span> to get a set of univariate polynomials in <span class="math inline">\(u\)</span>: <span class="math display">\[\begin{equation}
-\label{eq:bottom-row}
+\label{eq-bottom-row}
         1 - u + u^2 \pm u^3 + u^4 - u^5 \pm u^6.
 \end{equation}\]</span> This is the bottom row from the picture. We could consider the other edges of the triangle in the picture, but the minimum occurs for the bottom row (the boundary multiplicity).</p>
-<p>Observe that for any choice of signs we make for <span class="math inline">\(u^3\)</span> and <span class="math inline">\(u^6\)</span> in <span class="math inline">\(\eqref{eq:bottom-row}\)</span>, the maximum number of times we can factor out <span class="math inline">\((1 + u)\)</span> is bounded by <span class="math inline">\(3\)</span>. It follows, therefore, that the maximal number of times we can factor out <span class="math inline">\((1 + u + v)\)</span> from any choice of signs for the resultant, is also bounded by <span class="math inline">\(3\)</span>.</p>
+<p>Observe that for any choice of signs we make for <span class="math inline">\(u^3\)</span> and <span class="math inline">\(u^6\)</span> in <span class="quarto-unresolved-ref">?eq-bottom-row</span>, the maximum number of times we can factor out <span class="math inline">\((1 + u)\)</span> is bounded by <span class="math inline">\(3\)</span>. It follows, therefore, that the maximal number of times we can factor out <span class="math inline">\((1 + u + v)\)</span> from any choice of signs for the resultant, is also bounded by <span class="math inline">\(3\)</span>.</p>
 <p>So to summarize:</p>
 <div class="column-body-outset">
 <p><span class="math display">\[\begin{align*}
