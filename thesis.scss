@@ -9,6 +9,10 @@ $asypurple: #8000FF;
 /*-- scss:rules --*/
 @import url('https://fonts.googleapis.com/css2?family=Homemade+Apple');
 
+html {
+    overflow-anchor: none;
+}
+
 .mjx-bigboxplus {
     display: inline-block;
     transform: scale(1.8);
