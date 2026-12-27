@@ -1052,3 +1052,5 @@ At $v$, the rays are $$\begin{align*}
 
 All other vertices can be checked similarly. Therefore, the tropicalization is smooth. ◻
 :::
+
+## References
