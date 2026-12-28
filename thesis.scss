@@ -44,6 +44,18 @@ html {
     bottom: 0;
 }
 
+// Lists of conditons
+.condition-list dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.5rem 1rem;
+    align-items: baseline;
+}
+
+.condition-list dd {
+    margin: 0;
+}
+
 // Epigraph width
 .w-50 {
     width: 80% !important;
@@ -54,11 +66,6 @@ blockquote.epigraph {
     font-family: 'Homemade Apple', cursive;
     font-size: 1.2rem;
     color: $quote-font-color;
-}
-
-// Colours
-.breadcrumb {
-    background-color: initial;
 }
 
 div[id^="fn"] {

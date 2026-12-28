@@ -409,9 +409,14 @@ As such, we require that $\abs{r(w) - r(v)}$ is strictly smaller than the length
 
 We also require two additional properties for the values of $r$:
 
-1.  []{#R:distinct label="R:distinct"} $r(v)$ is distinct for each $v \in V(G)$.
-
-2.  []{#R:A-distinct label="R:A-distinct"} The distances $\dist(a_e,v(e)) = \dist(b_e,w(e)) = F_1(a_e)$ are distinct for each $e \in E(G)$.
+::: {.condition-list}
+::: {.definition-list}
+* [(R1)]{#R-distinct}
+  - $r(v)$ is distinct for each $v \in V(G)$.
+* [(R2)]{#R-A-distinct}
+  - The distances $\dist(a_e,v(e)) = \dist(b_e,w(e)) = F_1(a_e)$ are distinct for each $e \in E(G)$.
+:::
+:::
 
 ### Further requirements on locations {#sec-distinctness}
 
@@ -438,31 +443,46 @@ For each edge $e$, let $\vf_e \colon e \to [0,\ell(e)]$ denote the isometry with
 
 Recall that to define $F_2$ we have to choose for each edge, $e$, an integer $s(e) > 1$. We require that these integers satisfy the following conditions
 
-1.  []{#S:distinct label="S:distinct"} For every edge $e$, the integers $s(e)$ are all distinct.
-
-2.  []{#S:hordistinct label="S:hordistinct"} For every edge $e$, the value of $F_2$ on the interval $[p_e, q_e]$, is distinct.
-
-3.  []{#S:c label="S:c"} For any $e \in T$, $e' \notin T$ and any $x \in e$ we have $F_2(x) < F_2(c_{e'})$. Furthermore, the distance between $F_2(p_e) = \max F_2|_e$ and $F_2(c_{e'})$ exceeds (strictly) $$
+::: {.condition-list}
+::: {.definition-list}
+* [(S1)]{#S-distinct}
+  - For every edge $e$, the integers $s(e)$ are all distinct.
+* [(S2)]{#S-hordistinct}
+  - For every edge $e$, the value of $F_2$ on the interval $[p_e, q_e]$, is distinct.
+* [(S3)]{#S-c}
+  - For any $e \in T$, $e' \notin T$ and any $x \in e$ we have $F_2(x) < F_2(c_{e'})$. Furthermore, the distance between $F_2(p_e) = \max F_2|_e$ and $F_2(c_{e'})$ exceeds (strictly) $$
     \max_{y \in \Gamma} F_3(y) - \min_{y \in \Gamma} F_3(y) = \max_{v \in V(G)} r(v) - \min_{v \in V(G)} r(v).
     $$
-
-4.  []{#S:disjoint label="S:disjoint"} For every edge $e \notin T$, the intervals $[F_2(c_{e}), F_2(p_{e})] \subseteq \mb R$ are disjoint. Again, the distance between these intervals should be large in the same sense as `\ref{S:c}`{=latex}. Namely, if $F_2(p_{e}) < F_2(c_{e'})$ for a different edge $e' \notin T$ then $$
+* [(S4)]{#S-disjoint}
+  - For every edge $e \notin T$, the intervals $[F_2(c_{e}), F_2(p_{e})] \subseteq \mb R$ are disjoint. Again, the distance between these intervals should be large in the same sense as [(S3)](#S-c). Namely, if $F_2(p_{e}) < F_2(c_{e'})$ for a different edge $e' \notin T$ then $$
     F_2(c_{e'}) - F_2(p_{e}) > \max_{y \in \Gamma} F_3(y) - \min_{y \in \Gamma} F_3(y).
     $$
+:::
+:::
 
 ::: {.note}
 *Note.* 
-@fig-ae-ray-gap shows what `\ref{S:c}`{=latex} and `\ref{S:disjoint}`{=latex} are designed to accomplish.
+@fig-ae-ray-gap shows what [(S3)](#S-c) and [(S4)](#S-disjoint) are designed to accomplish.
 :::
 
-5.  []{#S:F2lambda label="S:F2lambda"} For all $e \in T$ and $e' \notin T$. If $x \in e'$ with $\vf(p_e) \le \vf(x) \le \vf(q_e)$ then $F_2(x) > F_2(p_e) + s(e)\lambda$ for any $\lambda \le \max F_3 - \min F_3$.
+::: {.condition-list}
+::: {.definition-list}
+* [(S5)]{#S-F2lambda}
+  - For all $e \in T$ and $e' \notin T$. If $x \in e'$ with $\vf(p_e) \le \vf(x) \le \vf(q_e)$ then $F_2(x) > F_2(p_e) + s(e)\lambda$ for any $\lambda \le \max F_3 - \min F_3$.
+:::
+:::
 
 ::: {.note}
 *Note.* 
 The idea is that $F_2(x) \approx F_2(p_{e'})$ and $$F_2(p_{e'}) \approx s(e') F_1(p_{e'}) \gg s(e)F_1(p_e) = F_2(p_e).$$ This is to get around the fact that $F_2|_{e'}$ is not simply equal to $s(e')F_1|_{e'}$ as is the case in the construction of Baker and Rabinoff [@BR Theorem 8.2].
 :::
 
-6.  []{#S:coprime label="S:coprime"} For each $v \in V$, $\deg(v)$ is coprime to $\sum_{e \ni v} s(e)$.
+::: {.condition-list}
+::: {.definition-list}
+* [(S6)]{#S-coprime}
+  - For each $v \in V$, $\deg(v)$ is coprime to $\sum_{e \ni v} s(e)$.
+:::
+:::
 
 ## Injectivity {#sec-injective}
 
@@ -471,7 +491,7 @@ In this section we continue with the notation from the previous section. Let $X$
 Again, $F_1, F_2, F_3$ are piecewise linear functions with $F_i = \log |f_i|$. For convenience, we will choose $F_1$ and $F_2$ to take the value $0$ at any vertex in $V$.
 
 ::: {#prp-choosing-parameters}
-Let points be chosen on each edge satisfying the interval condition. Choose parameters $r(v)$ and $s(e)$ satisfying `\ref{R:distinct}`{=latex} and `\ref{R:A-distinct}`{=latex} and `\ref{S:distinct}`{=latex}--`\ref{S:coprime}`{=latex}. Then the map $\trop_{\varphi}\!|_{\mathring \Sigma} \colon \mathring \Sigma \to  \mb R^3$ is injective.
+Let points be chosen on each edge satisfying the interval condition. Choose parameters $r(v)$ and $s(e)$ satisfying [(R1)](#R-distinct) and [(R2)](#R-A-distinct) and [(S1)](#S-distinct)--[(S6)](#S-coprime). Then the map $\trop_{\varphi}\!|_{\mathring \Sigma} \colon \mathring \Sigma \to  \mb R^3$ is injective.
 :::
 
 The proof of this proposition is broken up into several lemmas. In each, we assume the conditions of @prp-choosing-parameters hold.
@@ -489,7 +509,7 @@ Suppose that $x, y \in \Gamma \setminus V$ such that $F_1(x) = F_1(y)$ and $F_2(
 ::: {.proof}
 By reflecting $x$ or $y$ about the middle of their respective edges $e_1$ and $e_2$ if necessary, we may assume that $v(e_1)$ and $v(e_2)$ are the respective closest vertices. Further, if $x$ is contained in $[p_{e_1}, q_{e_1}]$, we may replace it by $p_{e_1}$ and the same goes for $y$ and $p_{e_2}$.
 
-Now we have to show that after these replacements, we have $x = y$. First observe that `\ref{S:disjoint}`{=latex} and `\ref{S:F2lambda}`{=latex} imply that if at least one of $e_1, e_2$ is not in $T$, then $F_2(x) = F_2(y)$ imply that either $e_1 = e_2$ (in which case $F_1(x) = F_1(y)$ implies $x = y$) or both $\varphi(x) < \varphi(c_{e_1})$ and $\varphi(y) < \varphi(c_{e_2})$---which is the interval on which $F_2|_e = s(e)F_1|_e$ regardless of whether $e \in T$ or not.
+Now we have to show that after these replacements, we have $x = y$. First observe that [(S4)](#S-disjoint) and [(S5)](#S-F2lambda) imply that if at least one of $e_1, e_2$ is not in $T$, then $F_2(x) = F_2(y)$ imply that either $e_1 = e_2$ (in which case $F_1(x) = F_1(y)$ implies $x = y$) or both $\varphi(x) < \varphi(c_{e_1})$ and $\varphi(y) < \varphi(c_{e_2})$---which is the interval on which $F_2|_e = s(e)F_1|_e$ regardless of whether $e \in T$ or not.
 
 And now we have $$\dist_{e_1}(v(e_1), x) = F_1(x) = F_1(y) = \dist_{e_2}(v(e_2), x)$$ and $$s(e_1) \dist_{e_1}(v(e_1), x) = F_2(x) = F_2(y) = s(e_2) \dist_{e_2}(v(e_2), x).$$ It follows from these equations that $s(e_1) = s(e_2)$ and thus $e_1 = e_2$. Then the first equation implies $x = y$.
 :::
@@ -544,11 +564,11 @@ The first two coordinates of the ray at $c_e$ and the ray at $d_e$ are identical
 
 A point on $F([c_e,c_e'))$ or $F([d_e,d_e'))$ is of the form $$F(c_e \text{ or } d_e) + \lambda (0,1,0)$$ for some $\lambda \ge 0$. Suppose that some point of this ray coincides with $F(x)$ for some $x \in \Gamma$, belonging to an edge $e'$, which would mean $F(x) = F(c_e \text{ or } d_e) + (0,\lambda,0)$.
 
-First, if $e' \in T$, then by `\ref{S:c}`{=latex}, $F_2(x) < F_2(c_e) \le F_2(c_e) + \lambda$. Therefore, we must have $e' \notin T$.
+First, if $e' \in T$, then by [(S3)](#S-c), $F_2(x) < F_2(c_e) \le F_2(c_e) + \lambda$. Therefore, we must have $e' \notin T$.
 
 Let $v$ denote the vertex closest to $x$. Then we have $$\dist_{e'}(v, x) = F_1(x) = F_1(c_e) = \dist_{e}(v(e), c_e).$$ By the interval condition, this implies that $x \in [v, a_{e'}]$ or $x \in [b_{e'}, w]$.
 
-Now, looking at the third coordinates, we have $$r(v) = F_3(x) = F_3(c_{e} \text{ or } d_e) = r(v(e) \text{ or } w(e)).$$ By `\ref{R:distinct}`{=latex} we must have $v = v(e)$ or $v = w(e)$. Since the edges outside $T$ do not share a vertex, this means $e = e'$.
+Now, looking at the third coordinates, we have $$r(v) = F_3(x) = F_3(c_{e} \text{ or } d_e) = r(v(e) \text{ or } w(e)).$$ By [(R1)](#R-distinct) we must have $v = v(e)$ or $v = w(e)$. Since the edges outside $T$ do not share a vertex, this means $e = e'$.
 
 Since $e = e'$ and $F_1(x) = F_1(c_{e})$, we either have $x = c_{e}$ or $x = d_{e}$. If we started with a $c$-ray, then $F_3(x) = F_3(c_e)$ implies $x = c_e$ because $F_3$ is antisymmetric on $[c_e,d_e]$ and likewise if we started with a $d$-ray.
 :::
@@ -562,7 +582,7 @@ As before, the first two coordinates of the $a_e$ and $b_e$-rays are identical, 
 
 Suppose that $x \in \Gamma$ and $F(x) = F(a_e \text{ or } b_e) + \lambda(0,-1,\pm 1)$. Let $e'$ be an edge containing $x$. Since $F_1(x) = F_1(a_{e})$, we have $x \in [c_{e'}, p_{e'}]$ or $x \in [q_{e'}, d_{e'}]$ by the interval condition. Therefore, $F_2(x) \in [F_2(c_{e'}), F_2(p_{e'})]$.
 
-On the other hand, by `\ref{S:c}`{=latex} or `\ref{S:disjoint}`{=latex} the distance between $F_2(x)$ and $F_2(a_{e})$ is quite large if $e' \ne e$. Specifically, if $e' \ne e$ we have $$
+On the other hand, by [(S3)](#S-c) or [(S4)](#S-disjoint) the distance between $F_2(x)$ and $F_2(a_{e})$ is quite large if $e' \ne e$. Specifically, if $e' \ne e$ we have $$
 \lambda = F_2(a_{e}) - F_2(x) > \max F_3 - \min F_3 \ge \abs{F_3(a_e \text{ or } b_e) - F_3(x)} = \lambda.
 $$ See @fig-ae-ray-gap for a picture of the situation.
 
@@ -598,7 +618,7 @@ Next, because $\min\{\vf(x),\vf(p_{e'})\} = F_1(x) \ge F_1(p_e) = \vf(p_e)$, we 
 
 If $e \notin T$ then already $F_2(p_e) + s(e)\lambda \ge F_2(p_e) > F_2(x)$ for any $x \in e \notin T$.
 
-If $e \in T$ but $e' \notin T$ then we appeal to `\ref{S:F2lambda}`{=latex} to see that this is impossible.
+If $e \in T$ but $e' \notin T$ then we appeal to [(S5)](#S-F2lambda) to see that this is impossible.
 
 Thus, $e = e'$ and from now the argument is no longer symmetric. Next, since $F_1(p_e) = \max_{y \in e} F_1(y)$, it must be that $\lambda = 0$ and $x \in [p_e,q_e]$. Since $F_3$ is injective on this interval, we have $x = p_e$ or $x = q_e$ depending on whether we started with a $p$-ray or a $q$-ray.
 :::
@@ -635,7 +655,7 @@ Any pair of distinct $a$-rays or $b$-rays do not intersect.
 :::
 
 ::: {.proof}
-The first coordinate of every point in an $a$-ray or $b$-ray is $F_1(a_e)$. By `\ref{R:A-distinct}`{=latex}, these quantities are distinct.
+The first coordinate of every point in an $a$-ray or $b$-ray is $F_1(a_e)$. By [(R2)](#R-A-distinct), these quantities are distinct.
 :::
 
 ::: {#lem-ray-intersection-possibilities}
@@ -678,7 +698,7 @@ Two distinct vertex rays do not intersect.
 :::
 
 ::: {.proof}
-Note that the third coordinate of a vertex ray is $F_3(v) = r(v)$ and these values are distinct by `\ref{R:distinct}`{=latex}.
+Note that the third coordinate of a vertex ray is $F_3(v) = r(v)$ and these values are distinct by [(R1)](#R-distinct).
 :::
 
 ::: {#lem-vertex-c-a-p}
@@ -699,7 +719,7 @@ Let $Y$ be a proper toric variety of dimension three. Then there exists a morphi
 :::
 
 ::: {.proof}
-Let $\Gamma$ be a finite skeleton of $X$. By simply adding a leaf edge to $\Gamma$, we may assume that $\Gamma$ has a leaf edge. We pick a graph model $G = (V, E)$ for the $\Lambda$-metric graph $\Gamma$, and we chose the points $c_e,a_e, p_e, q_e, b_e, d_e$ satisfying the interval condition, and we pick values $r(v)$ such that `\ref{R:distinct}`{=latex} and `\ref{R:A-distinct}`{=latex} are satisfied. Now since we assumed that $\Gamma$ has a leaf edge, @lem-Sispossible shows that we can pick $s(e)$ for $e \in E$ such that `\ref{S:distinct}`{=latex}--`\ref{S:coprime}`{=latex} are satisfied.
+Let $\Gamma$ be a finite skeleton of $X$. By simply adding a leaf edge to $\Gamma$, we may assume that $\Gamma$ has a leaf edge. We pick a graph model $G = (V, E)$ for the $\Lambda$-metric graph $\Gamma$, and we chose the points $c_e,a_e, p_e, q_e, b_e, d_e$ satisfying the interval condition, and we pick values $r(v)$ such that [(R1)](#R-distinct) and [(R2)](#R-A-distinct) are satisfied. Now since we assumed that $\Gamma$ has a leaf edge, @lem-Sispossible shows that we can pick $s(e)$ for $e \in E$ such that [(S1)](#S-distinct)--[(S6)](#S-coprime) are satisfied.
 
 The rational functions $f_1,f_2,f_3$ constructed in Propositions -@prp-D3-lift, -@prp-D1-lift and -@prp-D2-lift define a rational map $X \to \G_m^3$. Identifying the dense torus of $Y$ with $\G_m^3$ and using the fact that both $X$ and $Y$ are proper, we obtain a morphism $\varphi \colon X \to Y$.
 
@@ -707,13 +727,13 @@ By @prp-choosing-parameters, the map $\trop_{\varphi}\!|_{\mathring \Sigma(\varp
 :::
 
 ::: {#lem-Sispossible}
-If $\Gamma$ has a leaf edge, it is possible to pick $s(e)$ in a way such that they satisfy `\ref{S:distinct}`{=latex}--`\ref{S:coprime}`{=latex}.
+If $\Gamma$ has a leaf edge, it is possible to pick $s(e)$ in a way such that they satisfy [(S1)](#S-distinct)--[(S6)](#S-coprime).
 :::
 
 ::: {.proof}
-Let us focus on `\ref{S:coprime}`{=latex} first. Pick any set of numbers $s(e)$ for all $e \in E$. We pick a point $z$ that lies in the interior of an edge and subdivide $\Gamma$ by introducing $z$ as a vertex. Let $v$ and $w$ be two vertices of $\Gamma$, joint by an edge $e$. Note that one can always achieve that `\ref{S:coprime}`{=latex} holds at $v$ by changing $s(e)$ an appropriate amount.
+Let us focus on [(S6)](#S-coprime) first. Pick any set of numbers $s(e)$ for all $e \in E$. We pick a point $z$ that lies in the interior of an edge and subdivide $\Gamma$ by introducing $z$ as a vertex. Let $v$ and $w$ be two vertices of $\Gamma$, joint by an edge $e$. Note that one can always achieve that [(S6)](#S-coprime) holds at $v$ by changing $s(e)$ an appropriate amount.
 
-Note further that for any vertex $v$ except $z$, their exists a vertex $w$ that lies closer to $z$ that $v$. For every $v$ fix such a choice $w_v$. Now working ones way closer to $z$, by each time changing $s(e_v)$, where $e_v$ is the edge joining $v$ and $w_v$, we get $S(6)$ to hold for all vertices except $z$. We now add a leaf edge $e$ at $z$ and are done, since we can pick $s(e)$ in a way such that `\ref{S:coprime}`{=latex} holds at $z$.
+Note further that for any vertex $v$ except $z$, their exists a vertex $w$ that lies closer to $z$ that $v$. For every $v$ fix such a choice $w_v$. Now working ones way closer to $z$, by each time changing $s(e_v)$, where $e_v$ is the edge joining $v$ and $w_v$, we get [(S6)](#S-coprime) to hold for all vertices except $z$. We now add a leaf edge $e$ at $z$ and are done, since we can pick $s(e)$ in a way such that [(S6)](#S-coprime) holds at $z$.
 
 The other properties can all be achieved by making the $s(e)$ very large with large differences between them. This can be achieved by adding multiples of $\prod_{v \in \Gamma} \deg(v)$ to the $s(e)$, so they remain coprime.
 :::
@@ -1011,7 +1031,7 @@ For the rays at $\gamma_2, \gamma_3$, it is the same picture: a bounded set of l
 By construction, the infinite rays have directions $(-1,0,0)$, $(0,-1,0)$, $(0,0,-1)$ or $(1,1,1)$. It it easy to see that rays in these directions intersect at infinity in $\mb{TP}^3$ if and only if they intersect in $\R^3$.
 :::
 
-@prop-genus2bumps is the hard part. Afterwards, smoothness and fully-faithfulness come for free from how we constructed the rough draft.
+@prp-genus2bumps is the hard part. Afterwards, smoothness and fully-faithfulness come for free from how we constructed the rough draft.
 
 ::: {#prp-genus2-smooth-ff}
 If we choose the lengths $\ell(\delta_2), \ell(\delta_3), \ell(\gamma_2), \ell(\gamma_3)$ such that the tropicalization is injective it is also smooth and fully faithful.
