@@ -118,7 +118,7 @@ Let $R = \{[0 : a + tu : b + tv]: t \ge 0\}$ be a ray in the affine plane, $\Tro
 
 So if $v < u = 0$ or $u < v = 0$ or $0 < u = v$ then the boundary stratum is 1-dimensional. Otherwise, the boundary stratum is just a single point. @fig-strata illustrates this. For general $n$, the boundary strata of $\mb{TP}^n$ forms a simplex.
 
-![Boundary strata of $\mb{TP}^2$. Parallel rays in the directions $(-1,0)$, $(0,-1)$ or $(1,1)$ intersect the boundary in distinct points. Rays in any other direction intersect the closest corner.](../figures/fft-strata.svg){#fig-strata}
+![Boundary strata of $\mb{TP}^2$. Parallel rays in the directions $(-1,0)$, $(0,-1)$ or $(1,1)$ intersect the boundary in distinct points. Rays in any other direction intersect the closest corner.](../figures/fft-strata.svg){#fig-strata width="40%" fig-alt="The three boundary strata of the tropical plane being the three edges of a triangle."}
 
 We will see in @sec-injective that this boundary strata does not have enough components to separate all of our extreme rays. Instead, we will work with $(\mb{TP}^1)^3$.
 
@@ -280,7 +280,7 @@ In this section, $X$ will denote a Mumford curve over a complete, algebraically 
 
 After possibly subdividing, we assume that $G$ has edges $e_1,\dots,e_g$ that form the complement of a spanning tree, $T \subseteq E$, and that no two edges $e_i, e_j$ share a vertex.
 
-We will define three piecewise-linear functions $F_1, F_2, F_3$ on $\Gamma$ whose graphs are depicted in Figures `\ref{fig:F1-graph}`{=latex} to `\ref{fig:F2-graphT}`{=latex}. To construct these piecewise-linear functions, we consider divisors on $\Gamma$ and use the following lifting theorem.
+We will define three piecewise-linear functions $F_1, F_2, F_3$ on $\Gamma$ whose graphs are depicted in @fig-coordinate-graphs. To construct these piecewise-linear functions, we consider divisors on $\Gamma$ and use the following lifting theorem.
 
 ::: {#thm-lifting-theorem}
 Let $D$ be a divisor on $X$ of degree $g$. Given any break divisor $B = x_1 + \dots + x_g$ on $\Gamma$ supported on 2-valent points, if $\tau_*D - B$ is principal then there exist liftings $x_1',\dots,x_g' \in X(K)$ such that $\tau_*x_i' = x_i$ and such that $D - \sum_{i = 1}^g x_i'$ is a principal divisor.
@@ -315,9 +315,19 @@ D_1 &= \sum_{e \in E} v(e) + w(e) - p_e - q_e, \\
 D_2 &= \sum_{e \in E} s(e) \left( v(e) + w(e) - p_e - q_e \right) +
 \sum_{i = 1}^g -c_{e_i} + a_{e_i} + b_{e_i} - d_{e_i}, \\
 D_3 &= \sum_{e \in E} a_e - b_e.
-\end{align*}$$ Let $F_i$ be a piecewise-linear function such that $\divisor(F_i) = D_i$. The graphs of $F_i$ are depicted in Figures `\ref{fig:F1-graph}`{=latex}, `\ref{fig:F3-graph}`{=latex}, `\ref{fig:F2-graphT'}`{=latex} and `\ref{fig:F2-graphT}`{=latex}. Our graphs look similar to the graphs of the functions used by Baker and Rabinoff (and depicted in [@BR Figure 1]), however they are tweaked to fit with our lifting theorem. Notice for example the slight bumps in Figure `\ref{fig:F2-graphT}`{=latex}, which are there specifically to allow application of our lifting theorem.
+\end{align*}$$ Let $F_i$ be a piecewise-linear function such that $\divisor(F_i) = D_i$. The graphs of $F_i$ are depicted in @fig-coordinate-graphs. Our graphs look similar to the graphs of the functions used by Baker and Rabinoff (and depicted in [@BR Figure 1]), however they areweaked to fit with our lifting theorem. Notice for example the slight bumps in @fig-F2-graph-not-in-T, which are there specifically to allow application of our lifting theorem.
 
-![The graph of $F_2|_{e}$ for $e \notin T$.](../figures/fft-F2-graphT.svg){#fig-F2-graphT}
+::: {#fig-coordinate-graphs layout-nrow=2 layout-ncol=2}
+![The graph of $F_1|_{e}$.](../figures/fft-F1-graph.svg){#fig-F1-graph width="100%" fig-alt="The graph of F1 restricted to an edge e."}
+
+![The graph of $F_3|_{e}$.](../figures/fft-F3-graph.svg){#fig-F3-graph width="100%" fig-alt="The graph of F3 restricted to an edge e."}
+
+![The graph of $F_2|_{e}$ for $e \in T$.](../figures/fft-F2-graph-in-T.svg){#fig-F2-graph-in-T width="100%" fig-alt="The graph of F2 restricted to an edge e in the spanning tree T."}
+
+![The graph of $F_2|_{e}$ for $e \notin T$.](../figures/fft-F2-graph-not-in-T.svg){#fig-F2-graph-not-in-T width="100%" fig-alt="The graph of F2 restricted to an edge e not in the spanning tree T."}
+
+Graphs of the piecewise-linear functions along an edge $e$.
+:::
 
 We now want to lift these functions to $\Xan$ by lifting their divisors using @thm-lifting-theorem-convenient.
 
@@ -364,7 +374,7 @@ Similarly, if $\trop_{\varphi}\!|_{\Sigma(\varphi)}$ is injective, then the trop
 ::: {.proof}
 We have to check that for each domain of linearity of the functions $\log \vert f_i \vert$, the gcd of their slopes is equal to $1$. The extended skeleton $\Sigma$ associated to $\varphi$ is given by taking $\Gamma$ and at each point $c_e, a_e, p_e, q_e, b_e, d_e$ adding a ray $[c_e, c'_e)$ and so on. Note that here it is crucial that we were able to select the points we obtained in @prp-D3-lift and @prp-D1-lift and reuse them in @prp-D2-lift, otherwise we would have to potentially add multiple edges.
 
-On the finite edges we have $\log \vert f_i \vert = F_i$, so this can be checked directly (c.f. Figures `\ref{fig:F1-graph}`{=latex}, `\ref{fig:F3-graph}`{=latex}, `\ref{fig:F2-graphT'}`{=latex} and `\ref{fig:F2-graphT}`{=latex}. ).
+On the finite edges we have $\log \vert f_i \vert = F_i$, so this can be checked directly (cf. @fig-coordinate-graphs).
 
 On an infinite edge, $e$, the slope of $\log \vert f_i \vert$ is the coefficient of $D_i$ at the finite endpoint of $e$. So again this can be checked case by case.
 :::
@@ -387,7 +397,7 @@ We require that symmetric conditions hold if all the edges are right-aligned at 
 
 We will call this requirement on the arrangement of the points, the *interval condition*.
 
-![Where the points lie on the real line.](../figures/fft-interval.svg){#fig-interval}
+![Where the points lie on the real line.](../figures/fft-interval.svg){#fig-interval width="100%" fig-alt="A number line showing the positions of the named points a, b, c, d, p, q."}
 
 ### Conditions for $r(v)$
 
@@ -442,7 +452,7 @@ Recall that to define $F_2$ we have to choose for each edge, $e$, an integer $s(
 
 ::: {.note}
 *Note.* 
-@fig-ae-ray-gap on page `\pageref{fig:ae-ray-gap}`{=latex} shows what `\ref{S:c}`{=latex} and `\ref{S:disjoint}`{=latex} are designed to accomplish.
+@fig-ae-ray-gap shows what `\ref{S:c}`{=latex} and `\ref{S:disjoint}`{=latex} are designed to accomplish.
 :::
 
 5.  []{#S:F2lambda label="S:F2lambda"} For all $e \in T$ and $e' \notin T$. If $x \in e'$ with $\vf(p_e) \le \vf(x) \le \vf(q_e)$ then $F_2(x) > F_2(p_e) + s(e)\lambda$ for any $\lambda \le \max F_3 - \min F_3$.
@@ -559,6 +569,8 @@ $$ See @fig-ae-ray-gap for a picture of the situation.
 Since this is impossible, we must have $e' = e$. Now, from $F_1(x) = F_1(a_{e})$ we have either $x = a_{e}$ or $x = b_{e}$, and then we can use $F_3$ to distinguish between $a_e$ and $b_e$.
 :::
 
+![Situation in @lem-ae-ray.](../figures/fft-ae-ray-gap.svg){#fig-ae-ray-gap width="60%" fig-alt="Comparing the change in F3 to the change in F2."}
+
 ::: {#lem-image-of-a-or-ob-ray}
 For $e \in T$, the image of $[a_e,a_e')$ or $[b_e, b_e')$ intersects the image of $\Gamma$ only at $a_e$ or $b_e$ respectively.
 :::
@@ -590,8 +602,6 @@ If $e \in T$ but $e' \notin T$ then we appeal to `\ref{S:F2lambda}`{=latex} to s
 
 Thus, $e = e'$ and from now the argument is no longer symmetric. Next, since $F_1(p_e) = \max_{y \in e} F_1(y)$, it must be that $\lambda = 0$ and $x \in [p_e,q_e]$. Since $F_3$ is injective on this interval, we have $x = p_e$ or $x = q_e$ depending on whether we started with a $p$-ray or a $q$-ray.
 :::
-
-![Situation in @lem-ae-ray.](../figures/fft-ae-ray-gap.svg){#fig-ae-ray-gap}
 
 #### Comparing between rays
 
@@ -738,7 +748,7 @@ Let $\Trop_{\vf}(X)$ be the corresponding tropical curve in $\R^n$ and let $x \i
 
 ::: {.note}
 *Note.* 
-Consider the tropical curve in Figure `\ref{fig:wagner-construction}`{=latex}. The circled point $x$ has degree $4$, one can find two tangent vectors that span $\Z^2$, but any three will still span $\Z^2$. We conclude that $n_\varphi(x) = 1$.
+Consider the tropical curve in @fig-wagner-construction. The circled point $x$ has degree $4$, one can find two tangent vectors that span $\Z^2$, but any three will still span $\Z^2$. We conclude that $n_\varphi(x) = 1$.
 
 In general, $x$ is a smooth point if and only if $n_{\vf}(x) = 0$.
 :::
@@ -752,7 +762,7 @@ n_{\varphi'}(z) =
 \end{align*}$$ for all $z \in \Sigma(\varphi)$.
 :::
 
-![The graph of $F_{e_k}(v)$ along the edges $e_k(v)$ and $e_0(v)$. The function $F_{e_k}$ is constant $0$ on all other edges.](../figures/fft-resolution.svg){#fig-resolution}
+![The graph of $F_D$ along the edges $e(z)_0$ and $e(z)_1$. The function $F_D$ is constant $0$ on all other edges.](../figures/fft-resolution.svg){#fig-resolution width="100%" fig-alt="A piecewise linear function that dips from r to q on e0, stays constant, rises from p on e0 to p on e1, stays constant, and then dips from q to r on e1."}
 
 ::: {.proof}
 For each vertex $z$ in $\Sigma_{\varphi}$ such that $n_{\varphi'}(z) > 0$, pick tangent vectors $e(z)_2,\dots,e(z)_{k+1}$ which span a saturated lattice as in `\eqref{eq local degree of smoothness}`{=latex}. Further, fix two other adjacent edges $e(z)_0$ and $e(z)_1$. In both $e(z)_0$ and $e(z)_1$ we choose points $p(z)_i, q(z)_i, r(z)_i\in e(v)_i$ that are close to $z$, in the sense that they are closer to $z$ then to the other vertex of $e(z)_i$. Further they should satisfy $\dist(p(z)_i, z) = \dist(q(z)_i, r(z)_i)$.
@@ -826,7 +836,7 @@ The minimal skeleton of a genus $g$ Mumford curve has first Betti number $g$. An
 
 A construction for tropicalizing certain genus 2 Mumford curves has been given by Wagner [@Wag]. For skeleta consisting of two loops joined at a common point, his construction is pictured in @fig-wagner-construction. In ambient dimension $2$, there is an intersection point. Wagner fixes this by adding in a third rational function to resolve the crossing in ambient dimension $3$.
 
-![First step of Wagner’s construction of a tropicalization of a genus two curve with an intersection circled.](../figures/fft-wagner-construction.svg){#fig-wagner-construction}
+![First step of Wagner’s construction of a tropicalization of a genus two curve with an intersection circled.](../figures/fft-wagner-construction.svg){#fig-wagner-construction width="60%" fig-alt="Wagner's construction."}
 
 Wagner's construction does not consider the singularity at the four-valent vertex and further analysis is required to show this point can be made smooth.
 
@@ -836,13 +846,19 @@ In this section, we show how to approach such tropicalization questions combinat
 
 Picturing how the skeleton should be embedded in $\mb{TP}^{3}$ tells us how to construct the divisors. The first picture we visualize is just two hexagons attached at a common vertex and contained in the planes $z = 0$ and $x = y$ respectively. Second, we figure out how all the infinite rays should go so that the rays have directions $(-1,0,0)$ or $(0,-1,0)$ or $(0,0,-1)$ or $(1,1,1)$ so that we can guarantee that they do not intersect in the boundary strata of $\mb{TP}^3$. This gives us the picture of @fig-genus2roughDraft.
 
-![First draft of how the genus 2 skeleton is embedded in $\mb{TP}^3$.](../figures/fft-genus2roughDraft.svg){#fig-genus2roughDraft}
+::: {.column-body-outset}
+::: {#fig-genus2roughDraft}
+<iframe src="../figures/fft-genus2roughDraft.html" width="100%" height="600" frameborder="0" title="First draft of the genus 2 skeleton embedding"></iframe>
+
+First draft of how the genus 2 skeleton is embedded in $\mb{TP}^3$.
+:::
+:::
 
 Let $\Xan$ be the analytification of a curve whose skeleton consists of two loops, $\alpha$ and $\beta$, connected at a common point, $\omega$.
 
 In order to form the hexagons, we need to choose $5$ points spaced equidistant around each loop of the skeleton. To that end, let $\alpha_1,\dots,\alpha_5$ be points spaced equidistant around $\alpha$ and $\beta_1,\dots,\beta_5$ equidistant around $\beta$. See @fig-genus2skeleton.
 
-![Skeleton $\Gamma$ of $X$.](../figures/fft-genus2skeleton.svg){#fig-genus2skeleton}
+![Skeleton $\Gamma$ of $X$.](../figures/fft-genus2skeleton.svg){#fig-genus2skeleton width="60%" fig-alt="Two loops joined at a common vertex. Showing the locations of the points around each circle."}
 
 We will arrange so that $\alpha$ is the hexagon in the $x = y$ plane and $\beta$ is in the $z = 0$ plane.
 
@@ -917,7 +933,7 @@ We choose multiple lifts of the same point of $\Gamma$ in order to ensure the re
 
 Having done this, we need to ensure smoothness, and this requires us to choose the lifts over a point $p$ to share a common initial segment of length $\ell(p)$ as in @fig-genus2commonedge.
 
-![$\alpha_2$ and its lifts (dashed lines are infinite).](../figures/fft-genus2commonedge.svg){#fig-genus2commonedge}
+![$\alpha_2$ and its lifts (dashed lines are infinite).](../figures/fft-genus2commonedge.svg){#fig-genus2commonedge width="50%" fig-alt="The lifts of alpha_2 share a common initial segment."}
 
 ::: {#prp-can-find-lifts}
 The data in @tab-listofdivisors allows us, via @thm-lifting-theorem-convenient, to find rational functions $f_1,f_2,f_3$ on $\Xan$ whose divisors are $D_1, D_2,D_3$ and such that $\divisor(\log |f_i|) = \tau_* D_i$ for all $i$. As before, we let $F = (F_1,F_2,F_3)$.
@@ -931,7 +947,7 @@ The goal of this section is to explain why this construction is smooth and fully
 
 First, we will explain how the picture we started with (@fig-genus2roughDraft) does not have any crossings. After that, we will explain how to choose the data corresponding to $\gamma_1,\dots,\gamma_4,\delta_1,\dots,\delta_4$ to get an injective lift.
 
-![The $x = y$ and $z = 0$ planes in our construction. Dashed lines represent where the other hexagons are (outside the planes).](../figures/fft-genus2planes.svg){#fig-genus2planes}
+![The $x = y$ and $z = 0$ planes in our construction. Dashed lines represent where the other hexagons are (outside the planes).](../figures/fft-genus2planes.svg){#fig-genus2planes width="100%" fig-alt="The x = y and z = 0 views of the construction."}
 
 The following Proposition is included for completeness, to show that we have a crossing-free tropical variety in @fig-genus2roughDraft. If the reader is sufficiently convinced by the image in @fig-genus2roughDraft, they may prefer to continue reading the proof in @prp-genus2bumps.
 
@@ -963,11 +979,15 @@ The story is the similar for the rays in the direction $(1,1,1)$ and $(0,0,-1)$.
 Finally, there is no intersection between infinite rays in any direction as we can see by checking the position with respect to various planes at each ray. Namely, the planes $x = y$, $z = 0$, $x + y = 0$ work.
 :::
 
-![Position of the new rays added from the rough draft.](../figures/fft-genus2all.svg){#fig-genus2all}
+::: {#fig-genus2all}
+<iframe src="../figures/fft-genus2all.html" width="100%" height="600" frameborder="0" title="Position of the new rays added from the rough draft"></iframe>
+
+Position of the new rays added from the rough draft.
+:::
 
 Now let us look at the construction in @tab-listofdivisors which has some extra bits added to it, pictured in @fig-genus2all. The bumps at $\delta_1,\dots,\delta_4$ and $\gamma_1,\dots,\gamma_4$ are small enough that they should not impact injectivity. But we can also make the bumps arbitrarily small if we are concerned by decreasing the distances between $\delta_1$ and $\delta_2$ and between $\gamma_1$ and $\gamma_2$.
 
-![Where the rays in $-x$ and $-y$ direction originate at $\gamma_2,\gamma_3$. Projection onto the $x = 0$ and $y = 0$ planes.](../figures/fft-genus2xrays.svg){#fig-genus2xrays}
+![Where the rays in $-x$ and $-y$ direction originate at $\gamma_2,\gamma_3$. Projection onto the $x = 0$ and $y = 0$ planes.](../figures/fft-genus2xrays.svg){#fig-genus2xrays width="100%" fig-alt="The -x and -y view of the construction showing the origin points of the gamma_2 and gamma_3 rays."}
 
 The idea, which one can see in @fig-genus2xrays, is that there is some compact set (possibly even finite) of lengths that would cause an intersection and outside which, all other lengths work.
 

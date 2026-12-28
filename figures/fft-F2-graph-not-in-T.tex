@@ -1,0 +1,22 @@
+\documentclass{standalone}
+\usepackage{amsmath}
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.6]
+  \draw (1,-1) -- (8,-1);
+  \draw (1,0) -- (2,2) -- (3,3) -- (4,5) -- (5,5) -- (6,3) -- (7,2) -- (8,0);
+
+  \node[below] at (1,-1) {$v(e)$};
+  \node[below] at (2,-1) {$c_e$};
+  \node[below] at (3,-1) {$a_e$};
+  \node[below] at (4,-1) {$p_e$};
+  \node[below] at (5,-1) {$q_e$};
+  \node[below] at (6,-1) {$b_e$};
+  \node[below] at (7,-1) {$d_e$};
+  \node[below] at (8,-1) {$w(e)$};
+
+  \node[rotate=63.44, above] at (1.5,1) {slope $s(e)$};
+  \node[rotate=-45, below] at (6.5,2.5) {slope $s(e) - 1$};
+  \node[rotate=63.44, above] at (3.5,4) {slope $s(e)$};
+\end{tikzpicture}
+\end{document}

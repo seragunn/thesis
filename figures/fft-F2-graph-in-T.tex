@@ -1,0 +1,16 @@
+\documentclass{standalone}
+\usepackage{amsmath}
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.6]
+  \draw (1,-1) -- (8,-1);
+  \draw (1,0) -- (4,5) -- (5,5) -- (8,0);
+
+  \node[below] at (1,-1) {$v(e)$};
+  \node[below] at (4,-1) {$p_e$};
+  \node[below] at (5,-1) {$q_e$};
+  \node[below] at (8,-1) {$w(e)$};
+
+  \node[rotate=59.03, above] at (2.5,2.5) {slope $s(e)$};
+\end{tikzpicture}
+\end{document}

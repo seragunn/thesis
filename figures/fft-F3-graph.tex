@@ -1,0 +1,18 @@
+\documentclass{standalone}
+\usepackage{amsmath}
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}[scale=0.6]
+  \draw (1,-1) -- (8,-1);
+  \draw (1,0) -- (3,0) -- (6,3) -- (8,3);
+
+  \node[below] at (1,-1) {$v(e)$};
+  \node[below] at (3,-1) {$a_e$};
+  \node[below] at (6,-1) {$b_e$};
+  \node[below] at (8,-1) {$w(e)$};
+
+  \node[rotate=45, above] at (4.5,1.5) {slope 1};
+  \node[above right] at (1,0) {$r(v(e))$};
+  \node[above left] at (8,3) {$r(w(e))$};
+\end{tikzpicture}
+\end{document}
