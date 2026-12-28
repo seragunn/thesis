@@ -68,7 +68,7 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-72b5dc2a11a9e6b188a4089fef5b3e90.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-b669df982f657f9d0861167488eda99b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -763,10 +763,18 @@ Figure&nbsp;3.3: Where the points lie on the real line.
 \end{align*}\]</span> for an edge <span class="math inline">\(e = vw\)</span>.</p>
 <p>As such, we require that <span class="math inline">\(\abs{r(w) - r(v)}\)</span> is strictly smaller than the length of <span class="math inline">\(vw\)</span>. By convention, we will write <span class="math inline">\(v(e)\)</span> for the vertex of <span class="math inline">\(e\)</span> with the smaller value of <span class="math inline">\(r\)</span> and <span class="math inline">\(w(e)\)</span> for the larger value.</p>
 <p>We also require two additional properties for the values of <span class="math inline">\(r\)</span>:</p>
-<ol type="1">
-<li><p><span id="R:distinct" data-label="R:distinct"></span> <span class="math inline">\(r(v)\)</span> is distinct for each <span class="math inline">\(v \in V(G)\)</span>.</p></li>
-<li><p><span id="R:A-distinct" data-label="R:A-distinct"></span> The distances <span class="math inline">\(\dist(a_e,v(e)) = \dist(b_e,w(e)) = F_1(a_e)\)</span> are distinct for each <span class="math inline">\(e \in E(G)\)</span>.</p></li>
-</ol>
+<div class="condition-list">
+<dl>
+<dt><span id="R-distinct">(R1)</span></dt>
+<dd>
+<span class="math inline">\(r(v)\)</span> is distinct for each <span class="math inline">\(v \in V(G)\)</span>.
+</dd>
+<dt><span id="R-A-distinct">(R2)</span></dt>
+<dd>
+The distances <span class="math inline">\(\dist(a_e,v(e)) = \dist(b_e,w(e)) = F_1(a_e)\)</span> are distinct for each <span class="math inline">\(e \in E(G)\)</span>.
+</dd>
+</dl>
+</div>
 </section>
 <section id="sec-distinctness" class="level3" data-number="3.4.3">
 <h3 data-number="3.4.3" class="anchored" data-anchor-id="sec-distinctness"><span class="header-section-number">3.4.3</span> Further requirements on locations</h3>
@@ -787,28 +795,52 @@ Figure&nbsp;3.3: Where the points lie on the real line.
 <section id="conditions-for-se" class="level3" data-number="3.4.4">
 <h3 data-number="3.4.4" class="anchored" data-anchor-id="conditions-for-se"><span class="header-section-number">3.4.4</span> Conditions for <span class="math inline">\(s(e)\)</span></h3>
 <p>Recall that to define <span class="math inline">\(F_2\)</span> we have to choose for each edge, <span class="math inline">\(e\)</span>, an integer <span class="math inline">\(s(e) &gt; 1\)</span>. We require that these integers satisfy the following conditions</p>
-<ol type="1">
-<li><p><span id="S:distinct" data-label="S:distinct"></span> For every edge <span class="math inline">\(e\)</span>, the integers <span class="math inline">\(s(e)\)</span> are all distinct.</p></li>
-<li><p><span id="S:hordistinct" data-label="S:hordistinct"></span> For every edge <span class="math inline">\(e\)</span>, the value of <span class="math inline">\(F_2\)</span> on the interval <span class="math inline">\([p_e, q_e]\)</span>, is distinct.</p></li>
-<li><p><span id="S:c" data-label="S:c"></span> For any <span class="math inline">\(e \in T\)</span>, <span class="math inline">\(e' \notin T\)</span> and any <span class="math inline">\(x \in e\)</span> we have <span class="math inline">\(F_2(x) &lt; F_2(c_{e'})\)</span>. Furthermore, the distance between <span class="math inline">\(F_2(p_e) = \max F_2|_e\)</span> and <span class="math inline">\(F_2(c_{e'})\)</span> exceeds (strictly) <span class="math display">\[
+<div class="condition-list">
+<dl>
+<dt><span id="S-distinct">(S1)</span></dt>
+<dd>
+For every edge <span class="math inline">\(e\)</span>, the integers <span class="math inline">\(s(e)\)</span> are all distinct.
+</dd>
+<dt><span id="S-hordistinct">(S2)</span></dt>
+<dd>
+For every edge <span class="math inline">\(e\)</span>, the value of <span class="math inline">\(F_2\)</span> on the interval <span class="math inline">\([p_e, q_e]\)</span>, is distinct.
+</dd>
+<dt><span id="S-c">(S3)</span></dt>
+<dd>
+For any <span class="math inline">\(e \in T\)</span>, <span class="math inline">\(e' \notin T\)</span> and any <span class="math inline">\(x \in e\)</span> we have <span class="math inline">\(F_2(x) &lt; F_2(c_{e'})\)</span>. Furthermore, the distance between <span class="math inline">\(F_2(p_e) = \max F_2|_e\)</span> and <span class="math inline">\(F_2(c_{e'})\)</span> exceeds (strictly) <span class="math display">\[
 \max_{y \in \Gamma} F_3(y) - \min_{y \in \Gamma} F_3(y) = \max_{v \in V(G)} r(v) - \min_{v \in V(G)} r(v).
-\]</span></p></li>
-<li><p><span id="S:disjoint" data-label="S:disjoint"></span> For every edge <span class="math inline">\(e \notin T\)</span>, the intervals <span class="math inline">\([F_2(c_{e}), F_2(p_{e})] \subseteq \mb R\)</span> are disjoint. Again, the distance between these intervals should be large in the same sense as <span class="math inline">\(\ref{S:c}\)</span>. Namely, if <span class="math inline">\(F_2(p_{e}) &lt; F_2(c_{e'})\)</span> for a different edge <span class="math inline">\(e' \notin T\)</span> then <span class="math display">\[
+\]</span>
+</dd>
+<dt><span id="S-disjoint">(S4)</span></dt>
+<dd>
+For every edge <span class="math inline">\(e \notin T\)</span>, the intervals <span class="math inline">\([F_2(c_{e}), F_2(p_{e})] \subseteq \mb R\)</span> are disjoint. Again, the distance between these intervals should be large in the same sense as <a href="#S-c">(S3)</a>. Namely, if <span class="math inline">\(F_2(p_{e}) &lt; F_2(c_{e'})\)</span> for a different edge <span class="math inline">\(e' \notin T\)</span> then <span class="math display">\[
 F_2(c_{e'}) - F_2(p_{e}) &gt; \max_{y \in \Gamma} F_3(y) - \min_{y \in \Gamma} F_3(y).
-\]</span></p></li>
-</ol>
-<div class="note">
-<p><em>Note.</em> <a href="#fig-ae-ray-gap" class="quarto-xref">Figure&nbsp;<span>3.4</span></a> shows what <span class="math inline">\(\ref{S:c}\)</span> and <span class="math inline">\(\ref{S:disjoint}\)</span> are designed to accomplish.</p>
+\]</span>
+</dd>
+</dl>
 </div>
-<ol start="5" type="1">
-<li><span id="S:F2lambda" data-label="S:F2lambda"></span> For all <span class="math inline">\(e \in T\)</span> and <span class="math inline">\(e' \notin T\)</span>. If <span class="math inline">\(x \in e'\)</span> with <span class="math inline">\(\vf(p_e) \le \vf(x) \le \vf(q_e)\)</span> then <span class="math inline">\(F_2(x) &gt; F_2(p_e) + s(e)\lambda\)</span> for any <span class="math inline">\(\lambda \le \max F_3 - \min F_3\)</span>.</li>
-</ol>
+<div class="note">
+<p><em>Note.</em> <a href="#fig-ae-ray-gap" class="quarto-xref">Figure&nbsp;<span>3.4</span></a> shows what <a href="#S-c">(S3)</a> and <a href="#S-disjoint">(S4)</a> are designed to accomplish.</p>
+</div>
+<div class="condition-list">
+<dl>
+<dt><span id="S-F2lambda">(S5)</span></dt>
+<dd>
+For all <span class="math inline">\(e \in T\)</span> and <span class="math inline">\(e' \notin T\)</span>. If <span class="math inline">\(x \in e'\)</span> with <span class="math inline">\(\vf(p_e) \le \vf(x) \le \vf(q_e)\)</span> then <span class="math inline">\(F_2(x) &gt; F_2(p_e) + s(e)\lambda\)</span> for any <span class="math inline">\(\lambda \le \max F_3 - \min F_3\)</span>.
+</dd>
+</dl>
+</div>
 <div class="note">
 <p><em>Note.</em> The idea is that <span class="math inline">\(F_2(x) \approx F_2(p_{e'})\)</span> and <span class="math display">\[F_2(p_{e'}) \approx s(e') F_1(p_{e'}) \gg s(e)F_1(p_e) = F_2(p_e).\]</span> This is to get around the fact that <span class="math inline">\(F_2|_{e'}\)</span> is not simply equal to <span class="math inline">\(s(e')F_1|_{e'}\)</span> as is the case in the construction of Baker and Rabinoff&nbsp;<span class="citation" data-cites="BR">(<a href="#ref-BR" role="doc-biblioref">Baker and Rabinoff 2015</a> Theorem 8.2)</span>.</p>
 </div>
-<ol start="6" type="1">
-<li><span id="S:coprime" data-label="S:coprime"></span> For each <span class="math inline">\(v \in V\)</span>, <span class="math inline">\(\deg(v)\)</span> is coprime to <span class="math inline">\(\sum_{e \ni v} s(e)\)</span>.</li>
-</ol>
+<div class="condition-list">
+<dl>
+<dt><span id="S-coprime">(S6)</span></dt>
+<dd>
+For each <span class="math inline">\(v \in V\)</span>, <span class="math inline">\(\deg(v)\)</span> is coprime to <span class="math inline">\(\sum_{e \ni v} s(e)\)</span>.
+</dd>
+</dl>
+</div>
 </section>
 </section>
 <section id="sec-injective" class="level2" data-number="3.5">
@@ -816,7 +848,7 @@ F_2(c_{e'}) - F_2(p_{e}) &gt; \max_{y \in \Gamma} F_3(y) - \min_{y \in \Gamma} F
 <p>In this section we continue with the notation from the previous section. Let <span class="math inline">\(X\)</span> be a Mumford curve with a finite skeleton <span class="math inline">\(\Gamma\)</span> and a graph model <span class="math inline">\((V, E)\)</span>, Assume that for each <span class="math inline">\(e \in E\)</span>, we have chosen points <span class="math inline">\(c_e,a_e, p_e, q_e, b_e, d_e\)</span> satisfying the interval condition. Let <span class="math inline">\(Y\)</span> be a proper toric variety of dimension <span class="math inline">\(3\)</span>, and <span class="math inline">\(\varphi \colon X \to Y\)</span> the morphism that is, on the dense torus, given by the functions <span class="math inline">\(f_1,f_2,f_3\)</span> constructed in <a href="#sec-construction" class="quarto-xref"><span>Section 3.3</span></a>.</p>
 <p>Again, <span class="math inline">\(F_1, F_2, F_3\)</span> are piecewise linear functions with <span class="math inline">\(F_i = \log |f_i|\)</span>. For convenience, we will choose <span class="math inline">\(F_1\)</span> and <span class="math inline">\(F_2\)</span> to take the value <span class="math inline">\(0\)</span> at any vertex in <span class="math inline">\(V\)</span>.</p>
 <div id="prp-choosing-parameters" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 3.5</strong></span> Let points be chosen on each edge satisfying the interval condition. Choose parameters <span class="math inline">\(r(v)\)</span> and <span class="math inline">\(s(e)\)</span> satisfying <span class="math inline">\(\ref{R:distinct}\)</span> and <span class="math inline">\(\ref{R:A-distinct}\)</span> and <span class="math inline">\(\ref{S:distinct}\)</span>–<span class="math inline">\(\ref{S:coprime}\)</span>. Then the map <span class="math inline">\(\trop_{\varphi}\!|_{\mathring \Sigma} \colon \mathring \Sigma \to  \mb R^3\)</span> is injective.</p>
+<p><span class="theorem-title"><strong>Proposition 3.5</strong></span> Let points be chosen on each edge satisfying the interval condition. Choose parameters <span class="math inline">\(r(v)\)</span> and <span class="math inline">\(s(e)\)</span> satisfying <a href="#R-distinct">(R1)</a> and <a href="#R-A-distinct">(R2)</a> and <a href="#S-distinct">(S1)</a>–<a href="#S-coprime">(S6)</a>. Then the map <span class="math inline">\(\trop_{\varphi}\!|_{\mathring \Sigma} \colon \mathring \Sigma \to  \mb R^3\)</span> is injective.</p>
 </div>
 <p>The proof of this proposition is broken up into several lemmas. In each, we assume the conditions of <a href="#prp-choosing-parameters" class="quarto-xref">Proposition&nbsp;<span>3.5</span></a> hold.</p>
 <div id="lem-F1-F2" class="theorem lemma">
@@ -829,7 +861,7 @@ F_2(c_{e'}) - F_2(p_{e}) &gt; \max_{y \in \Gamma} F_3(y) - \min_{y \in \Gamma} F
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By reflecting <span class="math inline">\(x\)</span> or <span class="math inline">\(y\)</span> about the middle of their respective edges <span class="math inline">\(e_1\)</span> and <span class="math inline">\(e_2\)</span> if necessary, we may assume that <span class="math inline">\(v(e_1)\)</span> and <span class="math inline">\(v(e_2)\)</span> are the respective closest vertices. Further, if <span class="math inline">\(x\)</span> is contained in <span class="math inline">\([p_{e_1}, q_{e_1}]\)</span>, we may replace it by <span class="math inline">\(p_{e_1}\)</span> and the same goes for <span class="math inline">\(y\)</span> and <span class="math inline">\(p_{e_2}\)</span>.</p>
-<p>Now we have to show that after these replacements, we have <span class="math inline">\(x = y\)</span>. First observe that <span class="math inline">\(\ref{S:disjoint}\)</span> and <span class="math inline">\(\ref{S:F2lambda}\)</span> imply that if at least one of <span class="math inline">\(e_1, e_2\)</span> is not in <span class="math inline">\(T\)</span>, then <span class="math inline">\(F_2(x) = F_2(y)\)</span> imply that either <span class="math inline">\(e_1 = e_2\)</span> (in which case <span class="math inline">\(F_1(x) = F_1(y)\)</span> implies <span class="math inline">\(x = y\)</span>) or both <span class="math inline">\(\varphi(x) &lt; \varphi(c_{e_1})\)</span> and <span class="math inline">\(\varphi(y) &lt; \varphi(c_{e_2})\)</span>—which is the interval on which <span class="math inline">\(F_2|_e = s(e)F_1|_e\)</span> regardless of whether <span class="math inline">\(e \in T\)</span> or not.</p>
+<p>Now we have to show that after these replacements, we have <span class="math inline">\(x = y\)</span>. First observe that <a href="#S-disjoint">(S4)</a> and <a href="#S-F2lambda">(S5)</a> imply that if at least one of <span class="math inline">\(e_1, e_2\)</span> is not in <span class="math inline">\(T\)</span>, then <span class="math inline">\(F_2(x) = F_2(y)\)</span> imply that either <span class="math inline">\(e_1 = e_2\)</span> (in which case <span class="math inline">\(F_1(x) = F_1(y)\)</span> implies <span class="math inline">\(x = y\)</span>) or both <span class="math inline">\(\varphi(x) &lt; \varphi(c_{e_1})\)</span> and <span class="math inline">\(\varphi(y) &lt; \varphi(c_{e_2})\)</span>—which is the interval on which <span class="math inline">\(F_2|_e = s(e)F_1|_e\)</span> regardless of whether <span class="math inline">\(e \in T\)</span> or not.</p>
 <p>And now we have <span class="math display">\[\dist_{e_1}(v(e_1), x) = F_1(x) = F_1(y) = \dist_{e_2}(v(e_2), x)\]</span> and <span class="math display">\[s(e_1) \dist_{e_1}(v(e_1), x) = F_2(x) = F_2(y) = s(e_2) \dist_{e_2}(v(e_2), x).\]</span> It follows from these equations that <span class="math inline">\(s(e_1) = s(e_2)\)</span> and thus <span class="math inline">\(e_1 = e_2\)</span>. Then the first equation implies <span class="math inline">\(x = y\)</span>.</p>
 </div>
 <div id="lem-injective-on-Gamma" class="theorem lemma">
@@ -872,9 +904,9 @@ F_2(c_{e'}) - F_2(p_{e}) &gt; \max_{y \in \Gamma} F_3(y) - \min_{y \in \Gamma} F
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The first two coordinates of the ray at <span class="math inline">\(c_e\)</span> and the ray at <span class="math inline">\(d_e\)</span> are identical, so we will only make a distinction between <span class="math inline">\(c\)</span>-ray or <span class="math inline">\(d\)</span>-ray when we start talking about the third coordinate.</p>
 <p>A point on <span class="math inline">\(F([c_e,c_e'))\)</span> or <span class="math inline">\(F([d_e,d_e'))\)</span> is of the form <span class="math display">\[F(c_e \text{ or } d_e) + \lambda (0,1,0)\]</span> for some <span class="math inline">\(\lambda \ge 0\)</span>. Suppose that some point of this ray coincides with <span class="math inline">\(F(x)\)</span> for some <span class="math inline">\(x \in \Gamma\)</span>, belonging to an edge <span class="math inline">\(e'\)</span>, which would mean <span class="math inline">\(F(x) = F(c_e \text{ or } d_e) + (0,\lambda,0)\)</span>.</p>
-<p>First, if <span class="math inline">\(e' \in T\)</span>, then by <span class="math inline">\(\ref{S:c}\)</span>, <span class="math inline">\(F_2(x) &lt; F_2(c_e) \le F_2(c_e) + \lambda\)</span>. Therefore, we must have <span class="math inline">\(e' \notin T\)</span>.</p>
+<p>First, if <span class="math inline">\(e' \in T\)</span>, then by <a href="#S-c">(S3)</a>, <span class="math inline">\(F_2(x) &lt; F_2(c_e) \le F_2(c_e) + \lambda\)</span>. Therefore, we must have <span class="math inline">\(e' \notin T\)</span>.</p>
 <p>Let <span class="math inline">\(v\)</span> denote the vertex closest to <span class="math inline">\(x\)</span>. Then we have <span class="math display">\[\dist_{e'}(v, x) = F_1(x) = F_1(c_e) = \dist_{e}(v(e), c_e).\]</span> By the interval condition, this implies that <span class="math inline">\(x \in [v, a_{e'}]\)</span> or <span class="math inline">\(x \in [b_{e'}, w]\)</span>.</p>
-<p>Now, looking at the third coordinates, we have <span class="math display">\[r(v) = F_3(x) = F_3(c_{e} \text{ or } d_e) = r(v(e) \text{ or } w(e)).\]</span> By <span class="math inline">\(\ref{R:distinct}\)</span> we must have <span class="math inline">\(v = v(e)\)</span> or <span class="math inline">\(v = w(e)\)</span>. Since the edges outside <span class="math inline">\(T\)</span> do not share a vertex, this means <span class="math inline">\(e = e'\)</span>.</p>
+<p>Now, looking at the third coordinates, we have <span class="math display">\[r(v) = F_3(x) = F_3(c_{e} \text{ or } d_e) = r(v(e) \text{ or } w(e)).\]</span> By <a href="#R-distinct">(R1)</a> we must have <span class="math inline">\(v = v(e)\)</span> or <span class="math inline">\(v = w(e)\)</span>. Since the edges outside <span class="math inline">\(T\)</span> do not share a vertex, this means <span class="math inline">\(e = e'\)</span>.</p>
 <p>Since <span class="math inline">\(e = e'\)</span> and <span class="math inline">\(F_1(x) = F_1(c_{e})\)</span>, we either have <span class="math inline">\(x = c_{e}\)</span> or <span class="math inline">\(x = d_{e}\)</span>. If we started with a <span class="math inline">\(c\)</span>-ray, then <span class="math inline">\(F_3(x) = F_3(c_e)\)</span> implies <span class="math inline">\(x = c_e\)</span> because <span class="math inline">\(F_3\)</span> is antisymmetric on <span class="math inline">\([c_e,d_e]\)</span> and likewise if we started with a <span class="math inline">\(d\)</span>-ray.</p>
 </div>
 <div id="lem-ae-ray" class="theorem lemma">
@@ -883,7 +915,7 @@ F_2(c_{e'}) - F_2(p_{e}) &gt; \max_{y \in \Gamma} F_3(y) - \min_{y \in \Gamma} F
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>As before, the first two coordinates of the <span class="math inline">\(a_e\)</span> and <span class="math inline">\(b_e\)</span>-rays are identical, so we will only make a distinction between <span class="math inline">\(a\)</span>-ray or <span class="math inline">\(b\)</span>-ray for the third coordinate.</p>
 <p>Suppose that <span class="math inline">\(x \in \Gamma\)</span> and <span class="math inline">\(F(x) = F(a_e \text{ or } b_e) + \lambda(0,-1,\pm 1)\)</span>. Let <span class="math inline">\(e'\)</span> be an edge containing <span class="math inline">\(x\)</span>. Since <span class="math inline">\(F_1(x) = F_1(a_{e})\)</span>, we have <span class="math inline">\(x \in [c_{e'}, p_{e'}]\)</span> or <span class="math inline">\(x \in [q_{e'}, d_{e'}]\)</span> by the interval condition. Therefore, <span class="math inline">\(F_2(x) \in [F_2(c_{e'}), F_2(p_{e'})]\)</span>.</p>
-<p>On the other hand, by <span class="math inline">\(\ref{S:c}\)</span> or <span class="math inline">\(\ref{S:disjoint}\)</span> the distance between <span class="math inline">\(F_2(x)\)</span> and <span class="math inline">\(F_2(a_{e})\)</span> is quite large if <span class="math inline">\(e' \ne e\)</span>. Specifically, if <span class="math inline">\(e' \ne e\)</span> we have <span class="math display">\[
+<p>On the other hand, by <a href="#S-c">(S3)</a> or <a href="#S-disjoint">(S4)</a> the distance between <span class="math inline">\(F_2(x)\)</span> and <span class="math inline">\(F_2(a_{e})\)</span> is quite large if <span class="math inline">\(e' \ne e\)</span>. Specifically, if <span class="math inline">\(e' \ne e\)</span> we have <span class="math display">\[
 \lambda = F_2(a_{e}) - F_2(x) &gt; \max F_3 - \min F_3 \ge \abs{F_3(a_e \text{ or } b_e) - F_3(x)} = \lambda.
 \]</span> See <a href="#fig-ae-ray-gap" class="quarto-xref">Figure&nbsp;<span>3.4</span></a> for a picture of the situation.</p>
 <p>Since this is impossible, we must have <span class="math inline">\(e' = e\)</span>. Now, from <span class="math inline">\(F_1(x) = F_1(a_{e})\)</span> we have either <span class="math inline">\(x = a_{e}\)</span> or <span class="math inline">\(x = b_{e}\)</span>, and then we can use <span class="math inline">\(F_3\)</span> to distinguish between <span class="math inline">\(a_e\)</span> and <span class="math inline">\(b_e\)</span>.</p>
@@ -915,7 +947,7 @@ Figure&nbsp;3.4: Situation in <a href="#lem-ae-ray" class="quarto-xref">Lemma&nb
 <p>First, suppose <span class="math inline">\(e, e' \in T\)</span>. Then <span class="math inline">\(F_1(x) = F_1(p_e) + \lambda\)</span> means <span class="math inline">\(F_2(x) = s(e')F_1(x) = s(e')F_1(p_e) + s(e')\lambda\)</span>. But, on the other hand, <span class="math inline">\(F_2(x) = F_2(p_e) + s(e)\lambda = s(e)F_1(p_e) + s(e)\lambda\)</span>. This is impossible unless <span class="math inline">\(e = e'\)</span>.</p>
 <p>Next, because <span class="math inline">\(\min\{\vf(x),\vf(p_{e'})\} = F_1(x) \ge F_1(p_e) = \vf(p_e)\)</span>, we have <span class="math inline">\(\vf(p_e) \le \vf(x) \le \vf(q_e)\)</span> by the interval condition. Thus, <span class="math display">\[\lambda = F_1(x) - F_1(p_e) \le \dist(p_e,q_e) \le \dist(a_e,b_e) \le \max F_3 - \min F_3.\]</span> We should think of <span class="math inline">\(\lambda\)</span> as being small.</p>
 <p>If <span class="math inline">\(e \notin T\)</span> then already <span class="math inline">\(F_2(p_e) + s(e)\lambda \ge F_2(p_e) &gt; F_2(x)\)</span> for any <span class="math inline">\(x \in e \notin T\)</span>.</p>
-<p>If <span class="math inline">\(e \in T\)</span> but <span class="math inline">\(e' \notin T\)</span> then we appeal to <span class="math inline">\(\ref{S:F2lambda}\)</span> to see that this is impossible.</p>
+<p>If <span class="math inline">\(e \in T\)</span> but <span class="math inline">\(e' \notin T\)</span> then we appeal to <a href="#S-F2lambda">(S5)</a> to see that this is impossible.</p>
 <p>Thus, <span class="math inline">\(e = e'\)</span> and from now the argument is no longer symmetric. Next, since <span class="math inline">\(F_1(p_e) = \max_{y \in e} F_1(y)\)</span>, it must be that <span class="math inline">\(\lambda = 0\)</span> and <span class="math inline">\(x \in [p_e,q_e]\)</span>. Since <span class="math inline">\(F_3\)</span> is injective on this interval, we have <span class="math inline">\(x = p_e\)</span> or <span class="math inline">\(x = q_e\)</span> depending on whether we started with a <span class="math inline">\(p\)</span>-ray or a <span class="math inline">\(q\)</span>-ray.</p>
 </div>
 <section id="comparing-between-rays" class="level4" data-number="3.5.1.1">
@@ -941,7 +973,7 @@ Figure&nbsp;3.4: Situation in <a href="#lem-ae-ray" class="quarto-xref">Lemma&nb
 <p><span class="theorem-title"><strong>Lemma 3.9</strong></span> Any pair of distinct <span class="math inline">\(a\)</span>-rays or <span class="math inline">\(b\)</span>-rays do not intersect.</p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The first coordinate of every point in an <span class="math inline">\(a\)</span>-ray or <span class="math inline">\(b\)</span>-ray is <span class="math inline">\(F_1(a_e)\)</span>. By <span class="math inline">\(\ref{R:A-distinct}\)</span>, these quantities are distinct.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>The first coordinate of every point in an <span class="math inline">\(a\)</span>-ray or <span class="math inline">\(b\)</span>-ray is <span class="math inline">\(F_1(a_e)\)</span>. By <a href="#R-A-distinct">(R2)</a>, these quantities are distinct.</p>
 </div>
 <div id="lem-ray-intersection-possibilities" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 3.10</strong></span> No pair of <span class="math inline">\(a, b, c, d, p\)</span>, or <span class="math inline">\(q\)</span>-rays intersect, except possibly <span class="math inline">\(a\)</span> with <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span> with <span class="math inline">\(d\)</span> and <span class="math inline">\(p\)</span> with <span class="math inline">\(q\)</span>.</p>
@@ -973,7 +1005,7 @@ F_1(a_e) &lt; F_1(c_e) &lt; F_1(p_e) \le F_1(p_e) + \lambda.
 <p><span class="theorem-title"><strong>Lemma 3.14</strong></span> Two distinct vertex rays do not intersect.</p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Note that the third coordinate of a vertex ray is <span class="math inline">\(F_3(v) = r(v)\)</span> and these values are distinct by <span class="math inline">\(\ref{R:distinct}\)</span>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Note that the third coordinate of a vertex ray is <span class="math inline">\(F_3(v) = r(v)\)</span> and these values are distinct by <a href="#R-distinct">(R1)</a>.</p>
 </div>
 <div id="lem-vertex-c-a-p" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 3.15</strong></span> A vertex ray does not intersect an <span class="math inline">\(c, d, a, b, p\)</span>, or <span class="math inline">\(q\)</span>-ray.</p>
@@ -992,16 +1024,16 @@ F_1(a_e) &lt; F_1(c_e) &lt; F_1(p_e) \le F_1(p_e) + \lambda.
 <p><span class="theorem-title"><strong>Theorem 3.4</strong></span> Let <span class="math inline">\(Y\)</span> be a proper toric variety of dimension three. Then there exists a morphism <span class="math inline">\(\varphi \colon X \to Y\)</span> such that the induced tropicalization is totally faithful.</p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\Gamma\)</span> be a finite skeleton of <span class="math inline">\(X\)</span>. By simply adding a leaf edge to <span class="math inline">\(\Gamma\)</span>, we may assume that <span class="math inline">\(\Gamma\)</span> has a leaf edge. We pick a graph model <span class="math inline">\(G = (V, E)\)</span> for the <span class="math inline">\(\Lambda\)</span>-metric graph <span class="math inline">\(\Gamma\)</span>, and we chose the points <span class="math inline">\(c_e,a_e, p_e, q_e, b_e, d_e\)</span> satisfying the interval condition, and we pick values <span class="math inline">\(r(v)\)</span> such that <span class="math inline">\(\ref{R:distinct}\)</span> and <span class="math inline">\(\ref{R:A-distinct}\)</span> are satisfied. Now since we assumed that <span class="math inline">\(\Gamma\)</span> has a leaf edge, <a href="#lem-Sispossible" class="quarto-xref">Lemma&nbsp;<span>3.16</span></a> shows that we can pick <span class="math inline">\(s(e)\)</span> for <span class="math inline">\(e \in E\)</span> such that <span class="math inline">\(\ref{S:distinct}\)</span>–<span class="math inline">\(\ref{S:coprime}\)</span> are satisfied.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\Gamma\)</span> be a finite skeleton of <span class="math inline">\(X\)</span>. By simply adding a leaf edge to <span class="math inline">\(\Gamma\)</span>, we may assume that <span class="math inline">\(\Gamma\)</span> has a leaf edge. We pick a graph model <span class="math inline">\(G = (V, E)\)</span> for the <span class="math inline">\(\Lambda\)</span>-metric graph <span class="math inline">\(\Gamma\)</span>, and we chose the points <span class="math inline">\(c_e,a_e, p_e, q_e, b_e, d_e\)</span> satisfying the interval condition, and we pick values <span class="math inline">\(r(v)\)</span> such that <a href="#R-distinct">(R1)</a> and <a href="#R-A-distinct">(R2)</a> are satisfied. Now since we assumed that <span class="math inline">\(\Gamma\)</span> has a leaf edge, <a href="#lem-Sispossible" class="quarto-xref">Lemma&nbsp;<span>3.16</span></a> shows that we can pick <span class="math inline">\(s(e)\)</span> for <span class="math inline">\(e \in E\)</span> such that <a href="#S-distinct">(S1)</a>–<a href="#S-coprime">(S6)</a> are satisfied.</p>
 <p>The rational functions <span class="math inline">\(f_1,f_2,f_3\)</span> constructed in Propositions <a href="#prp-D3-lift" class="quarto-xref"><span>3.1</span></a>, <a href="#prp-D1-lift" class="quarto-xref"><span>3.2</span></a> and <a href="#prp-D2-lift" class="quarto-xref"><span>3.3</span></a> define a rational map <span class="math inline">\(X \to \G_m^3\)</span>. Identifying the dense torus of <span class="math inline">\(Y\)</span> with <span class="math inline">\(\G_m^3\)</span> and using the fact that both <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are proper, we obtain a morphism <span class="math inline">\(\varphi \colon X \to Y\)</span>.</p>
 <p>By <a href="#prp-choosing-parameters" class="quarto-xref">Proposition&nbsp;<span>3.5</span></a>, the map <span class="math inline">\(\trop_{\varphi}\!|_{\mathring \Sigma(\varphi)}\)</span> is injective. By <a href="#prp-inj-implies-faithful" class="quarto-xref">Proposition&nbsp;<span>3.4</span></a>, this means that <span class="math inline">\(\trop_{\varphi}\)</span> is totally faithful.</p>
 </div>
 <div id="lem-Sispossible" class="theorem lemma">
-<p><span class="theorem-title"><strong>Lemma 3.16</strong></span> If <span class="math inline">\(\Gamma\)</span> has a leaf edge, it is possible to pick <span class="math inline">\(s(e)\)</span> in a way such that they satisfy <span class="math inline">\(\ref{S:distinct}\)</span>–<span class="math inline">\(\ref{S:coprime}\)</span>.</p>
+<p><span class="theorem-title"><strong>Lemma 3.16</strong></span> If <span class="math inline">\(\Gamma\)</span> has a leaf edge, it is possible to pick <span class="math inline">\(s(e)\)</span> in a way such that they satisfy <a href="#S-distinct">(S1)</a>–<a href="#S-coprime">(S6)</a>.</p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Let us focus on <span class="math inline">\(\ref{S:coprime}\)</span> first. Pick any set of numbers <span class="math inline">\(s(e)\)</span> for all <span class="math inline">\(e \in E\)</span>. We pick a point <span class="math inline">\(z\)</span> that lies in the interior of an edge and subdivide <span class="math inline">\(\Gamma\)</span> by introducing <span class="math inline">\(z\)</span> as a vertex. Let <span class="math inline">\(v\)</span> and <span class="math inline">\(w\)</span> be two vertices of <span class="math inline">\(\Gamma\)</span>, joint by an edge <span class="math inline">\(e\)</span>. Note that one can always achieve that <span class="math inline">\(\ref{S:coprime}\)</span> holds at <span class="math inline">\(v\)</span> by changing <span class="math inline">\(s(e)\)</span> an appropriate amount.</p>
-<p>Note further that for any vertex <span class="math inline">\(v\)</span> except <span class="math inline">\(z\)</span>, their exists a vertex <span class="math inline">\(w\)</span> that lies closer to <span class="math inline">\(z\)</span> that <span class="math inline">\(v\)</span>. For every <span class="math inline">\(v\)</span> fix such a choice <span class="math inline">\(w_v\)</span>. Now working ones way closer to <span class="math inline">\(z\)</span>, by each time changing <span class="math inline">\(s(e_v)\)</span>, where <span class="math inline">\(e_v\)</span> is the edge joining <span class="math inline">\(v\)</span> and <span class="math inline">\(w_v\)</span>, we get <span class="math inline">\(S(6)\)</span> to hold for all vertices except <span class="math inline">\(z\)</span>. We now add a leaf edge <span class="math inline">\(e\)</span> at <span class="math inline">\(z\)</span> and are done, since we can pick <span class="math inline">\(s(e)\)</span> in a way such that <span class="math inline">\(\ref{S:coprime}\)</span> holds at <span class="math inline">\(z\)</span>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Let us focus on <a href="#S-coprime">(S6)</a> first. Pick any set of numbers <span class="math inline">\(s(e)\)</span> for all <span class="math inline">\(e \in E\)</span>. We pick a point <span class="math inline">\(z\)</span> that lies in the interior of an edge and subdivide <span class="math inline">\(\Gamma\)</span> by introducing <span class="math inline">\(z\)</span> as a vertex. Let <span class="math inline">\(v\)</span> and <span class="math inline">\(w\)</span> be two vertices of <span class="math inline">\(\Gamma\)</span>, joint by an edge <span class="math inline">\(e\)</span>. Note that one can always achieve that <a href="#S-coprime">(S6)</a> holds at <span class="math inline">\(v\)</span> by changing <span class="math inline">\(s(e)\)</span> an appropriate amount.</p>
+<p>Note further that for any vertex <span class="math inline">\(v\)</span> except <span class="math inline">\(z\)</span>, their exists a vertex <span class="math inline">\(w\)</span> that lies closer to <span class="math inline">\(z\)</span> that <span class="math inline">\(v\)</span>. For every <span class="math inline">\(v\)</span> fix such a choice <span class="math inline">\(w_v\)</span>. Now working ones way closer to <span class="math inline">\(z\)</span>, by each time changing <span class="math inline">\(s(e_v)\)</span>, where <span class="math inline">\(e_v\)</span> is the edge joining <span class="math inline">\(v\)</span> and <span class="math inline">\(w_v\)</span>, we get <a href="#S-coprime">(S6)</a> to hold for all vertices except <span class="math inline">\(z\)</span>. We now add a leaf edge <span class="math inline">\(e\)</span> at <span class="math inline">\(z\)</span> and are done, since we can pick <span class="math inline">\(s(e)\)</span> in a way such that <a href="#S-coprime">(S6)</a> holds at <span class="math inline">\(z\)</span>.</p>
 <p>The other properties can all be achieved by making the <span class="math inline">\(s(e)\)</span> very large with large differences between them. This can be achieved by adding multiples of <span class="math inline">\(\prod_{v \in \Gamma} \deg(v)\)</span> to the <span class="math inline">\(s(e)\)</span>, so they remain coprime.</p>
 </div>
 <p>Now let us take a closer look at two particular toric varieties: <span class="math inline">\(\Proj^3\)</span> and <span class="math inline">\((\Proj^1)^3\)</span>. The functions <span class="math inline">\(f_1, f_2, f_3\)</span> are the ones constructed in Propositions <a href="#prp-D3-lift" class="quarto-xref"><span>3.1</span></a>, <a href="#prp-D1-lift" class="quarto-xref"><span>3.2</span></a> and <a href="#prp-D2-lift" class="quarto-xref"><span>3.3</span></a> with the parameters chosen as in <a href="#sec-params" class="quarto-xref"><span>Section 3.4</span></a>.</p>
@@ -1290,7 +1322,7 @@ Figure&nbsp;3.12: Where the rays in <span class="math inline">\(-x\)</span> and 
 <p>For the rays at <span class="math inline">\(\gamma_2, \gamma_3\)</span>, it is the same picture: a bounded set of lengths that would cause an intersection, afterwards the only issue is that the ray in the <span class="math inline">\((1,1,1)\)</span> direction at <span class="math inline">\(\gamma_2\)</span> might intersect the finite ray at <span class="math inline">\(\gamma_3\)</span>. So again, we assert that <span class="math inline">\(\ell(\gamma_3) &lt; \ell(\gamma_2)\)</span>.</p>
 <p>By construction, the infinite rays have directions <span class="math inline">\((-1,0,0)\)</span>, <span class="math inline">\((0,-1,0)\)</span>, <span class="math inline">\((0,0,-1)\)</span> or <span class="math inline">\((1,1,1)\)</span>. It it easy to see that rays in these directions intersect at infinity in <span class="math inline">\(\mb{TP}^3\)</span> if and only if they intersect in <span class="math inline">\(\R^3\)</span>.</p>
 </div>
-<p><span class="citation" data-cites="prop-genus2bumps">(<a href="#ref-prop-genus2bumps" role="doc-biblioref"><strong>prop-genus2bumps?</strong></a>)</span> is the hard part. Afterwards, smoothness and fully-faithfulness come for free from how we constructed the rough draft.</p>
+<p><a href="#prp-genus2bumps" class="quarto-xref">Proposition&nbsp;<span>3.9</span></a> is the hard part. Afterwards, smoothness and fully-faithfulness come for free from how we constructed the rough draft.</p>
 <div id="prp-genus2-smooth-ff" class="theorem proposition">
 <p><span class="theorem-title"><strong>Proposition 3.10</strong></span> If we choose the lengths <span class="math inline">\(\ell(\delta_2), \ell(\delta_3), \ell(\gamma_2), \ell(\gamma_3)\)</span> such that the tropicalization is injective it is also smooth and fully faithful.</p>
 </div>
