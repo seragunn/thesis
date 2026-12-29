@@ -68,7 +68,7 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f3d789683419da5eb9d23e9f47e8c9b7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-62179d1a3ba0a029f698d8d2d82d59d3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -641,11 +641,10 @@ Figure&nbsp;2.11: Sign compatible subdivision, quotient with induced subdivision
         f &amp;= 1+ax-bx = 0,\\
         g &amp;= 1+rx^3-sy^3-tx^3y^3=0.
 \end{align*}\]</span> Since we have a morphism <span class="math inline">\(\R \to \S\)</span>, we know that multiplicities in <span class="math inline">\(\S\)</span> bound the number of positive common roots of <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span>.</p>
-<p>If we take the resultant of <span class="math inline">\(f,g\)</span> and <span class="math inline">\(l \coloneqq 1 + ux + vy\)</span>, we get a polynomial in <span class="math inline">\(u, v\)</span> whose signs are pictured in <a href="#fig-LW-resultant" class="quarto-xref">Figure&nbsp;<span>2.10</span></a>. Then, we set <span class="math inline">\(v = 0\)</span> to get a set of univariate polynomials in <span class="math inline">\(u\)</span>: <span class="math display">\[\begin{equation}
-\label{eq-bottom-row}
-        1 - u + u^2 \pm u^3 + u^4 - u^5 \pm u^6.
-\end{equation}\]</span> This is the bottom row from the picture. We could consider the other edges of the triangle in the picture, but the minimum occurs for the bottom row (the boundary multiplicity).</p>
-<p>Observe that for any choice of signs we make for <span class="math inline">\(u^3\)</span> and <span class="math inline">\(u^6\)</span> in <span class="quarto-unresolved-ref">?eq-bottom-row</span>, the maximum number of times we can factor out <span class="math inline">\((1 + u)\)</span> is bounded by <span class="math inline">\(3\)</span>. It follows, therefore, that the maximal number of times we can factor out <span class="math inline">\((1 + u + v)\)</span> from any choice of signs for the resultant, is also bounded by <span class="math inline">\(3\)</span>.</p>
+<p>If we take the resultant of <span class="math inline">\(f,g\)</span> and <span class="math inline">\(l \coloneqq 1 + ux + vy\)</span>, we get a polynomial in <span class="math inline">\(u, v\)</span> whose signs are pictured in <a href="#fig-LW-resultant" class="quarto-xref">Figure&nbsp;<span>2.10</span></a>. Then, we set <span class="math inline">\(v = 0\)</span> to get a set of univariate polynomials in <span class="math inline">\(u\)</span>: <span id="eq-bottom-row"><span class="math display">\[
+1 - u + u^2 \pm u^3 + u^4 - u^5 \pm u^6.
+\tag{2.2}\]</span></span> This is the bottom row from the picture. We could consider the other edges of the triangle in the picture, but the minimum occurs for the bottom row (the boundary multiplicity).</p>
+<p>Observe that for any choice of signs we make for <span class="math inline">\(u^3\)</span> and <span class="math inline">\(u^6\)</span> in <a href="#eq-bottom-row" class="quarto-xref">Equation&nbsp;<span>2.2</span></a>, the maximum number of times we can factor out <span class="math inline">\((1 + u)\)</span> is bounded by <span class="math inline">\(3\)</span>. It follows, therefore, that the maximal number of times we can factor out <span class="math inline">\((1 + u + v)\)</span> from any choice of signs for the resultant, is also bounded by <span class="math inline">\(3\)</span>.</p>
 <p>So to summarize:</p>
 <div class="column-body-outset">
 <p><span class="math display">\[\begin{align*}
