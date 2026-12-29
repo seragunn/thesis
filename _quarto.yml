@@ -26,3 +26,4 @@ format:
       - minty
       - thesis.scss
     reference-location: margin
+    tbl-cap-location: bottom

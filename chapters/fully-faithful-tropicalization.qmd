@@ -526,28 +526,23 @@ Otherwise, if $F_1(x) = F_1(y) \neq 0$ then $x$ and $y$ are not vertices. It now
 
 ### Infinite rays
 
-$$\begin{align*}
-  &\begin{array}{c|c|c|c}
-    \begin{array}{c}
-      \text{Starting} \\ \text{Point}
-    \end{array} & \text{Direction} & \text{Limit in } \mb{TP}^3 &
-    \begin{array}{c}
-      \text{Limit in} \\
-      (\mb{TP}^1)^3
-    \end{array}
-      \\ \hline
-    c_e; (e \notin T) & (0,1,0) & [-\infty: F_2(c_{e}): - \infty : -\infty ] & (F_1 , \infty , F_3) \\
-    a_e; e\notin T & (0,-1,-1) & [F_1(a_e) : -\infty : -\infty : 0 ] &  (F_1(a_e) , -\infty , -\infty ) \\
-    a_e; e\in T & (0, 0, -1) & [F_1(a_e) : F_2(a_e) : -\infty : 0]  & \! (F_1(a_e) , F_2(a_e) , -\infty )\!\! \\
-    p_e & (1,s(e),0) & [ -\infty : F_2(p_e) : -\infty : -\infty] & (\infty , \infty , F_3(p_e) ) \\ \hline
-    q_e & (1,s(e),0) & [-\infty : F_2(q_e) : -\infty : -\infty]  & (\infty , \infty , F_3(q_e) )\\
-    b_e; e\in T & (0, 0, 1) & [-\infty : -\infty : F_3(b_e) : -\infty ]  & (F_1(b_e), F_2(b_e), \infty)  \\
-    b_e; e\notin T & (0,-1,1) & [-\infty : -\infty : F_3(b_e) : -\infty ] & (F_1(b_e), -\infty, \infty)  \\
-    d_e; (e \notin T) & (0,1,0) & [-\infty : F_2(d_e) : -\infty : -\infty] & (F_1(d_e), \infty, F_3(d_e)) \\ \hline
-    v \in V(G) & * & [-\infty: -\infty: F_3(v) : 0 ] & (-\infty , -\infty , F_3(v))
-  \end{array} \\[1em]
-  &* = \Big( -\deg(v), -\sum\limits_{e \ni v} s(e), 0 \Big)
-\end{align*}$$ []{#tab:rays label="tab:rays"}
+::: {.column-body-outset}
+| Starting Point | Direction | Limit in $\mb{TP}^3$ | Limit in $(\mb{TP}^1)^3$ |
+|:---|:---|:---|:---|
+| $c_e;$ ($e \notin T$) | $(0,1,0)$ | $[-\infty: F_2(c_e): -\infty : -\infty]$ | $(F_1, \infty, F_3)$ |
+| $a_e;$ $e\notin T$ | $(0,-1,-1)$ | $[F_1(a_e) : -\infty : -\infty : 0]$ | $(F_1(a_e), -\infty, -\infty)$ |
+| $a_e;$ $e\in T$ | $(0,0,-1)$ | $[F_1(a_e) : F_2(a_e) : -\infty : 0]$ | $(F_1(a_e), F_2(a_e), -\infty)$ |
+| $p_e$ | $(1,s(e),0)$ | $[-\infty : F_2(p_e) : -\infty : -\infty]$ | $(\infty, \infty, F_3(p_e))$ |
+| $q_e$ | $(1,s(e),0)$ | $[-\infty : F_2(q_e) : -\infty : -\infty]$ | $(\infty, \infty, F_3(q_e))$ |
+| $b_e;$ $e\in T$ | $(0,0,1)$ | $[-\infty : -\infty : F_3(b_e) : -\infty]$ | $(F_1(b_e), F_2(b_e), \infty)$ |
+| $b_e;$ $e\notin T$ | $(0,-1,1)$ | $[-\infty : -\infty : F_3(b_e) : -\infty]$ | $(F_1(b_e), -\infty, \infty)$ |
+| $d_e;$ ($e \notin T$) | $(0,1,0)$ | $[-\infty : F_2(d_e) : -\infty : -\infty]$ | $(F_1(d_e), \infty, F_3(d_e))$ |
+| $v \in V(G)$ | $*$ | $[-\infty : -\infty : F_3(v) : 0]$ | $(-\infty, -\infty, F_3(v))$ |
+
+: Infinite rays {#tbl-rays tbl-colwidths="[20,20,33,27]"}
+:::
+
+Here $\displaystyle * = \left(-\deg(v), -\sum_{e \ni v}s(e), 0\right)$.
 
 For each of the points $a_e, b_e, c_e, d_e, p_e, q_e$ as well as each vertex of $G$, we have an infinite ray in $\Sigma$. For example the ray from $a_e$ to $a_e'$. Let us refer to each of these rays as $p$-rays, $c$-rays, $a$-rays, etc.
 

@@ -44,7 +44,15 @@ html {
     bottom: 0;
 }
 
-// Lists of conditons
+// Separate the ray groups in the infinite rays table.
+#tbl-rays th,
+#tbl-rays tr:nth-child(4)>td,
+#tbl-rays tr:nth-child(8)>td {
+    border-bottom: 2px solid currentColor;
+}
+
+
+// Lists of conditions
 .condition-list dl {
     display: grid;
     grid-template-columns: max-content 1fr;
