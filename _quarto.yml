@@ -11,6 +11,9 @@ book:
     - part: "Divisors on Metric Graphs"
       chapters:
         - chapters/fully-faithful-tropicalization.qmd
+    - part: "Multiplicities over Hyperfields"
+      chapters:
+        - chapters/appendix.qmd
   page-footer:
     left: "© 2023, 2026 Sera Gunn"
   bread-crumbs: false

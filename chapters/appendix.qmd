@@ -1,0 +1,77 @@
+---
+author: Sera Gunn
+bibliography: ../references.bib
+---
+
+# Factorization Rules
+
+Within Baker and Lorscheid's paper [@BL], the author's previous paper [@G], and a paper of Agudelo and Lorscheid [@AL] are descriptions of various division algorithms. Agudelo and Lorscheid spell out these algorithms explicitly, while in the other two papers the algorithms are hidden inside the proofs. In this section, we describe these algorithms and explain where and how they appear in each of the aforementioned papers.
+
+::: {#exm-krasner-factorization}
+Over the Krasner hyperfield, with $m < n$, we have the following factorization:
+$$
+x^m + \text{any intermediate terms} + x^n \preccurlyeq (x + 1)(x^m + x^{m + 1} + x^{m + 2} + \dots + x^{n - 1}).
+$$
+
+Moreover, this factorization is optimal (the multiplicity of the quotient is exactly $1$ less). Therefore $\mult^\K_1 f = n - m$ for any polynomial with highest term $x^n$ and lowest term $x^m$.
+:::
+
+The existence of this rule was alluded to in [@BL] but not spelled out. This rule is easy to verify; verification is left to the reader.
+
+::: {#exm-negative-root-factorization}
+Let $f = \sum s_ix^i$ be a polynomial over the sign hyperfield with no intermediate zeroes between the lowest and highest term. Let $i_0$ be the smallest index for which $s_i = s_{i+1}$. Define a new sequence of signs by “squishing together” $s_{i_0}$ and $s_{i_0 + 1}$, so
+$$
+\tilde{s_i} = \begin{cases}
+    s_i &\text{if } i \le i_0, \\
+    s_{i + 1} &\text{if } i > i_0.
+\end{cases}
+$$
+Then $g = \sum \tilde{s_i}x^i$ is a quotient of $f$ by $(x + 1)$ and $\mult^\S_{-1} g$ is exactly one less than $\mult^\S_{-1} f$.
+
+For instance,
+$$
+1 - x + x^2 - x^3 - x^4 - x^5 + x^6 \preccurlyeq (1 + x)(1 - x + x^2 - x^3 - x^4 + x^5).
+$$
+:::
+
+::: {#exm-positive-root-factorization}
+If we apply the previous rule to factoring out $(x - 1)$ by making the substitution $x \mapsto -x$ before and after, we get this rule:
+$$
+\tilde{s_i} = \begin{cases}
+    -s_i &\text{if } i \le i_0, \\
+    s_{i + 1} &\text{if } i > i_0
+\end{cases}
+$$
+where $i_0$ is now the smallest index where $s_i \neq s_{i + 1}$.
+
+From the previous example, if we substitute $x \mapsto -x$, the odd coefficients flip. Then, after “squishing” the parity changes so we get a different sign before and after the squish.
+
+For example,
+$$
+1 + x + x^2 - x^3 + x^4 - x^5 \preccurlyeq (-1 + x)(-1 - x - x^2 + x^3 - x^4).
+$$
+:::
+
+The negative-root and positive-root examples follow from a more general description which we will see next.
+
+::: {#exm-sign-factorization}
+Let $f = \sum s_ix^i$ be a polynomial over the sign hyperfield, which for simplicity we assume has a nonzero constant term (otherwise factor out a monomial). Then, as in the positive-root example, let $i_0$ be the smallest index $i$ such that $s_i \neq s_{i_0}$.
+
+Then, from left to right, define
+$$
+\tilde{s}_i = -s_i = -s_0 \text{ for } i \le i_0
+$$
+and for $i > i_0$, let $\tilde{s}_i = s_{j(i)}$ where $j(i) = \min\{j : j > i \text{ and } s_j \neq 0\}$ (that is, the next nonzero coefficient after $s_i$). Then $g = \sum \tilde{s_i}x^i$ is a quotient of $f$ by $x - 1$ and $g$ has exactly one fewer sign change, equivalently one fewer positive root.
+:::
+
+This rule first appeared in Baker and Lorscheid's paper [@BL, proof of Theorem C]. In the author's previous paper, this rule is extended to the tropical real hyperfield [@G, proof of Theorem A]. In Agudelo and Lorscheid's paper, the rule is adapted to apply to both factoring out $x - 1$ and $x + 1$.
+
+In the context of this paper, the rule is obtained from the proof of Theorem lifting in the paragraphs before Claims left and right, where we interpret $i_0, i_0 + 1$ as the “middle.” For instance, the function $j(i)$ defined in the previous example is a sibling of the function $j(i)$ defined before Claim right. For the left portion, the rule we gave was $\tilde{s}_i \preccurlyeq \tilde{s}_{i - 1} - s_i$, which is certainly true if we define $\tilde{s}_i = -s_0 = -s_1 = -s_2 = \cdots = -s_{i_0}$ for all $i \le i_0$.
+
+::: {#exm-tropical-factorization}
+Let $f$ be a polynomial over the tropical hyperfield and let $a \in \T^\times$ be a root of $f$. Then, to get a quotient of $f$ by $(x + a)$, first replace $f$ by $f(ax)$. Then apply the Krasner-factorization example to factor the initial form $\In_0 f$. Then lift that factorization to a factorization of $f$ by using the staircase rules illustrated in the construction figure and described in the proof of Theorem lifting.
+
+Specifically, on the left, let $d_i = \min\{d_{i - 1}, c_i\}$ and on the right, let $d_i = c_{j(i)}$ where $j(i) = \min\{j : j > i \text{ and } c_j \text{ is minimal}\}$.
+:::
+
+This rule is also described in [@AL] without first making the substitution $f \mapsto f(ax)$. In [@BL], an entirely different approach is given to tropical polynomials via looking at polynomial functions.
