@@ -889,52 +889,64 @@ In order to construct this embedding properly, we first need to choose 4 points 
 
 As in @sec-construction, we apply @thm-lifting-theorem-convenient to the data of `\autoref{tbl-listofdivisors where the break divisors are the sum of the circled quantities. This yields three piecewise-linear function $F_1, F_2, F_3$ from the extended skeleton to $\TT \mb P^1$.
 
-$\begin{array}[t]{c|c}
-        \tau_* D_1 & D_1  \\ \hline
-        + \alpha_1 & \circled{x_1} \\
-                   & x_{2,0} - x_{2,1} \\
-        - \alpha_3 & - x_{3,1} \\
-        - \alpha_4 & - x_{4,1} \\ \hline
-        +  \beta_2 & \circled{y_{2,0}} \\
-        +  \beta_3 & y_{3,0} \\
-                   & y_{4,0} - y_{4,1} \\
-         - \beta_5 & - y_5 \\ \hline
-                   & u_{2,0} - u_{2,1} \\
-                   & u_{3,0} - u_{3,1} \\ \hline
-                   & v_{2,0} - v_{2,1} \\
-                   & v_{3,0} - v_{3,1}
-    \end{array}$ $\begin{array}[t]{c|c}
-        \tau_* D_2 & D_2  \\ \hline
-        + \alpha_1 & x_1 \\
-                   & x_{2,0} - x_{2,2} \\
-        - \alpha_3 & - x_{3,2} \\
-        - \alpha_4 & - x_{4,2} \\ \hline
-         - \beta_1 & - \circled{y_1} \\
-                   & y_{2,0} - y_{2,2} \\
-         + \beta_3 & y_{3,0} \\
-         + \beta_4 & y_{4,0} \\ \hline
-        - \gamma_1 & - \circled{u_1} \\
-        + \gamma_2 &   u_{2,0} \\
-        + \gamma_3 &   u_{3,0} \\
-        - \gamma_4 & - u_4 \\ \hline
-                   & v_{2,0} - v_{2,2} \\
-                   & v_{3,0} - v_{3,2}
-    \end{array}$ $\begin{array}[t]{c|c}
-        \tau_* D_3 & D_3  \\ \hline
-        + \alpha_1 & x_1 \\
-        + \alpha_2 & x_{2,0} \\
-        - \alpha_4 & - x_{4,3} \\
-        - \alpha_5 & -\circled{x_5} \\ \hline
-                   & y_{2,0} - y_{2,3} \\
-                   & y_{3,0} - y_{3,3} \\
-                   & y_{4,0} - y_{4,3} \\ \hline
-                   & u_{2,0} - u_{2,3} \\
-                   & u_{3,0} - u_{3,3} \\ \hline
-        - \delta_1 & - \circled{v_1}   \\
-        + \delta_2 & v_{2,0} \\
-        + \delta_3 & v_{3,0} \\
-        - \delta_4 & - v_4
-    \end{array}$ []{#tab:listofdivisors label="tab:listofdivisors"}
+::: {#tbl-listofdivisors layout-ncol=3}
+
+| $\tau_* D_1$ | $D_1$ |
+|:---|:---|
+| $+ \alpha_1$ | $\circled{x_1}$ |
+|  | $x_{2,0} - x_{2,1}$ |
+| $- \alpha_3$ | $- x_{3,1}$ |
+| $- \alpha_4$ | $- x_{4,1}$ |
+| $+ \beta_2$ | $\circled{y_{2,0}}$ |
+| $+ \beta_3$ | $y_{3,0}$ |
+|  | $y_{4,0} - y_{4,1}$ |
+| $- \beta_5$ | $- y_5$ |
+|  | $u_{2,0} - u_{2,1}$ |
+|  | $u_{3,0} - u_{3,1}$ |
+|  | $v_{2,0} - v_{2,1}$ |
+|  | $v_{3,0} - v_{3,1}$ |
+
+: $D_1$ {#tbl-listofdivisors-d1}
+
+| $\tau_* D_2$ | $D_2$ |
+|:---|:---|
+| $+ \alpha_1$ | $x_1$ |
+|  | $x_{2,0} - x_{2,2}$ |
+| $- \alpha_3$ | $- x_{3,2}$ |
+| $- \alpha_4$ | $- x_{4,2}$ |
+| $- \beta_1$ | $- \circled{y_1}$ |
+|  | $y_{2,0} - y_{2,2}$ |
+| $+ \beta_3$ | $y_{3,0}$ |
+| $+ \beta_4$ | $y_{4,0}$ |
+| $- \gamma_1$ | $- \circled{u_1}$ |
+| $+ \gamma_2$ | $u_{2,0}$ |
+| $+ \gamma_3$ | $u_{3,0}$ |
+| $- \gamma_4$ | $- u_4$ |
+|  | $v_{2,0} - v_{2,2}$ |
+|  | $v_{3,0} - v_{3,2}$ |
+
+: $D_2$ {#tbl-listofdivisors-d2}
+
+| $\tau_* D_3$ | $D_3$ |
+|:---|:---|
+| $+ \alpha_1$ | $x_1$ |
+| $+ \alpha_2$ | $x_{2,0}$ |
+| $- \alpha_4$ | $- x_{4,3}$ |
+| $- \alpha_5$ | $-\circled{x_5}$ |
+|  | $y_{2,0} - y_{2,3}$ |
+|  | $y_{3,0} - y_{3,3}$ |
+|  | $y_{4,0} - y_{4,3}$ |
+|  | $u_{2,0} - u_{2,3}$ |
+|  | $u_{3,0} - u_{3,3}$ |
+| $- \delta_1$ | $- \circled{v_1}$ |
+| $+ \delta_2$ | $v_{2,0}$ |
+| $+ \delta_3$ | $v_{3,0}$ |
+| $- \delta_4$ | $- v_4$ |
+
+: $D_3$ {#tbl-listofdivisors-d3}
+
+List of divisors
+:::
 
 Here the notation for the lifts is as follows:
 
