@@ -21,10 +21,9 @@ Consider the field $\Q_p$ of $p$-adic numbers. Elements of $\Q_p$ are expressed 
 This last property implies that $|z|_p \coloneqq p^{-v_p(z)}$ satisfies the (ultra)triangle inequality $|w + z|_p \le \max\{|w|_p, |z|_p\} \le |w|_p + |z|_p$. We call this a *non-Archimedean absolute value*.
 
 Given a curve $X \subset (\Q_p^*)^n$, we can consider the image $v_p(X(\overline{\Q_p})) \subset \Q^n$ and then take the Euclidean closure to obtain a set in $\R^n$ called its *tropicalization*, denoted
-$$\begin{equation}
- \label{eq-def-trop}
-    \Trop(X) = \overline{\{(v_p(x_1), \dots, v_p(x_n)) : (x_1,\dots,x_n) \in X(\overline{\Q_p})\}}.
-\end{equation}$$
+$$
+\Trop(X) = \overline{\{(v_p(x_1), \dots, v_p(x_n)) : (x_1,\dots,x_n) \in X(\overline{\Q_p})\}}.
+$$ {#eq-def-trop}
 
 ::: {#exm-tropical-line-algebra}
 Take the curve defined by $x + y = 1$. The properties above imply that the minimum of $v_p(x), v_p(y), v_p(-1) = 0$ occurs at least twice because if the minimum were unique then $v_p(x + y - 1) = \min\{v_p(x), v_p(y), v_p(-1)\} \neq v_p(0)$ implies $x + y - 1 \neq 0$. The set of points in $\R^2$ where the minimum of $x, y, 0$ occurs at least twice is called a *tropical line* (@fig-tropical-line).
@@ -258,10 +257,9 @@ $$\begin{align*}
 Since we have a morphism $\R \to \S$, we know that multiplicities in $\S$ bound the number of positive common roots of $f$ and $g$.
 
 If we take the resultant of $f,g$ and $l \coloneqq 1 + ux + vy$, we get a polynomial in $u, v$ whose signs are pictured in @fig-LW-resultant. Then, we set $v = 0$ to get a set of univariate polynomials in $u$:
-$$\begin{equation}
- \label{eq-bottom-row}
-        1 - u + u^2 \pm u^3 + u^4 - u^5 \pm u^6.
-\end{equation}$$
+$$
+1 - u + u^2 \pm u^3 + u^4 - u^5 \pm u^6.
+$$ {#eq-bottom-row}
 This is the bottom row from the picture. We could consider the other edges of the triangle in the picture, but the minimum occurs for the bottom row (the boundary multiplicity).
 
 Observe that for any choice of signs we make for $u^3$ and $u^6$ in @eq-bottom-row, the maximum number of times we can factor out $(1 + u)$ is bounded by $3$.

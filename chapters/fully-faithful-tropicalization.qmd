@@ -754,11 +754,10 @@ Both these statements follow from @tbl-rays that lists the endpoints of the rays
 Throughout this section, we fix a Mumford curve $X$ and a morphism $\varphi \colon X \to Y$ for a toric variety $Y$ that induces a fully faithful tropicalization.
 
 ::: {#def-local-degree-of-non-smoothness}
-Let $\Trop_{\vf}(X)$ be the corresponding tropical curve in $\R^n$ and let $x \in \Trop_\vf(X)$. We define the *local degree of non-smoothness* of $\Trop_\vf(X)$ at $x$ to be $$\begin{align}
-  \label{eq local degree of smoothness}
+Let $\Trop_{\vf}(X)$ be the corresponding tropical curve in $\R^n$ and let $x \in \Trop_\vf(X)$. We define the *local degree of non-smoothness* of $\Trop_\vf(X)$ at $x$ to be $$\begin{align*}
   n_{\vf}(x) = \deg(x) - 1 - \max \{ k \mid &\text{ tangent vectors } v_1,\dots,v_k \\
   \nonumber                                         &\text{ span a saturated lattice of rank } k\}.
-\end{align}$$
+\end{align*}$$ {#eq-local-degree-of-smoothness}
 :::
 
 ::: {.note}
@@ -780,7 +779,7 @@ n_{\varphi'}(z) =
 ![The graph of $F_D$ along the edges $e(z)_0$ and $e(z)_1$. The function $F_D$ is constant $0$ on all other edges.](../figures/fft-resolution.svg){#fig-resolution width="100%" fig-alt="A piecewise linear function that dips from r to q on e0, stays constant, rises from p on e0 to p on e1, stays constant, and then dips from q to r on e1."}
 
 ::: {.proof}
-For each vertex $z$ in $\Sigma_{\varphi}$ such that $n_{\varphi'}(z) > 0$, pick tangent vectors $e(z)_2,\dots,e(z)_{k+1}$ which span a saturated lattice as in `\eqref{eq local degree of smoothness}`{=latex}. Further, fix two other adjacent edges $e(z)_0$ and $e(z)_1$. In both $e(z)_0$ and $e(z)_1$ we choose points $p(z)_i, q(z)_i, r(z)_i\in e(v)_i$ that are close to $z$, in the sense that they are closer to $z$ then to the other vertex of $e(z)_i$. Further they should satisfy $\dist(p(z)_i, z) = \dist(q(z)_i, r(z)_i)$.
+For each vertex $z$ in $\Sigma_{\varphi}$ such that $n_{\varphi'}(z) > 0$, pick tangent vectors $e(z)_2,\dots,e(z)_{k+1}$ which span a saturated lattice as in @eq-local-degree-of-smoothness. Further, fix two other adjacent edges $e(z)_0$ and $e(z)_1$. In both $e(z)_0$ and $e(z)_1$ we choose points $p(z)_i, q(z)_i, r(z)_i\in e(v)_i$ that are close to $z$, in the sense that they are closer to $z$ then to the other vertex of $e(z)_i$. Further they should satisfy $\dist(p(z)_i, z) = \dist(q(z)_i, r(z)_i)$.
 
 We now let $$\begin{align*}
 D_z &= -p(z)_{1} - q(z)_{1} + r(z)_{1} + p(z)_{0} + q(z)_0 - r(z)_0 \text{ and } \\
@@ -791,10 +790,11 @@ P = \sum_{j=1}^g s_1^j - s_2^j - s_3^j + s_4^j
 
 Let $f$ be such that $\divisor(f) = D' + P'$. We claim that $f$ has the required properties. One checks easily that the tropicalization is again fully faithful.
 
-Let $z$ be a vertex of $\Sigma(\varphi)$ and $v_1,\dots,v_{k+1}$ be as above. Then the images of the tangent vectors at $z$ are now $$\begin{equation}
- \label{vectors new lattice}
+Let $z$ be a vertex of $\Sigma(\varphi)$ and $v_1,\dots,v_{k+1}$ be as above. Then the images of the tangent vectors at $z$ are now
+$$
 (v_1, 1) \; (v_2, 0) \dots (v_{k+1}, 0).
-\end{equation}$$ The lattice $L'$ spanned by the vectors in `\eqref{vectors new lattice}`{=latex} is of rank $k+1$. We have $\Z^{n+1} / L' \cong \Z^n / L$, using the map $$\begin{align*}
+$$ {#eq-vectors-new-lattice}
+The lattice $L'$ spanned by the vectors in @eq-vectors-new-lattice is of rank $k+1$. We have $\Z^{n+1} / L' \cong \Z^n / L$, using the map $$\begin{align*}
 \Z^{n+1} \to \Z^n; (x_1,\dots,x_n) \mapsto (x_1 - v^1 x_{n+1}, \dots , x_n - v^n x_{n+1}),
 \end{align*}$$ where $v_1 = (v^1,\dots,v^n)$. In particular, $L'$ is saturated. Since we do not add any edges at $z$, we have $n_{\varphi'}(z) = n_{\varphi}(z) -1$.
 
@@ -885,9 +885,9 @@ We also need to consider the infinite rays. For example, at $\alpha_2$ we have a
 
 ### A proper construction
 
-In order to construct this embedding properly, we first need to choose 4 points $\gamma_1,\dots,\gamma_4$ spaced equidistant between two previously marked points, let's say $\omega$ and $\alpha_1$ and another four points $\delta_1,\dots,\delta_4$ spaced equidistant between $\beta_1$ and $\beta_2$. These points provide for us break-divisors which we can feed into @thm-lifting-theorem-convenient. These points are also pictured in `\autoref{fig-genus2skeleton.
+In order to construct this embedding properly, we first need to choose 4 points $\gamma_1,\dots,\gamma_4$ spaced equidistant between two previously marked points, let's say $\omega$ and $\alpha_1$ and another four points $\delta_1,\dots,\delta_4$ spaced equidistant between $\beta_1$ and $\beta_2$. These points provide for us break-divisors which we can feed into @thm-lifting-theorem-convenient. These points are also pictured in @fig-genus2skeleton.
 
-As in @sec-construction, we apply @thm-lifting-theorem-convenient to the data of `\autoref{tbl-listofdivisors where the break divisors are the sum of the circled quantities. This yields three piecewise-linear function $F_1, F_2, F_3$ from the extended skeleton to $\TT \mb P^1$.
+As in @sec-construction, we apply @thm-lifting-theorem-convenient to the data of @tbl-listofdivisors where the break divisors are the sum of the circled quantities. This yields three piecewise-linear function $F_1, F_2, F_3$ from the extended skeleton to $\TT \mb P^1$.
 
 ::: {#tbl-listofdivisors layout-ncol=3}
 
