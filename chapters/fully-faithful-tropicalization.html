@@ -68,7 +68,7 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-62179d1a3ba0a029f698d8d2d82d59d3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f3d789683419da5eb9d23e9f47e8c9b7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1115,11 +1115,10 @@ F_1(a_e) &lt; F_1(c_e) &lt; F_1(p_e) \le F_1(p_e) + \lambda.
 <h3 data-number="3.7.1" class="anchored" data-anchor-id="a-conceptual-approach"><span class="header-section-number">3.7.1</span> A conceptual approach</h3>
 <p>Throughout this section, we fix a Mumford curve <span class="math inline">\(X\)</span> and a morphism <span class="math inline">\(\varphi \colon X \to Y\)</span> for a toric variety <span class="math inline">\(Y\)</span> that induces a fully faithful tropicalization.</p>
 <div id="def-local-degree-of-non-smoothness" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3.9</strong></span> Let <span class="math inline">\(\Trop_{\vf}(X)\)</span> be the corresponding tropical curve in <span class="math inline">\(\R^n\)</span> and let <span class="math inline">\(x \in \Trop_\vf(X)\)</span>. We define the <em>local degree of non-smoothness</em> of <span class="math inline">\(\Trop_\vf(X)\)</span> at <span class="math inline">\(x\)</span> to be <span class="math display">\[\begin{align}
-  \label{eq local degree of smoothness}
+<p><span class="theorem-title"><strong>Definition 3.9</strong></span> Let <span class="math inline">\(\Trop_{\vf}(X)\)</span> be the corresponding tropical curve in <span class="math inline">\(\R^n\)</span> and let <span class="math inline">\(x \in \Trop_\vf(X)\)</span>. We define the <em>local degree of non-smoothness</em> of <span class="math inline">\(\Trop_\vf(X)\)</span> at <span class="math inline">\(x\)</span> to be <span id="eq-local-degree-of-smoothness"><span class="math display">\[\begin{align*}
   n_{\vf}(x) = \deg(x) - 1 - \max \{ k \mid &amp;\text{ tangent vectors } v_1,\dots,v_k \\
   \nonumber                                         &amp;\text{ span a saturated lattice of rank } k\}.
-\end{align}\]</span></p>
+\end{align*} \tag{3.1}\]</span></span></p>
 </div>
 <div class="note">
 <p><em>Note.</em> Consider the tropical curve in <a href="#fig-wagner-construction" class="quarto-xref">Figure&nbsp;<span>3.6</span></a>. The circled point <span class="math inline">\(x\)</span> has degree <span class="math inline">\(4\)</span>, one can find two tangent vectors that span <span class="math inline">\(\Z^2\)</span>, but any three will still span <span class="math inline">\(\Z^2\)</span>. We conclude that <span class="math inline">\(n_\varphi(x) = 1\)</span>.</p>
@@ -1144,7 +1143,7 @@ Figure&nbsp;3.5: The graph of <span class="math inline">\(F_D\)</span> along the
 </figure>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>For each vertex <span class="math inline">\(z\)</span> in <span class="math inline">\(\Sigma_{\varphi}\)</span> such that <span class="math inline">\(n_{\varphi'}(z) &gt; 0\)</span>, pick tangent vectors <span class="math inline">\(e(z)_2,\dots,e(z)_{k+1}\)</span> which span a saturated lattice as in <span class="math inline">\(\eqref{eq local degree of smoothness}\)</span>. Further, fix two other adjacent edges <span class="math inline">\(e(z)_0\)</span> and <span class="math inline">\(e(z)_1\)</span>. In both <span class="math inline">\(e(z)_0\)</span> and <span class="math inline">\(e(z)_1\)</span> we choose points <span class="math inline">\(p(z)_i, q(z)_i, r(z)_i\in e(v)_i\)</span> that are close to <span class="math inline">\(z\)</span>, in the sense that they are closer to <span class="math inline">\(z\)</span> then to the other vertex of <span class="math inline">\(e(z)_i\)</span>. Further they should satisfy <span class="math inline">\(\dist(p(z)_i, z) = \dist(q(z)_i, r(z)_i)\)</span>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>For each vertex <span class="math inline">\(z\)</span> in <span class="math inline">\(\Sigma_{\varphi}\)</span> such that <span class="math inline">\(n_{\varphi'}(z) &gt; 0\)</span>, pick tangent vectors <span class="math inline">\(e(z)_2,\dots,e(z)_{k+1}\)</span> which span a saturated lattice as in <a href="#eq-local-degree-of-smoothness" class="quarto-xref">Equation&nbsp;<span>3.1</span></a>. Further, fix two other adjacent edges <span class="math inline">\(e(z)_0\)</span> and <span class="math inline">\(e(z)_1\)</span>. In both <span class="math inline">\(e(z)_0\)</span> and <span class="math inline">\(e(z)_1\)</span> we choose points <span class="math inline">\(p(z)_i, q(z)_i, r(z)_i\in e(v)_i\)</span> that are close to <span class="math inline">\(z\)</span>, in the sense that they are closer to <span class="math inline">\(z\)</span> then to the other vertex of <span class="math inline">\(e(z)_i\)</span>. Further they should satisfy <span class="math inline">\(\dist(p(z)_i, z) = \dist(q(z)_i, r(z)_i)\)</span>.</p>
 <p>We now let <span class="math display">\[\begin{align*}
 D_z &amp;= -p(z)_{1} - q(z)_{1} + r(z)_{1} + p(z)_{0} + q(z)_0 - r(z)_0 \text{ and } \\
 D &amp;= \sum_{z \in \Sigma, n(z) &gt; 1 } D_z.
@@ -1152,10 +1151,9 @@ D &amp;= \sum_{z \in \Sigma, n(z) &gt; 1 } D_z.
 P = \sum_{j=1}^g s_1^j - s_2^j - s_3^j + s_4^j
 \end{align*}\]</span> on <span class="math inline">\(\Gamma\)</span>. Now by the lifting theorem (<a href="#thm-lifting-theorem-convenient" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>), we find lifts of all points in the support of <span class="math inline">\(D + P\)</span> such that the divisors <span class="math inline">\(D'\)</span> and <span class="math inline">\(P'\)</span> satisfy that <span class="math inline">\(D' + P'\)</span> is principal and <span class="math inline">\(\tau_* P' = P\)</span> and <span class="math inline">\(\tau_* D' = D\)</span>.</p>
 <p>Let <span class="math inline">\(f\)</span> be such that <span class="math inline">\(\divisor(f) = D' + P'\)</span>. We claim that <span class="math inline">\(f\)</span> has the required properties. One checks easily that the tropicalization is again fully faithful.</p>
-<p>Let <span class="math inline">\(z\)</span> be a vertex of <span class="math inline">\(\Sigma(\varphi)\)</span> and <span class="math inline">\(v_1,\dots,v_{k+1}\)</span> be as above. Then the images of the tangent vectors at <span class="math inline">\(z\)</span> are now <span class="math display">\[\begin{equation}
-\label{vectors new lattice}
+<p>Let <span class="math inline">\(z\)</span> be a vertex of <span class="math inline">\(\Sigma(\varphi)\)</span> and <span class="math inline">\(v_1,\dots,v_{k+1}\)</span> be as above. Then the images of the tangent vectors at <span class="math inline">\(z\)</span> are now <span id="eq-vectors-new-lattice"><span class="math display">\[
 (v_1, 1) \; (v_2, 0) \dots (v_{k+1}, 0).
-\end{equation}\]</span> The lattice <span class="math inline">\(L'\)</span> spanned by the vectors in <span class="math inline">\(\eqref{vectors new lattice}\)</span> is of rank <span class="math inline">\(k+1\)</span>. We have <span class="math inline">\(\Z^{n+1} / L' \cong \Z^n / L\)</span>, using the map <span class="math display">\[\begin{align*}
+\tag{3.2}\]</span></span> The lattice <span class="math inline">\(L'\)</span> spanned by the vectors in <a href="#eq-vectors-new-lattice" class="quarto-xref">Equation&nbsp;<span>3.2</span></a> is of rank <span class="math inline">\(k+1\)</span>. We have <span class="math inline">\(\Z^{n+1} / L' \cong \Z^n / L\)</span>, using the map <span class="math display">\[\begin{align*}
 \Z^{n+1} \to \Z^n; (x_1,\dots,x_n) \mapsto (x_1 - v^1 x_{n+1}, \dots , x_n - v^n x_{n+1}),
 \end{align*}\]</span> where <span class="math inline">\(v_1 = (v^1,\dots,v^n)\)</span>. In particular, <span class="math inline">\(L'\)</span> is saturated. Since we do not add any edges at <span class="math inline">\(z\)</span>, we have <span class="math inline">\(n_{\varphi'}(z) = n_{\varphi}(z) -1\)</span>.</p>
 <p>If <span class="math inline">\(z\)</span> is a vertex with <span class="math inline">\(n_{\varphi}(z) = 1\)</span>, then <span class="math inline">\(\log \vert f \vert\)</span> is constant in a neighborhood of <span class="math inline">\(z\)</span> and thus <span class="math inline">\(n_{\varphi'}(z) = 1\)</span>.</p>
@@ -1247,54 +1245,238 @@ Figure&nbsp;3.8: Skeleton <span class="math inline">\(\Gamma\)</span> of <span c
 </section>
 <section id="a-proper-construction" class="level3" data-number="3.8.2">
 <h3 data-number="3.8.2" class="anchored" data-anchor-id="a-proper-construction"><span class="header-section-number">3.8.2</span> A proper construction</h3>
-<p>In order to construct this embedding properly, we first need to choose 4 points <span class="math inline">\(\gamma_1,\dots,\gamma_4\)</span> spaced equidistant between two previously marked points, let’s say <span class="math inline">\(\omega\)</span> and <span class="math inline">\(\alpha_1\)</span> and another four points <span class="math inline">\(\delta_1,\dots,\delta_4\)</span> spaced equidistant between <span class="math inline">\(\beta_1\)</span> and <span class="math inline">\(\beta_2\)</span>. These points provide for us break-divisors which we can feed into <a href="#thm-lifting-theorem-convenient" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>. These points are also pictured in `\autoref{fig-genus2skeleton.</p>
-<p>As in <a href="#sec-construction" class="quarto-xref"><span>Section 3.3</span></a>, we apply <a href="#thm-lifting-theorem-convenient" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a> to the data of `\autoref{tbl-listofdivisors where the break divisors are the sum of the circled quantities. This yields three piecewise-linear function <span class="math inline">\(F_1, F_2, F_3\)</span> from the extended skeleton to <span class="math inline">\(\TT \mb P^1\)</span>.</p>
-<p><span class="math inline">\(\begin{array}[t]{c|c}
-        \tau_* D_1 &amp; D_1  \\ \hline
-        + \alpha_1 &amp; \circled{x_1} \\
-                   &amp; x_{2,0} - x_{2,1} \\
-        - \alpha_3 &amp; - x_{3,1} \\
-        - \alpha_4 &amp; - x_{4,1} \\ \hline
-        +  \beta_2 &amp; \circled{y_{2,0}} \\
-        +  \beta_3 &amp; y_{3,0} \\
-                   &amp; y_{4,0} - y_{4,1} \\
-         - \beta_5 &amp; - y_5 \\ \hline
-                   &amp; u_{2,0} - u_{2,1} \\
-                   &amp; u_{3,0} - u_{3,1} \\ \hline
-                   &amp; v_{2,0} - v_{2,1} \\
-                   &amp; v_{3,0} - v_{3,1}
-    \end{array}\)</span> <span class="math inline">\(\begin{array}[t]{c|c}
-        \tau_* D_2 &amp; D_2  \\ \hline
-        + \alpha_1 &amp; x_1 \\
-                   &amp; x_{2,0} - x_{2,2} \\
-        - \alpha_3 &amp; - x_{3,2} \\
-        - \alpha_4 &amp; - x_{4,2} \\ \hline
-         - \beta_1 &amp; - \circled{y_1} \\
-                   &amp; y_{2,0} - y_{2,2} \\
-         + \beta_3 &amp; y_{3,0} \\
-         + \beta_4 &amp; y_{4,0} \\ \hline
-        - \gamma_1 &amp; - \circled{u_1} \\
-        + \gamma_2 &amp;   u_{2,0} \\
-        + \gamma_3 &amp;   u_{3,0} \\
-        - \gamma_4 &amp; - u_4 \\ \hline
-                   &amp; v_{2,0} - v_{2,2} \\
-                   &amp; v_{3,0} - v_{3,2}
-    \end{array}\)</span> <span class="math inline">\(\begin{array}[t]{c|c}
-        \tau_* D_3 &amp; D_3  \\ \hline
-        + \alpha_1 &amp; x_1 \\
-        + \alpha_2 &amp; x_{2,0} \\
-        - \alpha_4 &amp; - x_{4,3} \\
-        - \alpha_5 &amp; -\circled{x_5} \\ \hline
-                   &amp; y_{2,0} - y_{2,3} \\
-                   &amp; y_{3,0} - y_{3,3} \\
-                   &amp; y_{4,0} - y_{4,3} \\ \hline
-                   &amp; u_{2,0} - u_{2,3} \\
-                   &amp; u_{3,0} - u_{3,3} \\ \hline
-        - \delta_1 &amp; - \circled{v_1}   \\
-        + \delta_2 &amp; v_{2,0} \\
-        + \delta_3 &amp; v_{3,0} \\
-        - \delta_4 &amp; - v_4
-    \end{array}\)</span> <span id="tab:listofdivisors" data-label="tab:listofdivisors"></span></p>
+<p>In order to construct this embedding properly, we first need to choose 4 points <span class="math inline">\(\gamma_1,\dots,\gamma_4\)</span> spaced equidistant between two previously marked points, let’s say <span class="math inline">\(\omega\)</span> and <span class="math inline">\(\alpha_1\)</span> and another four points <span class="math inline">\(\delta_1,\dots,\delta_4\)</span> spaced equidistant between <span class="math inline">\(\beta_1\)</span> and <span class="math inline">\(\beta_2\)</span>. These points provide for us break-divisors which we can feed into <a href="#thm-lifting-theorem-convenient" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>. These points are also pictured in <a href="#fig-genus2skeleton" class="quarto-xref">Figure&nbsp;<span>3.8</span></a>.</p>
+<p>As in <a href="#sec-construction" class="quarto-xref"><span>Section 3.3</span></a>, we apply <a href="#thm-lifting-theorem-convenient" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a> to the data of <a href="#tbl-listofdivisors" class="quarto-xref">Table&nbsp;<span>3.2</span></a> where the break divisors are the sum of the circled quantities. This yields three piecewise-linear function <span class="math inline">\(F_1, F_2, F_3\)</span> from the extended skeleton to <span class="math inline">\(\TT \mb P^1\)</span>.</p>
+<div id="tbl-listofdivisors" class="quarto-layout-panel anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<div aria-describedby="tbl-listofdivisors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="tbl-listofdivisors" style="flex-basis: 33.3%;justify-content: center;">
+<div id="tbl-listofdivisors-d1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-tbl figure">
+<div aria-describedby="tbl-listofdivisors-d1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(\tau_* D_1\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(D_1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(+ \alpha_1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\circled{x_1}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(x_{2,0} - x_{2,1}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(- \alpha_3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(- x_{3,1}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(- \alpha_4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(- x_{4,1}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(+ \beta_2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\circled{y_{2,0}}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(+ \beta_3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(y_{3,0}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(y_{4,0} - y_{4,1}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(- \beta_5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(- y_5\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(u_{2,0} - u_{2,1}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(u_{3,0} - u_{3,1}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(v_{2,0} - v_{2,1}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(v_{3,0} - v_{3,1}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-tbl" id="tbl-listofdivisors-d1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) <span class="math inline">\(D_1\)</span>
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="tbl-listofdivisors" style="flex-basis: 33.3%;justify-content: center;">
+<div id="tbl-listofdivisors-d2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-tbl figure">
+<div aria-describedby="tbl-listofdivisors-d2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(\tau_* D_2\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(D_2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(+ \alpha_1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(x_1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(x_{2,0} - x_{2,2}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(- \alpha_3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(- x_{3,2}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(- \alpha_4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(- x_{4,2}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(- \beta_1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(- \circled{y_1}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(y_{2,0} - y_{2,2}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(+ \beta_3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(y_{3,0}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(+ \beta_4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(y_{4,0}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(- \gamma_1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(- \circled{u_1}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(+ \gamma_2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(u_{2,0}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(+ \gamma_3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(u_{3,0}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(- \gamma_4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(- u_4\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(v_{2,0} - v_{2,2}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(v_{3,0} - v_{3,2}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-tbl" id="tbl-listofdivisors-d2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) <span class="math inline">\(D_2\)</span>
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="tbl-listofdivisors" style="flex-basis: 33.3%;justify-content: center;">
+<div id="tbl-listofdivisors-d3" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-tbl figure">
+<div aria-describedby="tbl-listofdivisors-d3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(\tau_* D_3\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(D_3\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(+ \alpha_1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(x_1\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(+ \alpha_2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(x_{2,0}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(- \alpha_4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(- x_{4,3}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(- \alpha_5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-\circled{x_5}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(y_{2,0} - y_{2,3}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(y_{3,0} - y_{3,3}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(y_{4,0} - y_{4,3}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(u_{2,0} - u_{2,3}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(u_{3,0} - u_{3,3}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(- \delta_1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(- \circled{v_1}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(+ \delta_2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(v_{2,0}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(+ \delta_3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(v_{3,0}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(- \delta_4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(- v_4\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-tbl" id="tbl-listofdivisors-d3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(c) <span class="math inline">\(D_3\)</span>
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-tbl" id="tbl-listofdivisors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3.2: List of divisors
+</figcaption>
+</figure>
+</div>
 <p>Here the notation for the lifts is as follows:</p>
 <ul>
 <li><p><span class="math inline">\(x\)</span>’s correspond to <span class="math inline">\(\alpha\)</span>’s, <span class="math inline">\(y\)</span>’s to <span class="math inline">\(\beta\)</span>’s, <span class="math inline">\(u\)</span>’s to <span class="math inline">\(\gamma\)</span>’s and <span class="math inline">\(v\)</span>’s to <span class="math inline">\(\delta\)</span>’s</p></li>
@@ -1314,7 +1496,7 @@ Figure&nbsp;3.9: <span class="math inline">\(\alpha_2\)</span> and its lifts (da
 </figure>
 </div>
 <div id="prp-can-find-lifts" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 3.7</strong></span> The data in <span class="quarto-unresolved-ref">?tbl-listofdivisors</span> allows us, via <a href="#thm-lifting-theorem-convenient" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>, to find rational functions <span class="math inline">\(f_1,f_2,f_3\)</span> on <span class="math inline">\(\Xan\)</span> whose divisors are <span class="math inline">\(D_1, D_2,D_3\)</span> and such that <span class="math inline">\(\divisor(\log |f_i|) = \tau_* D_i\)</span> for all <span class="math inline">\(i\)</span>. As before, we let <span class="math inline">\(F = (F_1,F_2,F_3)\)</span>.</p>
+<p><span class="theorem-title"><strong>Proposition 3.7</strong></span> The data in <a href="#tbl-listofdivisors" class="quarto-xref">Table&nbsp;<span>3.2</span></a> allows us, via <a href="#thm-lifting-theorem-convenient" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>, to find rational functions <span class="math inline">\(f_1,f_2,f_3\)</span> on <span class="math inline">\(\Xan\)</span> whose divisors are <span class="math inline">\(D_1, D_2,D_3\)</span> and such that <span class="math inline">\(\divisor(\log |f_i|) = \tau_* D_i\)</span> for all <span class="math inline">\(i\)</span>. As before, we let <span class="math inline">\(F = (F_1,F_2,F_3)\)</span>.</p>
 <p>For convenience, we will assume that <span class="math inline">\(F(v) = (0,0,0)\)</span>.</p>
 </div>
 </section>
@@ -1360,7 +1542,7 @@ Figure&nbsp;3.11: Position of the new rays added from the rough draft.
 </figcaption>
 </figure>
 </div>
-<p>Now let us look at the construction in <span class="quarto-unresolved-ref">?tbl-listofdivisors</span> which has some extra bits added to it, pictured in <a href="#fig-genus2all" class="quarto-xref">Figure&nbsp;<span>3.11</span></a>. The bumps at <span class="math inline">\(\delta_1,\dots,\delta_4\)</span> and <span class="math inline">\(\gamma_1,\dots,\gamma_4\)</span> are small enough that they should not impact injectivity. But we can also make the bumps arbitrarily small if we are concerned by decreasing the distances between <span class="math inline">\(\delta_1\)</span> and <span class="math inline">\(\delta_2\)</span> and between <span class="math inline">\(\gamma_1\)</span> and <span class="math inline">\(\gamma_2\)</span>.</p>
+<p>Now let us look at the construction in <a href="#tbl-listofdivisors" class="quarto-xref">Table&nbsp;<span>3.2</span></a> which has some extra bits added to it, pictured in <a href="#fig-genus2all" class="quarto-xref">Figure&nbsp;<span>3.11</span></a>. The bumps at <span class="math inline">\(\delta_1,\dots,\delta_4\)</span> and <span class="math inline">\(\gamma_1,\dots,\gamma_4\)</span> are small enough that they should not impact injectivity. But we can also make the bumps arbitrarily small if we are concerned by decreasing the distances between <span class="math inline">\(\delta_1\)</span> and <span class="math inline">\(\delta_2\)</span> and between <span class="math inline">\(\gamma_1\)</span> and <span class="math inline">\(\gamma_2\)</span>.</p>
 <div id="fig-genus2xrays" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The -x and -y view of the construction showing the origin points of the gamma_2 and gamma_3 rays.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-genus2xrays-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1390,7 +1572,7 @@ Figure&nbsp;3.12: Where the rays in <span class="math inline">\(-x\)</span> and 
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Since the map is injective, and along each edge the gcd of the slopes of the functions <span class="math inline">\(F_1, F_2, F_3\)</span> is <span class="math inline">\(1\)</span> (by construction), thus the weight of every edge is <span class="math inline">\(1\)</span>. Therefore, the map is fully-faithful.</p>
-<p>For smoothness (which is also by construction), we simply have to check all the vertices. For example, at <span class="math inline">\(\alpha_1\)</span> the outgoing directions are, according to <span class="quarto-unresolved-ref">?tbl-listofdivisors</span>, <span class="math display">\[\begin{align*}
+<p>For smoothness (which is also by construction), we simply have to check all the vertices. For example, at <span class="math inline">\(\alpha_1\)</span> the outgoing directions are, according to <a href="#tbl-listofdivisors" class="quarto-xref">Table&nbsp;<span>3.2</span></a>, <span class="math display">\[\begin{align*}
 (1,1,1) \text{ along the ray towards infinity}, \\
 (0,0,-1) \text{ along the ray towards } v, \\
 (-1,-1,0) \text{ along the ray towards } \alpha_2.
