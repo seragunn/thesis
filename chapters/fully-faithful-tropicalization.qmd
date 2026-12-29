@@ -551,9 +551,9 @@ $$\begin{align*}
 
 For each of the points $a_e, b_e, c_e, d_e, p_e, q_e$ as well as each vertex of $G$, we have an infinite ray in $\Sigma$. For example the ray from $a_e$ to $a_e'$. Let us refer to each of these rays as $p$-rays, $c$-rays, $a$-rays, etc.
 
-In this section, we prove that image of the $a, b, c, d, p$, and $q$ rays do not intersect each other in $\R^3$, or the image of the finite skeleton, $\Gamma$. The intersections of these rays at the boundary strata of $\mb{TP}^3$ and $(\mb{TP}^1)^3$ is recorded in @tab-rays.
+In this section, we prove that image of the $a, b, c, d, p$, and $q$ rays do not intersect each other in $\R^3$, or the image of the finite skeleton, $\Gamma$. The intersections of these rays at the boundary strata of $\mb{TP}^3$ and $(\mb{TP}^1)^3$ is recorded in @tbl-rays.
 
-The direction of each of these rays in the image $F(\Sigma)$ is given by looking at the sum of the incoming slopes at the point in $F$. For reference, these directions are also recorded in @tab-rays.
+The direction of each of these rays in the image $F(\Sigma)$ is given by looking at the sum of the incoming slopes at the point in $F$. For reference, these directions are also recorded in @tbl-rays.
 
 ::: {#lem-image-of-c-or-d-ray}
 The image of $[c_e,c_e')$ or $[d_e,d_e')$ under $F$ intersects the image of $\Gamma$ only at $c_e$ or $d_e$ respectively.
@@ -749,7 +749,7 @@ Let $\varphi \colon X \to (\Proj^1)^3; \; \; x \mapsto (f_1(x), f_2(x), f_3(x))$
 :::
 
 ::: {.proof}
-Both these statements follow from @tab-rays that lists the endpoints of the rays in the respective compactifications together with the requirements of @sec-distinctness that force the endpoints to be distinct.
+Both these statements follow from @tbl-rays that lists the endpoints of the rays in the respective compactifications together with the requirements of @sec-distinctness that force the endpoints to be distinct.
 :::
 
 ## Resolution of singularities {#sec-res-of-singularities}
@@ -892,7 +892,7 @@ We also need to consider the infinite rays. For example, at $\alpha_2$ we have a
 
 In order to construct this embedding properly, we first need to choose 4 points $\gamma_1,\dots,\gamma_4$ spaced equidistant between two previously marked points, let's say $\omega$ and $\alpha_1$ and another four points $\delta_1,\dots,\delta_4$ spaced equidistant between $\beta_1$ and $\beta_2$. These points provide for us break-divisors which we can feed into @thm-lifting-theorem-convenient. These points are also pictured in `\autoref{fig-genus2skeleton.
 
-As in @sec-construction, we apply @thm-lifting-theorem-convenient to the data of `\autoref{tab-listofdivisors where the break divisors are the sum of the circled quantities. This yields three piecewise-linear function $F_1, F_2, F_3$ from the extended skeleton to $\TT \mb P^1$.
+As in @sec-construction, we apply @thm-lifting-theorem-convenient to the data of `\autoref{tbl-listofdivisors where the break divisors are the sum of the circled quantities. This yields three piecewise-linear function $F_1, F_2, F_3$ from the extended skeleton to $\TT \mb P^1$.
 
 $\begin{array}[t]{c|c}
         \tau_* D_1 & D_1  \\ \hline
@@ -956,7 +956,7 @@ Having done this, we need to ensure smoothness, and this requires us to choose t
 ![$\alpha_2$ and its lifts (dashed lines are infinite).](../figures/fft-genus2commonedge.svg){#fig-genus2commonedge width="50%" fig-alt="The lifts of alpha_2 share a common initial segment."}
 
 ::: {#prp-can-find-lifts}
-The data in @tab-listofdivisors allows us, via @thm-lifting-theorem-convenient, to find rational functions $f_1,f_2,f_3$ on $\Xan$ whose divisors are $D_1, D_2,D_3$ and such that $\divisor(\log |f_i|) = \tau_* D_i$ for all $i$. As before, we let $F = (F_1,F_2,F_3)$.
+The data in @tbl-listofdivisors allows us, via @thm-lifting-theorem-convenient, to find rational functions $f_1,f_2,f_3$ on $\Xan$ whose divisors are $D_1, D_2,D_3$ and such that $\divisor(\log |f_i|) = \tau_* D_i$ for all $i$. As before, we let $F = (F_1,F_2,F_3)$.
 
 For convenience, we will assume that $F(v) = (0,0,0)$.
 :::
@@ -1005,7 +1005,7 @@ Finally, there is no intersection between infinite rays in any direction as we c
 Position of the new rays added from the rough draft.
 :::
 
-Now let us look at the construction in @tab-listofdivisors which has some extra bits added to it, pictured in @fig-genus2all. The bumps at $\delta_1,\dots,\delta_4$ and $\gamma_1,\dots,\gamma_4$ are small enough that they should not impact injectivity. But we can also make the bumps arbitrarily small if we are concerned by decreasing the distances between $\delta_1$ and $\delta_2$ and between $\gamma_1$ and $\gamma_2$.
+Now let us look at the construction in @tbl-listofdivisors which has some extra bits added to it, pictured in @fig-genus2all. The bumps at $\delta_1,\dots,\delta_4$ and $\gamma_1,\dots,\gamma_4$ are small enough that they should not impact injectivity. But we can also make the bumps arbitrarily small if we are concerned by decreasing the distances between $\delta_1$ and $\delta_2$ and between $\gamma_1$ and $\gamma_2$.
 
 ![Where the rays in $-x$ and $-y$ direction originate at $\gamma_2,\gamma_3$. Projection onto the $x = 0$ and $y = 0$ planes.](../figures/fft-genus2xrays.svg){#fig-genus2xrays width="100%" fig-alt="The -x and -y view of the construction showing the origin points of the gamma_2 and gamma_3 rays."}
 
@@ -1040,11 +1040,13 @@ If we choose the lengths $\ell(\delta_2), \ell(\delta_3), \ell(\gamma_2), \ell(\
 ::: {.proof}
 Since the map is injective, and along each edge the gcd of the slopes of the functions $F_1, F_2, F_3$ is $1$ (by construction), thus the weight of every edge is $1$. Therefore, the map is fully-faithful.
 
-For smoothness (which is also by construction), we simply have to check all the vertices. For example, at $\alpha_1$ the outgoing directions are, according to Table `\ref{tab:listofdivisors}`{=latex}, $$\begin{align*}
+For smoothness (which is also by construction), we simply have to check all the vertices. For example, at $\alpha_1$ the outgoing directions are, according to @tbl-listofdivisors,
+$$\begin{align*}
 (1,1,1) \text{ along the ray towards infinity}, \\
 (0,0,-1) \text{ along the ray towards } v, \\
 (-1,-1,0) \text{ along the ray towards } \alpha_2.
-\end{align*}$$ The lattice spanned by these three rays is $\{ (x,y, z) \in \Z^3 \mid x-y = 0 \}$. This is clearly of rank $2$ and saturated.
+\end{align*}$$
+The lattice spanned by these three rays is $\{ (x,y, z) \in \Z^3 \mid x-y = 0 \}$. This is clearly of rank $2$ and saturated.
 
 At $v$, the rays are $$\begin{align*}
 (0,0,1) \text{ along the ray towards } \gamma_1, \\
