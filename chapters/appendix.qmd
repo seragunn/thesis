@@ -3,7 +3,7 @@ author: Sera Gunn
 bibliography: ../references.bib
 ---
 
-# Factorization Rules
+# Factorization Rules {#sec-factorization}
 
 Within Baker and Lorscheid's paper [@BL], the author's previous paper [@G], and a paper of Agudelo and Lorscheid [@AL] are descriptions of various division algorithms. Agudelo and Lorscheid spell out these algorithms explicitly, while in the other two papers the algorithms are hidden inside the proofs. In this section, we describe these algorithms and explain where and how they appear in each of the aforementioned papers.
 
