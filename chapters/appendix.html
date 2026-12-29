@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Sera Gunn">
+
+<title>4&nbsp; Factorization Rules – Divisors and multiplicities under tropical and signed shadows</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/fully-faithful-tropicalization.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a53ebbc01a46f4bb1b396c6871cc4861.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+window.MathJax = {
+  loader: { load: ['[tex]/mathtools'] },
+  tex: {
+    packages: { '[+]': ['mathtools'] },
+    tags: 'ams',
+    macros: {
+      vf: '\\varphi',
+      abs: ['\\left\\lvert #1 \\right\\rvert', 1],
+      A: '\\mathbf{A}',
+      B: '\\mathbf{B}',
+      C: '\\mathbf{C}',
+      F: '\\mathbf{F}',
+      G: '\\mathbf{G}',
+      K: '\\mathbf{K}',
+      N: '\\mathbf{N}',
+      P: '\\mathbf{P}',
+      Q: '\\mathbf{Q}',
+      R: '\\mathbf{R}',
+      S: '\\mathbf{S}',
+      T: '\\mathbf{T}',
+      Z: '\\mathbf{Z}',
+      X: '\\mathfrak{X}'
+    },
+  },
+};
+</script>
+<script>
+window.MathJax = window.MathJax || {};
+window.MathJax.tex = window.MathJax.tex || {};
+window.MathJax.tex.macros = {
+      ...window.MathJax.tex.macros,
+      idyll: '\\mathrm{idyll}',
+      oblpr: '\\mathrm{oblpr}',
+      kalg: '{k^{\\rm alg}}',
+      OC: '\\mathcal{O}_{C}',
+      OGR: '\\mathcal{O}_{\\G[[t^\\R]]}',
+      OKR: '\\mathcal{O}_{k[[t^\\R]]}',
+      ORR: '\\mathcal{O}_{\\R[[t^\\R]]}',
+      OTH: '\\mathcal{O}_{\\T(H)}',
+      OTR: '\\mathcal{O}_{\\TR}',
+      TR: '{\\mathbf{T}\\!\\!\\mathbf{R}}',
+      TP: '{\\mathbf{T}\\!\\!\\mathbf{P}}',
+      TC: '{\\mathbf{T}\\!\\mathbf{C}}',
+      PS: ['\\{\\!\\{ #1 \\}\\!\\}', 1],
+      LS: ['(\\!( #1 )\\!)', 1],
+      leadcoef: ['\\left. #1 \\right|_{t = 0}', 1],
+      lex: '\\le_{\\rm lex}',
+      claimqed: '\\quad\\diamondsuit',
+      eq: '\\operatorname{eq}',
+      ev: '\\operatorname{ev}',
+      Ext: '\\operatorname{Ext}',
+      fr: '\\operatorname{Frac}',
+      im: '\\operatorname{im}',
+      In: '\\operatorname{in}',
+      lc: '\\operatorname{lc}',
+      LCH: '\\operatorname{LCH}',
+      len: '\\operatorname{length}',
+      mult: '\\operatorname{mult}',
+      newt: '\\operatorname{Newt}',
+      sign: '{\\mathrm{sign}}',
+      slope: '\\operatorname{slope}',
+      supp: '\\operatorname{supp}',
+      conv: '\\operatorname*{conv}',
+      bigboxplus: ['\\operatorname*{\\mmlToken{mo}[movablelimits="true",class="mjx-bigboxplus"]{⊞}}', 0]
+};
+</script>
+<script>
+window.MathJax = window.MathJax || {};
+window.MathJax.tex = window.MathJax.tex || {};
+window.MathJax.tex.macros = {
+  ...window.MathJax.tex.macros,
+  mb: '\\mathbf',
+  ms: '\\mathscr',
+  wt: '\\widetilde',
+  Xan: 'X^{\\rm an}',
+  Proj: '\\mathbf{P}',
+  circled: ['\\enclose{circle}{#1}', 1],
+  lcm: '\\operatorname{lcm}',
+  divisor: '\\operatorname{div}',
+  Div: '\\operatorname{Div}',
+  Prin: '\\operatorname{Prin}',
+  dist: '\\operatorname{d}',
+  Spec: '\\operatorname{Spec}',
+  Trop: '\\operatorname{Trop}',
+  trop: '\\operatorname{trop}',
+  an: '\\operatorname{an}',
+  Log: '\\operatorname{Log}',
+  TT: '\\operatorname{\\mathbf{T}}'
+};
+</script>
+<script>
+window.MathJax = window.MathJax || {};
+window.MathJax.tex = window.MathJax.tex || {};
+window.MathJax.tex.macros = {
+  ...window.MathJax.tex.macros,
+  PF: '{\\mathrm{PF}}',
+  ST: '\\mathbf{ST}',
+  tD: '\\tilde{\\Delta}',
+  initial: '\\mathrm{in}',
+  cF: '\\mathcal{F}',
+  cL: '\\mathcal{L}',
+  tcF: '\\widetilde{\\mathcal{F}}',
+  tcL: '\\widetilde{\\mathcal{L}}',
+  andreas: ['{\\color{blue}[Andreas: #1]}', 1],
+  sera: ['{\\color{red}[Sera #1]}', 1],
+  sgn: '{\\mathrm{sgn}}',
+  cone: '\\operatorname{cone}',
+  bmult: '\\operatorname{\\partial-mult}',
+  gmult: '\\operatorname{gmult}',
+  pmult: '\\operatorname{\\epsilon-mult}',
+  sN: '{\\epsilon\\text{-}N}',
+  res: '\\operatorname{res}',
+  result: ['R_{#1}', 1],
+  val: '\\operatorname{val}',
+  angular: '{\\mathrm{ac}}',
+  vangular: '{\\nu_\\mathrm{ac}}',
+  vsign: '{\\nu_\\sgn}',
+  Newt: '{\\mathrm{Newt}}',
+  mc: ['\\mathcal{#1}', 1]
+};
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <a class="flex-grow-1 no-decor" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+          <h1 class="quarto-secondary-nav-title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Factorization Rules</span></h1>
+        </a>     
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Divisors and multiplicities under tropical and signed shadows</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Preface</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Divisors on Metric Graphs</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/fully-faithful-tropicalization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Construction of fully faithful tropicalizations for curves in ambient dimension 3</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Multiplicities over Hyperfields</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/appendix.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Factorization Rules</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title d-none d-lg-block"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Factorization Rules</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Sera Gunn </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Within Baker and Lorscheid’s paper <span class="citation" data-cites="BL">(<a href="#ref-BL" role="doc-biblioref">Baker and Lorscheid 2021</a>)</span>, the author’s previous paper <span class="citation" data-cites="G">(<a href="#ref-G" role="doc-biblioref">Gunn 2022</a>)</span>, and a paper of Agudelo and Lorscheid <span class="citation" data-cites="AL">(<a href="#ref-AL" role="doc-biblioref">Agudelo and Lorscheid 2021</a>)</span> are descriptions of various division algorithms. Agudelo and Lorscheid spell out these algorithms explicitly, while in the other two papers the algorithms are hidden inside the proofs. In this section, we describe these algorithms and explain where and how they appear in each of the aforementioned papers.</p>
+<div id="exm-krasner-factorization" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4.1</strong></span> Over the Krasner hyperfield, with <span class="math inline">\(m &lt; n\)</span>, we have the following factorization: <span class="math display">\[
+x^m + \text{any intermediate terms} + x^n \preccurlyeq (x + 1)(x^m + x^{m + 1} + x^{m + 2} + \dots + x^{n - 1}).
+\]</span></p>
+<p>Moreover, this factorization is optimal (the multiplicity of the quotient is exactly <span class="math inline">\(1\)</span> less). Therefore <span class="math inline">\(\mult^\K_1 f = n - m\)</span> for any polynomial with highest term <span class="math inline">\(x^n\)</span> and lowest term <span class="math inline">\(x^m\)</span>.</p>
+</div>
+<p>The existence of this rule was alluded to in <span class="citation" data-cites="BL">(<a href="#ref-BL" role="doc-biblioref">Baker and Lorscheid 2021</a>)</span> but not spelled out. This rule is easy to verify; verification is left to the reader.</p>
+<div id="exm-negative-root-factorization" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4.2</strong></span> Let <span class="math inline">\(f = \sum s_ix^i\)</span> be a polynomial over the sign hyperfield with no intermediate zeroes between the lowest and highest term. Let <span class="math inline">\(i_0\)</span> be the smallest index for which <span class="math inline">\(s_i = s_{i+1}\)</span>. Define a new sequence of signs by “squishing together” <span class="math inline">\(s_{i_0}\)</span> and <span class="math inline">\(s_{i_0 + 1}\)</span>, so <span class="math display">\[
+\tilde{s_i} = \begin{cases}
+    s_i &amp;\text{if } i \le i_0, \\
+    s_{i + 1} &amp;\text{if } i &gt; i_0.
+\end{cases}
+\]</span> Then <span class="math inline">\(g = \sum \tilde{s_i}x^i\)</span> is a quotient of <span class="math inline">\(f\)</span> by <span class="math inline">\((x + 1)\)</span> and <span class="math inline">\(\mult^\S_{-1} g\)</span> is exactly one less than <span class="math inline">\(\mult^\S_{-1} f\)</span>.</p>
+<p>For instance, <span class="math display">\[
+1 - x + x^2 - x^3 - x^4 - x^5 + x^6 \preccurlyeq (1 + x)(1 - x + x^2 - x^3 - x^4 + x^5).
+\]</span></p>
+</div>
+<div id="exm-positive-root-factorization" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4.3</strong></span> If we apply the previous rule to factoring out <span class="math inline">\((x - 1)\)</span> by making the substitution <span class="math inline">\(x \mapsto -x\)</span> before and after, we get this rule: <span class="math display">\[
+\tilde{s_i} = \begin{cases}
+    -s_i &amp;\text{if } i \le i_0, \\
+    s_{i + 1} &amp;\text{if } i &gt; i_0
+\end{cases}
+\]</span> where <span class="math inline">\(i_0\)</span> is now the smallest index where <span class="math inline">\(s_i \neq s_{i + 1}\)</span>.</p>
+<p>From the previous example, if we substitute <span class="math inline">\(x \mapsto -x\)</span>, the odd coefficients flip. Then, after “squishing” the parity changes so we get a different sign before and after the squish.</p>
+<p>For example, <span class="math display">\[
+1 + x + x^2 - x^3 + x^4 - x^5 \preccurlyeq (-1 + x)(-1 - x - x^2 + x^3 - x^4).
+\]</span></p>
+</div>
+<p>The negative-root and positive-root examples follow from a more general description which we will see next.</p>
+<div id="exm-sign-factorization" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4.4</strong></span> Let <span class="math inline">\(f = \sum s_ix^i\)</span> be a polynomial over the sign hyperfield, which for simplicity we assume has a nonzero constant term (otherwise factor out a monomial). Then, as in the positive-root example, let <span class="math inline">\(i_0\)</span> be the smallest index <span class="math inline">\(i\)</span> such that <span class="math inline">\(s_i \neq s_{i_0}\)</span>.</p>
+<p>Then, from left to right, define <span class="math display">\[
+\tilde{s}_i = -s_i = -s_0 \text{ for } i \le i_0
+\]</span> and for <span class="math inline">\(i &gt; i_0\)</span>, let <span class="math inline">\(\tilde{s}_i = s_{j(i)}\)</span> where <span class="math inline">\(j(i) = \min\{j : j &gt; i \text{ and } s_j \neq 0\}\)</span> (that is, the next nonzero coefficient after <span class="math inline">\(s_i\)</span>). Then <span class="math inline">\(g = \sum \tilde{s_i}x^i\)</span> is a quotient of <span class="math inline">\(f\)</span> by <span class="math inline">\(x - 1\)</span> and <span class="math inline">\(g\)</span> has exactly one fewer sign change, equivalently one fewer positive root.</p>
+</div>
+<p>This rule first appeared in Baker and Lorscheid’s paper <span class="citation" data-cites="BL">(<a href="#ref-BL" role="doc-biblioref">Baker and Lorscheid 2021</a>, proof of Theorem C)</span>. In the author’s previous paper, this rule is extended to the tropical real hyperfield <span class="citation" data-cites="G">(<a href="#ref-G" role="doc-biblioref">Gunn 2022</a>, proof of Theorem A)</span>. In Agudelo and Lorscheid’s paper, the rule is adapted to apply to both factoring out <span class="math inline">\(x - 1\)</span> and <span class="math inline">\(x + 1\)</span>.</p>
+<p>In the context of this paper, the rule is obtained from the proof of Theorem lifting in the paragraphs before Claims left and right, where we interpret <span class="math inline">\(i_0, i_0 + 1\)</span> as the “middle.” For instance, the function <span class="math inline">\(j(i)\)</span> defined in the previous example is a sibling of the function <span class="math inline">\(j(i)\)</span> defined before Claim right. For the left portion, the rule we gave was <span class="math inline">\(\tilde{s}_i \preccurlyeq \tilde{s}_{i - 1} - s_i\)</span>, which is certainly true if we define <span class="math inline">\(\tilde{s}_i = -s_0 = -s_1 = -s_2 = \cdots = -s_{i_0}\)</span> for all <span class="math inline">\(i \le i_0\)</span>.</p>
+<div id="exm-tropical-factorization" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4.5</strong></span> Let <span class="math inline">\(f\)</span> be a polynomial over the tropical hyperfield and let <span class="math inline">\(a \in \T^\times\)</span> be a root of <span class="math inline">\(f\)</span>. Then, to get a quotient of <span class="math inline">\(f\)</span> by <span class="math inline">\((x + a)\)</span>, first replace <span class="math inline">\(f\)</span> by <span class="math inline">\(f(ax)\)</span>. Then apply the Krasner-factorization example to factor the initial form <span class="math inline">\(\In_0 f\)</span>. Then lift that factorization to a factorization of <span class="math inline">\(f\)</span> by using the staircase rules illustrated in the construction figure and described in the proof of Theorem lifting.</p>
+<p>Specifically, on the left, let <span class="math inline">\(d_i = \min\{d_{i - 1}, c_i\}\)</span> and on the right, let <span class="math inline">\(d_i = c_{j(i)}\)</span> where <span class="math inline">\(j(i) = \min\{j : j &gt; i \text{ and } c_j \text{ is minimal}\}\)</span>.</p>
+</div>
+<p>This rule is also described in <span class="citation" data-cites="AL">(<a href="#ref-AL" role="doc-biblioref">Agudelo and Lorscheid 2021</a>)</span> without first making the substitution <span class="math inline">\(f \mapsto f(ax)\)</span>. In <span class="citation" data-cites="BL">(<a href="#ref-BL" role="doc-biblioref">Baker and Lorscheid 2021</a>)</span>, an entirely different approach is given to tropical polynomials via looking at polynomial functions.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-AL" class="csl-entry" role="listitem">
+Agudelo, Alexander, and Oliver Lorscheid. 2021. <span>“Factorizations of Tropical and Sign Polynomials.”</span> <em>Indag. Math. (N.S.)</em> 32 (4): 797–812. <a href="https://doi.org/10.1016/j.indag.2021.04.005">https://doi.org/10.1016/j.indag.2021.04.005</a>.
+</div>
+<div id="ref-BL" class="csl-entry" role="listitem">
+Baker, Matthew, and Oliver Lorscheid. 2021. <span>“Descartes’ Rule of Signs, Newton Polygons, and Polynomials over Hyperfields.”</span> <em>Journal of Algebra</em> 569: 416–41. https://doi.org/<a href="https://doi.org/10.1016/j.jalgebra.2020.10.024">https://doi.org/10.1016/j.jalgebra.2020.10.024</a>.
+</div>
+<div id="ref-G" class="csl-entry" role="listitem">
+Gunn, Sera. 2022. <em>A Newton Polygon Rule for Formally-Real Valued Fields and Multiplicities over the Signed Tropical Hyperfield</em>. <a href="https://arxiv.org/abs/1911.12274">https://arxiv.org/abs/1911.12274</a>.
+</div>
+</div>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/fully-faithful-tropicalization.html" class="pagination-link" aria-label="Construction of fully faithful tropicalizations for curves in ambient dimension 3">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Construction of fully faithful tropicalizations for curves in ambient dimension 3</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2023, 2026 Sera Gunn</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
