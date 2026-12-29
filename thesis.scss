@@ -44,6 +44,14 @@ html {
     bottom: 0;
 }
 
+.theorem,
+.maintheorem,
+.corollary {
+    border-left: 4px solid $secondary;
+    border-radius: 0.3rem;
+    padding-left: 0.3rem;
+}
+
 // Separate the ray groups in the infinite rays table.
 #tbl-rays th,
 #tbl-rays tr:nth-child(4)>td,
