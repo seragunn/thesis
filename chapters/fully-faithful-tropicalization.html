@@ -68,7 +68,7 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-b669df982f657f9d0861167488eda99b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-62179d1a3ba0a029f698d8d2d82d59d3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -843,7 +843,7 @@ For each <span class="math inline">\(v \in V\)</span>, <span class="math inline"
 </div>
 </section>
 </section>
-<section id="sec-injective" class="level2" data-number="3.5">
+<section id="sec-injective" class="level2 page-columns page-full" data-number="3.5">
 <h2 data-number="3.5" class="anchored" data-anchor-id="sec-injective"><span class="header-section-number">3.5</span> Injectivity</h2>
 <p>In this section we continue with the notation from the previous section. Let <span class="math inline">\(X\)</span> be a Mumford curve with a finite skeleton <span class="math inline">\(\Gamma\)</span> and a graph model <span class="math inline">\((V, E)\)</span>, Assume that for each <span class="math inline">\(e \in E\)</span>, we have chosen points <span class="math inline">\(c_e,a_e, p_e, q_e, b_e, d_e\)</span> satisfying the interval condition. Let <span class="math inline">\(Y\)</span> be a proper toric variety of dimension <span class="math inline">\(3\)</span>, and <span class="math inline">\(\varphi \colon X \to Y\)</span> the morphism that is, on the dense torus, given by the functions <span class="math inline">\(f_1,f_2,f_3\)</span> constructed in <a href="#sec-construction" class="quarto-xref"><span>Section 3.3</span></a>.</p>
 <p>Again, <span class="math inline">\(F_1, F_2, F_3\)</span> are piecewise linear functions with <span class="math inline">\(F_i = \log |f_i|\)</span>. For convenience, we will choose <span class="math inline">\(F_1\)</span> and <span class="math inline">\(F_2\)</span> to take the value <span class="math inline">\(0\)</span> at any vertex in <span class="math inline">\(V\)</span>.</p>
@@ -871,33 +871,95 @@ For each <span class="math inline">\(v \in V\)</span>, <span class="math inline"
 <p><span class="proof-title"><em>Proof</em>. </span>Suppose <span class="math inline">\(x, y \in \Gamma\)</span> and <span class="math inline">\(F(x) = F(y)\)</span>. If <span class="math inline">\(F_1(x) = F_1(y) = 0\)</span> then <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are vertices and so <span class="math inline">\(r(x) = F_3(x) = F_3(y) = r(y)\)</span>. Since <span class="math inline">\(r\)</span> takes distinct values on distinct vertices, this means <span class="math inline">\(x = y\)</span>.</p>
 <p>Otherwise, if <span class="math inline">\(F_1(x) = F_1(y) \neq 0\)</span> then <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are not vertices. It now follows from <a href="#lem-F1-F2" class="quarto-xref">Lemma&nbsp;<span>3.1</span></a> that <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> lie on the same edge. If <span class="math inline">\(x, y \in [p_e,q_e]\)</span> then <span class="math inline">\(x = y\)</span> since <span class="math inline">\(F_3|_{[p_e,q_e]}\)</span> is injective. Otherwise, <a href="#lem-F1-F2" class="quarto-xref">Lemma&nbsp;<span>3.1</span></a> gives us that <span class="math inline">\(x = x'\)</span> or <span class="math inline">\(x\)</span> is <span class="math inline">\(y\)</span> reflected about the midpoint of its edge. On the other hand, <span class="math inline">\(F_3\)</span> is antisymmetric on each edge so <span class="math inline">\(F_3(x) = F_3(y)\)</span> means that <span class="math inline">\(x = y\)</span>.</p>
 </div>
-<section id="infinite-rays" class="level3" data-number="3.5.1">
+<section id="infinite-rays" class="level3 page-columns page-full" data-number="3.5.1">
 <h3 data-number="3.5.1" class="anchored" data-anchor-id="infinite-rays"><span class="header-section-number">3.5.1</span> Infinite rays</h3>
-<p><span class="math display">\[\begin{align*}
-  &amp;\begin{array}{c|c|c|c}
-    \begin{array}{c}
-      \text{Starting} \\ \text{Point}
-    \end{array} &amp; \text{Direction} &amp; \text{Limit in } \mb{TP}^3 &amp;
-    \begin{array}{c}
-      \text{Limit in} \\
-      (\mb{TP}^1)^3
-    \end{array}
-      \\ \hline
-    c_e; (e \notin T) &amp; (0,1,0) &amp; [-\infty: F_2(c_{e}): - \infty : -\infty ] &amp; (F_1 , \infty , F_3) \\
-    a_e; e\notin T &amp; (0,-1,-1) &amp; [F_1(a_e) : -\infty : -\infty : 0 ] &amp;  (F_1(a_e) , -\infty , -\infty ) \\
-    a_e; e\in T &amp; (0, 0, -1) &amp; [F_1(a_e) : F_2(a_e) : -\infty : 0]  &amp; \! (F_1(a_e) , F_2(a_e) , -\infty )\!\! \\
-    p_e &amp; (1,s(e),0) &amp; [ -\infty : F_2(p_e) : -\infty : -\infty] &amp; (\infty , \infty , F_3(p_e) ) \\ \hline
-    q_e &amp; (1,s(e),0) &amp; [-\infty : F_2(q_e) : -\infty : -\infty]  &amp; (\infty , \infty , F_3(q_e) )\\
-    b_e; e\in T &amp; (0, 0, 1) &amp; [-\infty : -\infty : F_3(b_e) : -\infty ]  &amp; (F_1(b_e), F_2(b_e), \infty)  \\
-    b_e; e\notin T &amp; (0,-1,1) &amp; [-\infty : -\infty : F_3(b_e) : -\infty ] &amp; (F_1(b_e), -\infty, \infty)  \\
-    d_e; (e \notin T) &amp; (0,1,0) &amp; [-\infty : F_2(d_e) : -\infty : -\infty] &amp; (F_1(d_e), \infty, F_3(d_e)) \\ \hline
-    v \in V(G) &amp; * &amp; [-\infty: -\infty: F_3(v) : 0 ] &amp; (-\infty , -\infty , F_3(v))
-  \end{array} \\[1em]
-  &amp;* = \Big( -\deg(v), -\sum\limits_{e \ni v} s(e), 0 \Big)
-\end{align*}\]</span> <span id="tab:rays" data-label="tab:rays"></span></p>
+<div class="column-body-outset">
+<div id="tbl-rays" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[20,20,33,27]">
+<figure class="quarto-float quarto-float-tbl figure">
+<div aria-describedby="tbl-rays-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 33%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Starting Point</th>
+<th style="text-align: left;">Direction</th>
+<th style="text-align: left;">Limit in <span class="math inline">\(\mb{TP}^3\)</span></th>
+<th style="text-align: left;">Limit in <span class="math inline">\((\mb{TP}^1)^3\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(c_e;\)</span> (<span class="math inline">\(e \notin T\)</span>)</td>
+<td style="text-align: left;"><span class="math inline">\((0,1,0)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\([-\infty: F_2(c_e): -\infty : -\infty]\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((F_1, \infty, F_3)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(a_e;\)</span> <span class="math inline">\(e\notin T\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((0,-1,-1)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\([F_1(a_e) : -\infty : -\infty : 0]\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((F_1(a_e), -\infty, -\infty)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(a_e;\)</span> <span class="math inline">\(e\in T\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((0,0,-1)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\([F_1(a_e) : F_2(a_e) : -\infty : 0]\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((F_1(a_e), F_2(a_e), -\infty)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(p_e\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((1,s(e),0)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\([-\infty : F_2(p_e) : -\infty : -\infty]\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((\infty, \infty, F_3(p_e))\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(q_e\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((1,s(e),0)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\([-\infty : F_2(q_e) : -\infty : -\infty]\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((\infty, \infty, F_3(q_e))\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(b_e;\)</span> <span class="math inline">\(e\in T\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((0,0,1)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\([-\infty : -\infty : F_3(b_e) : -\infty]\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((F_1(b_e), F_2(b_e), \infty)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(b_e;\)</span> <span class="math inline">\(e\notin T\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((0,-1,1)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\([-\infty : -\infty : F_3(b_e) : -\infty]\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((F_1(b_e), -\infty, \infty)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(d_e;\)</span> (<span class="math inline">\(e \notin T\)</span>)</td>
+<td style="text-align: left;"><span class="math inline">\((0,1,0)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\([-\infty : F_2(d_e) : -\infty : -\infty]\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((F_1(d_e), \infty, F_3(d_e))\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(v \in V(G)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(*\)</span></td>
+<td style="text-align: left;"><span class="math inline">\([-\infty : -\infty : F_3(v) : 0]\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((-\infty, -\infty, F_3(v))\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-tbl" id="tbl-rays-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3.1: Infinite rays
+</figcaption>
+</figure>
+</div>
+</div>
+<p>Here <span class="math inline">\(\displaystyle * = \left(-\deg(v), -\sum_{e \ni v}s(e), 0\right)\)</span>.</p>
 <p>For each of the points <span class="math inline">\(a_e, b_e, c_e, d_e, p_e, q_e\)</span> as well as each vertex of <span class="math inline">\(G\)</span>, we have an infinite ray in <span class="math inline">\(\Sigma\)</span>. For example the ray from <span class="math inline">\(a_e\)</span> to <span class="math inline">\(a_e'\)</span>. Let us refer to each of these rays as <span class="math inline">\(p\)</span>-rays, <span class="math inline">\(c\)</span>-rays, <span class="math inline">\(a\)</span>-rays, etc.</p>
-<p>In this section, we prove that image of the <span class="math inline">\(a, b, c, d, p\)</span>, and <span class="math inline">\(q\)</span> rays do not intersect each other in <span class="math inline">\(\R^3\)</span>, or the image of the finite skeleton, <span class="math inline">\(\Gamma\)</span>. The intersections of these rays at the boundary strata of <span class="math inline">\(\mb{TP}^3\)</span> and <span class="math inline">\((\mb{TP}^1)^3\)</span> is recorded in <span class="citation" data-cites="tab-rays">(<a href="#ref-tab-rays" role="doc-biblioref"><strong>tab-rays?</strong></a>)</span>.</p>
-<p>The direction of each of these rays in the image <span class="math inline">\(F(\Sigma)\)</span> is given by looking at the sum of the incoming slopes at the point in <span class="math inline">\(F\)</span>. For reference, these directions are also recorded in <span class="citation" data-cites="tab-rays">(<a href="#ref-tab-rays" role="doc-biblioref"><strong>tab-rays?</strong></a>)</span>.</p>
+<p>In this section, we prove that image of the <span class="math inline">\(a, b, c, d, p\)</span>, and <span class="math inline">\(q\)</span> rays do not intersect each other in <span class="math inline">\(\R^3\)</span>, or the image of the finite skeleton, <span class="math inline">\(\Gamma\)</span>. The intersections of these rays at the boundary strata of <span class="math inline">\(\mb{TP}^3\)</span> and <span class="math inline">\((\mb{TP}^1)^3\)</span> is recorded in <a href="#tbl-rays" class="quarto-xref">Table&nbsp;<span>3.1</span></a>.</p>
+<p>The direction of each of these rays in the image <span class="math inline">\(F(\Sigma)\)</span> is given by looking at the sum of the incoming slopes at the point in <span class="math inline">\(F\)</span>. For reference, these directions are also recorded in <a href="#tbl-rays" class="quarto-xref">Table&nbsp;<span>3.1</span></a>.</p>
 <div id="lem-image-of-c-or-d-ray" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 3.3</strong></span> The image of <span class="math inline">\([c_e,c_e')\)</span> or <span class="math inline">\([d_e,d_e')\)</span> under <span class="math inline">\(F\)</span> intersects the image of <span class="math inline">\(\Gamma\)</span> only at <span class="math inline">\(c_e\)</span> or <span class="math inline">\(d_e\)</span> respectively.</p>
 </div>
@@ -1044,7 +1106,7 @@ F_1(a_e) &lt; F_1(c_e) &lt; F_1(p_e) \le F_1(p_e) + \lambda.
 <p><span class="theorem-title"><strong>Theorem 3.5</strong></span> Let <span class="math inline">\(\varphi \colon X \to (\Proj^1)^3; \; \; x \mapsto (f_1(x), f_2(x), f_3(x))\)</span>. Then the induced tropicalization is fully faithful.</p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Both these statements follow from <span class="citation" data-cites="tab-rays">(<a href="#ref-tab-rays" role="doc-biblioref"><strong>tab-rays?</strong></a>)</span> that lists the endpoints of the rays in the respective compactifications together with the requirements of <a href="#sec-distinctness" class="quarto-xref"><span>Section 3.4.3</span></a> that force the endpoints to be distinct.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Both these statements follow from <a href="#tbl-rays" class="quarto-xref">Table&nbsp;<span>3.1</span></a> that lists the endpoints of the rays in the respective compactifications together with the requirements of <a href="#sec-distinctness" class="quarto-xref"><span>Section 3.4.3</span></a> that force the endpoints to be distinct.</p>
 </div>
 </section>
 <section id="sec-res-of-singularities" class="level2" data-number="3.7">
@@ -1186,7 +1248,7 @@ Figure&nbsp;3.8: Skeleton <span class="math inline">\(\Gamma\)</span> of <span c
 <section id="a-proper-construction" class="level3" data-number="3.8.2">
 <h3 data-number="3.8.2" class="anchored" data-anchor-id="a-proper-construction"><span class="header-section-number">3.8.2</span> A proper construction</h3>
 <p>In order to construct this embedding properly, we first need to choose 4 points <span class="math inline">\(\gamma_1,\dots,\gamma_4\)</span> spaced equidistant between two previously marked points, let’s say <span class="math inline">\(\omega\)</span> and <span class="math inline">\(\alpha_1\)</span> and another four points <span class="math inline">\(\delta_1,\dots,\delta_4\)</span> spaced equidistant between <span class="math inline">\(\beta_1\)</span> and <span class="math inline">\(\beta_2\)</span>. These points provide for us break-divisors which we can feed into <a href="#thm-lifting-theorem-convenient" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>. These points are also pictured in `\autoref{fig-genus2skeleton.</p>
-<p>As in <a href="#sec-construction" class="quarto-xref"><span>Section 3.3</span></a>, we apply <a href="#thm-lifting-theorem-convenient" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a> to the data of `\autoref{tab-listofdivisors where the break divisors are the sum of the circled quantities. This yields three piecewise-linear function <span class="math inline">\(F_1, F_2, F_3\)</span> from the extended skeleton to <span class="math inline">\(\TT \mb P^1\)</span>.</p>
+<p>As in <a href="#sec-construction" class="quarto-xref"><span>Section 3.3</span></a>, we apply <a href="#thm-lifting-theorem-convenient" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a> to the data of `\autoref{tbl-listofdivisors where the break divisors are the sum of the circled quantities. This yields three piecewise-linear function <span class="math inline">\(F_1, F_2, F_3\)</span> from the extended skeleton to <span class="math inline">\(\TT \mb P^1\)</span>.</p>
 <p><span class="math inline">\(\begin{array}[t]{c|c}
         \tau_* D_1 &amp; D_1  \\ \hline
         + \alpha_1 &amp; \circled{x_1} \\
@@ -1252,7 +1314,7 @@ Figure&nbsp;3.9: <span class="math inline">\(\alpha_2\)</span> and its lifts (da
 </figure>
 </div>
 <div id="prp-can-find-lifts" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 3.7</strong></span> The data in <span class="citation" data-cites="tab-listofdivisors">(<a href="#ref-tab-listofdivisors" role="doc-biblioref"><strong>tab-listofdivisors?</strong></a>)</span> allows us, via <a href="#thm-lifting-theorem-convenient" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>, to find rational functions <span class="math inline">\(f_1,f_2,f_3\)</span> on <span class="math inline">\(\Xan\)</span> whose divisors are <span class="math inline">\(D_1, D_2,D_3\)</span> and such that <span class="math inline">\(\divisor(\log |f_i|) = \tau_* D_i\)</span> for all <span class="math inline">\(i\)</span>. As before, we let <span class="math inline">\(F = (F_1,F_2,F_3)\)</span>.</p>
+<p><span class="theorem-title"><strong>Proposition 3.7</strong></span> The data in <span class="quarto-unresolved-ref">?tbl-listofdivisors</span> allows us, via <a href="#thm-lifting-theorem-convenient" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>, to find rational functions <span class="math inline">\(f_1,f_2,f_3\)</span> on <span class="math inline">\(\Xan\)</span> whose divisors are <span class="math inline">\(D_1, D_2,D_3\)</span> and such that <span class="math inline">\(\divisor(\log |f_i|) = \tau_* D_i\)</span> for all <span class="math inline">\(i\)</span>. As before, we let <span class="math inline">\(F = (F_1,F_2,F_3)\)</span>.</p>
 <p>For convenience, we will assume that <span class="math inline">\(F(v) = (0,0,0)\)</span>.</p>
 </div>
 </section>
@@ -1298,7 +1360,7 @@ Figure&nbsp;3.11: Position of the new rays added from the rough draft.
 </figcaption>
 </figure>
 </div>
-<p>Now let us look at the construction in <span class="citation" data-cites="tab-listofdivisors">(<a href="#ref-tab-listofdivisors" role="doc-biblioref"><strong>tab-listofdivisors?</strong></a>)</span> which has some extra bits added to it, pictured in <a href="#fig-genus2all" class="quarto-xref">Figure&nbsp;<span>3.11</span></a>. The bumps at <span class="math inline">\(\delta_1,\dots,\delta_4\)</span> and <span class="math inline">\(\gamma_1,\dots,\gamma_4\)</span> are small enough that they should not impact injectivity. But we can also make the bumps arbitrarily small if we are concerned by decreasing the distances between <span class="math inline">\(\delta_1\)</span> and <span class="math inline">\(\delta_2\)</span> and between <span class="math inline">\(\gamma_1\)</span> and <span class="math inline">\(\gamma_2\)</span>.</p>
+<p>Now let us look at the construction in <span class="quarto-unresolved-ref">?tbl-listofdivisors</span> which has some extra bits added to it, pictured in <a href="#fig-genus2all" class="quarto-xref">Figure&nbsp;<span>3.11</span></a>. The bumps at <span class="math inline">\(\delta_1,\dots,\delta_4\)</span> and <span class="math inline">\(\gamma_1,\dots,\gamma_4\)</span> are small enough that they should not impact injectivity. But we can also make the bumps arbitrarily small if we are concerned by decreasing the distances between <span class="math inline">\(\delta_1\)</span> and <span class="math inline">\(\delta_2\)</span> and between <span class="math inline">\(\gamma_1\)</span> and <span class="math inline">\(\gamma_2\)</span>.</p>
 <div id="fig-genus2xrays" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The -x and -y view of the construction showing the origin points of the gamma_2 and gamma_3 rays.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-genus2xrays-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1328,7 +1390,7 @@ Figure&nbsp;3.12: Where the rays in <span class="math inline">\(-x\)</span> and 
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Since the map is injective, and along each edge the gcd of the slopes of the functions <span class="math inline">\(F_1, F_2, F_3\)</span> is <span class="math inline">\(1\)</span> (by construction), thus the weight of every edge is <span class="math inline">\(1\)</span>. Therefore, the map is fully-faithful.</p>
-<p>For smoothness (which is also by construction), we simply have to check all the vertices. For example, at <span class="math inline">\(\alpha_1\)</span> the outgoing directions are, according to Table <span class="math inline">\(\ref{tab:listofdivisors}\)</span>, <span class="math display">\[\begin{align*}
+<p>For smoothness (which is also by construction), we simply have to check all the vertices. For example, at <span class="math inline">\(\alpha_1\)</span> the outgoing directions are, according to <span class="quarto-unresolved-ref">?tbl-listofdivisors</span>, <span class="math display">\[\begin{align*}
 (1,1,1) \text{ along the ray towards infinity}, \\
 (0,0,-1) \text{ along the ray towards } v, \\
 (-1,-1,0) \text{ along the ray towards } \alpha_2.
