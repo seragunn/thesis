@@ -5,9 +5,13 @@ bibliography: ../references.bib
 
 # Tropical extensions and Baker-Lorscheid multiplicities for idylls {#sec-ble}
 
+## Introduction
+
 Let $P$ be a polynomial over a field $K$, where $K$ has some additional structure like an absolute value or a total order. Two classical problems are determining the relationship between the absolute values or the signs of the coefficients and those of the roots. Newton's rule describes the relationship between a non-Archimedean valuation of the coefficients and of the roots. Descartes's rule describes the number of positive roots or negative roots with respect to the pattern of signs of the coefficients.
 
 Recently, Matthew Baker and Oliver Lorscheid [@BL] put these kinds of questions into a common framework known as hyperfields, which are algebras [^1] which capture the arithmetic of signs or of absolute values. For instance, $\S \coloneqq \R / \R_{> 0} = \{[0], [1], [-1]\}$ is the hyperfield of signs. Multiplication and addition in $\S$ come from the quotient. I.e. $[a][b] = [ab]$ and addition of equivalence classes is given by $\sum [a_i] = \{[\sum a_i'] : a_i' \in [a_i]\}$. For example, $[1] + [1] = \{[1]\}$ and $[1] + [-1] = \{[0], [1], [-1]\}$.
+
+[^1]: The term "algebra" is used in this chapter in the broad sense of a set with some distinguished elements, operations and relations.
 
 Let us look at some example questions which Baker and Lorscheid's framework addresses.
 
@@ -593,6 +597,12 @@ Extensions by $\P$ give phased tropical extensions. For example, $\TP = \TC = \P
 []{#rem:not-pullback label="rem:not-pullback"} For the tropical reals, there is a map $\operatorname{sign} : \TR \to \S$ which gives the sign of the leading coefficient. It is tempting to think that $\TR$ is isomorphic to the pullback
 
 ::: center
+```{=latex}
+\begin{tikzcd}
+    \S \times_\K \T \arrow[r] \arrow[d] & \S \arrow[d] \\
+    \T \arrow[r]                     & \K
+\end{tikzcd}
+```
 :::
 
 but this is not the case. In $\S \times_\K \T$, we have the relation $0 \leqslant 1^0 + 1^0 + (-1)^1$ because its images in $\S$ and $\T$ are relations. However, this is not a relation in $\TR$ since among the terms of minimal valuation, they are all positive.
@@ -1264,4 +1274,4 @@ Is the converse of [\[cor:stringent\]](#cor:stringent){reference-type="ref+label
 Baker and Zhang show that a hyperfield is stringent if and only if its associated idyll satisfies a "strong-fusion axiom" [@BZ Proposition 2.4]. If the previous question has a positive answer, can we extend that to pastures or idylls with an additional axiom like strong-fusion?
 :::
 
-[^1]: The term "algebra" is used in this chapter in the broad sense of a set with some distinguished elements, operations and relations.
+## References
