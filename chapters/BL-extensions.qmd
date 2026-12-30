@@ -1,0 +1,1267 @@
+---
+author: Sera Gunn
+bibliography: ../references.bib
+---
+
+# Tropical extensions and Baker-Lorscheid multiplicities for idylls {#sec-ble}
+
+Let $P$ be a polynomial over a field $K$, where $K$ has some additional structure like an absolute value or a total order. Two classical problems are determining the relationship between the absolute values or the signs of the coefficients and those of the roots. Newton's rule describes the relationship between a non-Archimedean valuation of the coefficients and of the roots. Descartes's rule describes the number of positive roots or negative roots with respect to the pattern of signs of the coefficients.
+
+Recently, Matthew Baker and Oliver Lorscheid [@BL] put these kinds of questions into a common framework known as hyperfields, which are algebras [^1] which capture the arithmetic of signs or of absolute values. For instance, $\S \coloneqq \R / \R_{> 0} = \{[0], [1], [-1]\}$ is the hyperfield of signs. Multiplication and addition in $\S$ come from the quotient. I.e. $[a][b] = [ab]$ and addition of equivalence classes is given by $\sum [a_i] = \{[\sum a_i'] : a_i' \in [a_i]\}$. For example, $[1] + [1] = \{[1]\}$ and $[1] + [-1] = \{[0], [1], [-1]\}$.
+
+Let us look at some example questions which Baker and Lorscheid's framework addresses.
+
+::: example
+Consider the polynomial $$
+F(x) = (x + 3)(x - 4)(x - 6) = 2^3 \cdot 3^2 - 2\cdot 3x - 7x^2 + x^3.
+$$ The sign sequence of the coefficients is $+, -, -, +$ and the signs of the roots are $-, +, +$. Descartes's rule of signs says that after removing any zeroes from the coefficient sequence, the number of positive roots we should expect is equal to the number of adjacent pairs of opposite signs in the coefficient sequence.
+
+For the number of negative roots, we look at $F(-x)$. So if there are no zero coefficients, then the number of negative roots we expect is equal to the number of adjacent pairs of identical signs in the coefficient sequence. Moreover, this bound is sharp so long as all the roots are real.
+
+Baker and Lorscheid consider this question over the hyperfield of signs. Specifically, if we take the polynomial $f = [1] + [-1]x + [-1]x^2 + [1]x^3$ over the hyperfield of signs, then their multiplicity operator ([\[def:mult\]](#def:mult){reference-type="ref" reference="def:mult"}) gives $\mult^\S_{[1]}(f) = 2$ and $\mult^\S_{[-1]}(f) = 1$.
+:::
+
+::: example
+[]{#ex:first-trop label="ex:first-trop"} Next, consider the same polynomial but with the $2$-adic or $3$-adic valuation. Here we make a scatter plot of $(c, v_p(c))$ for each coefficient $c$ and $p \in \{2, 3\}$ and then take the lower convex hull as shown in [1.1](#fig:intro){reference-type="ref+label" reference="fig:intro"}.
+
+```latex
+\begin{figure}[htbp]
+        \centering
+        \begin{tikzpicture}
+            \foreach \x/\y in {0/3,1/1,2/0,3/0}
+            \filldraw (\x,\y) circle (0.25mm);
+            \draw (0,3) -- (1,1) -- (2,0) -- (3,0);
+            
+            \draw (0.5,2) node [left] {slope $-2$};
+            \draw (1.5,0.5) node [left] {slope $-1$};
+        \end{tikzpicture}
+        \hspace{1cm}
+        \begin{tikzpicture}
+            \foreach \x/\y in {0/2,1/1,2/0,3/0}
+                \filldraw (\x,\y) circle (0.25mm);
+            \draw (0,2) -- (1,1) -- (2,0) -- (3,0);
+
+            \draw (1,1) node [left] {slope $-1$};
+         \end{tikzpicture}
+        \caption{Newton polygons of $(x + 3)(x - 4)(x - 6)$ in $\Q_2$ and $\Q_3$ respectively}
+        \label{fig:intro}
+    \end{figure}
+```
+
+Newton's Polygon Rule says that the number of roots $r$ with $v_p(r) = k$ is equal to the horizontal width the edge with slope $-k$ (i.e. its length after projecting to the $x$-axis). Thus, for $p = 2$, the valuations of the roots are $0,1,2$ and for $p = 3$ they are $0, 1, 1$.
+
+Likewise, if we consider the polynomials $3 + 1x + 0x^2 + 0x^3$ and $2 + 1x + 0x^2 + 0x^3$ over the tropical hyperfield ($\T$), Baker and Lorscheid's multiplicity operator, $\mult^\T$, gives the numbers above. For example, $\mult^\T_1 (2 + 1x + 0x^2 + 0x^3) = 2$.
+:::
+
+In this chapter, we will look at how their multiplicity operator works in the context of a tropical extension. The most common and natural examples of tropical extension are as follows: take $K/G$ to be a hyperfield coming from a quotient, and form a field of series over $K$ (e.g. Laurent or Puiseux series). Then quotient by the group of series whose leading coefficient belongs to $G$. For example, if the hyperfield is $\R/\R_{>0}$, then the equivalence classes in this tropical extension are $[0]$ and $\{[\pm t^n] : n \in \Gamma\}$, where the ordered group $\Gamma$ depends on what sort of series we use. Arithmetic in this hyperfield is a combination of the arithmetic of signs and of non-Archimedean absolute values and is described in detail in [@G].
+
+We also address so-called *stringent* hyperfields---a term introduced by Nathan Bowler and Ting Su [@BS]. A hyperfield is stringent if $a \boxplus b$ is a singleton whenever $a \ne -b$. Stringent hyperfields are the next simplest form of hyperfields after fields. We show that for a polynomial over a stringent hyperfield, the sum of the multiplicities of all roots is bounded by the polynomial's degree ([\[cor:stringent\]](#cor:stringent){reference-type="ref+label" reference="cor:stringent"}).
+
+### Structure of the chapter and a rough statement of the results
+
+In this chapter, the primary type of algebra are *idylls*---a generalization of fields which consists of a monoid $B^\bullet$ describing multiplication and a proper ideal $N_{B} \subseteq \N[B^\bullet]$ describing addition. To describe these algebras, it will be convenient to talk about the larger category of ordered blueprints introduced by Lorscheid [@L; @LF1; @LGB1; @LGB2; @LSTT] which describe addition through a preorder on $\N[B^\bullet]$. An Euler diagram of the relationships between these categories is show in [1.2](#fig:euler-diagram){reference-type="ref+label" reference="fig:euler-diagram"}.
+
+```latex
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture} \tiny
+        \draw[rounded corners] (0, 0) rectangle (10, 6);
+        \draw (2, 6) node[above right] {Idyllic Ordered Blueprints (ideal in $\N[B^\bullet]$)};
+        \draw[rounded corners, fill=black!6] (0.5, 0.25) rectangle (9.5, 5);
+        \draw (2, 5) node[above right] {Idylls (field-like and have additive inverses)};
+        \draw[rounded corners, fill=black!12] (1, 0.5) rectangle (6, 4);
+        \draw (2, 4) node[above right] {Whole Idylls (pairs of elements have sums)};
+        \draw[rounded corners, dashed] (1.5, 0.75) rectangle (8.5, 3);
+        \draw (2, 3) node[above right] {Pastures (three-term relations and fusion)};
+        \draw[rounded corners, fill=black!18] (6, 1) rectangle (2, 2) node[above right] {Hyperfields};
+        \draw[rounded corners, fill=black!18] (4, 1) rectangle (8, 2) node[above left] {Partial Fields};
+        \draw[fill=black!24] (4, 1) rectangle (6, 2);
+        \draw (5, 1.5) node {Fields};
+    \end{tikzpicture}
+    \caption{Euler diagram of relationships between sub-categories of ordered blueprints}
+    \label{fig:euler-diagram}
+\end{figure}
+```
+
+We will first state some rough definitions and results here, giving as many definitions as we reasonably can. A more thorough description of ordered blueprints and idylls is given in [1.1](#sec:idylls){reference-type="ref+label" reference="sec:idylls"}. In [1.2](#sec:extensions){reference-type="ref+label" reference="sec:extensions"}, we define polynomial extensions and tropical extensions and discuss Newton polygons and initial forms. In [1.3](#sec:factoring){reference-type="ref+label" reference="sec:factoring"}, we finish describing the theory of polynomials and multiplicities, factorization and multiplicities. In [1.4](#sec:hyperfields){reference-type="ref+label" reference="sec:hyperfields"}, we show that tropical extensions for hyperfields (after Bowler and Su [@BS]) are a special case of tropical extensions of idylls. In [1.5](#sec:lifting-thm){reference-type="ref+label" reference="sec:lifting-thm"}, we prove Theorems A, B, C which concern initial forms and lifting. In [1.6](#sec:connections){reference-type="ref+label" reference="sec:connections"}, we give some examples and corollaries connecting this work to previous results and prove Theorem D and Corollary E concerning the degree bound. In [\[sec:factorization\]](#sec:factorization){reference-type="ref+label" reference="sec:factorization"}, we record some division algorithms which have appeared in [@BL], [@G] and [@AL].
+
+Let us begin with a description of an *ordered blueprint*. This is an algebraic structure consisting of two parts: a multiplicative and additive structure. Multiplication is defined by a monoid $(B^\bullet, 0_B, 1_B, \cdot_B)$ with identity $1_B$ and an absorbing element $0_B$. The additive structure is defined by an additive and multiplicative preorder among formal sums over $B^\bullet$ [@LSTT].
+
+Within the category of ordered blueprints, one has what are named here *idyllic* ordered blueprints, for which this preorder is entirely described by an ideal $N_B \coloneqq \{ \sum a_i \in \N[B^\bullet] : 0 \leqslant \sum a_i \}$. The category of idyllic ordered blueprints is, morally speaking, the smallest category containing hyperfields, partial fields, and polynomial extensions. We work entirely within this category, and often within the sub-subcategory of field-like objects which we call idylls.
+
+::: restatable
+definitionidylldef []{#def:idyll label="def:idyll"} An *idyll* $B$, is a pair $(B^\bullet, N_B)$, which consists of a monoid $B^\bullet = (B^\bullet, 0_B, 1_B, \cdot_B)$ together with a proper ideal $N_B$ of $\N[B^\bullet]$, which is "field-like" in the sense that:
+
+- $0_B \neq 1_B$,
+
+- $B^\times \coloneqq B^\bullet \setminus \{0_B\}$ is a group,
+
+- there exists a unique $\epsilon_B \in B^\bullet$ such that $\epsilon_B^2 = 1$ and $1 + \epsilon_B \in N_B$.
+
+$N_B$ is called the *null-ideal* of $B$ and $B^\bullet$ and $B^\times$ are called the *underlying monoid* and *group of units*, respectively.
+:::
+
+A first example of an idyll is the idyll associated to a field.
+
+::: example
+Let $K$ be a field and let $K^\bullet = (K, 0_K, 1_K, \cdot_K)$ be the multiplicative monoid of $K$. Then we can define $N_K$ as the ideal of all formal sums whose evaluation in $K$ is $0$.
+:::
+
+Next, we have the idylls associated to the rules of Descartes and Newton. More examples of idylls will be given in [1.1](#sec:idylls){reference-type="ref+label" reference="sec:idylls"}.
+
+::: example
+The *idyll of signs* or *sign idyll*, $\S$, has underlying monoid $\S^\bullet = \{0, 1, -1\}$ with the standard multiplication. The null-ideal of $\S$ is the set consisting of the empty sum, together with all formal sums that include at least one $1$ and at least one $-1$. In other words, a formal sum of signs $\sum s_i$ is in $N_\S$ if and only if there exists real numbers $x_i$ such that $\sign(x_i) = s_i$ and $\sum x_i = 0$ in $\R$.
+:::
+
+::: example
+The *tropical idyll*, $\T$, is the idyll whose underlying monoid is $(\R \cup \{\infty\}, \infty, 0, +)$, where $\infty$ is an absorbing element for the monoid. The null-ideal, $N_\T$, is the set of all formal sums where the minimum term (in the usual ordering) appears at least twice in the sum. In other words, a formal sum of valuations $\sum \gamma_i$ is in $N_\T$ if and only if there is a valued field $(K, v)$ containing elements $x_i$ such that $v(x_i) = \gamma_i$ and $\sum x_i = 0$ in $K$.
+
+More generally, to every ordered abelian group $\Gamma$, we associate an idyll $\Gamma^\idyll$ by the same construction. For instance, $\T = \R^\idyll$.
+:::
+
+We now introduce the concept of a *tropical extension*. The classical analogue of this is to take a field $K$ and form the field of Laurent series or Puiseux series in $t$ over $K$. This gives us a $t$-adic valuation where the residue field is $K$. Likewise, we are here forming a larger idyll with a valuation and whose "residue idyll" is the idyll we start with. We leave some categorical constructions to [1.1.3](#sec:cat-constructions){reference-type="ref+label" reference="sec:cat-constructions"}.
+
+::: restatable
+definitiontropextdef []{#def:tropext label="def:tropext"} If $B$ is an idyll with multiplicative group $B^\times$, then a *tropical extension* of an ordered Abelian group $\Gamma$ by $B$ is an idyll $C$ with some additional properties. First, there are morphisms $B \xrightarrow{\iota} C \xrightarrow{v} \Gamma^\idyll$ which induce a short exact sequence of groups: $$
+1 \to B^\times \xrightarrow{\iota^\bullet} C^\times \xrightarrow{v^\bullet} \Gamma \to 1.
+$$ Second, the exactness of the sequence of groups must extend to the ordered blueprints, i.e. $\im(\iota) = \eq(v, 1)$. Lastly, we require that $N_C$ has the property that $\sum c_i \in N_C$ if and only if $\sum_I c_i \in N_C$, where $I = \{i : v^\bullet(c_i) \text{ is minimal}\}$.
+
+With a slight abuse of notation, we will write $C \in \Ext^1(\Gamma, B)$ to mean that $C$ is a tropical extension of $\Gamma$ by $B$.
+:::
+
+::: remark
+Tropical extensions appear in the work of Akian, Gaubert, and Guterman for semirings with a symmetry (negation) [@AGG] as well as in the work of Rowan concerning the more general setting of "semiring systems" [@R].
+
+For (skew) hyperfields, tropical extensions appear in the work of Bowler and Su as a semidirect product [@BS]. Some examples of this are as follows.
+:::
+
+::: example
+[]{#ex:tropext-firstexamples label="ex:tropext-firstexamples"} The most basic example of a tropical extension is the tropical idyll itself, which fits into an exact sequence $$
+1 \to \K^\times \to \T^\times \xrightarrow{\sim} \R \to 1. \qedhere
+$$
+:::
+
+::: example
+More generally, let $\T_m = (\R^m, \lex)^\idyll$ be the rank-$m$ tropical idyll, which is defined the same way as $\T$ but using $(\R^m, \lex)$ in place of $(\R, \le)$. For all $m, n$, we have a tropical extension $$
+1 \to \T_m^\times \to \T_{m + n}^\times \to \R^n \to 1. \qedhere
+$$
+:::
+
+::: example
+The tropical real idyll, $\TR$, is the extension $$
+1 \to \S^\times \to \TR^\times \to \R \to 1.
+$$ Here $\TR^\bullet = \{\pm t^\gamma : \gamma \in \R\} \cup \{0\}$ with multiplication given by $s_1t^{\gamma_1} \cdot s_2 t^{\gamma_2} = (s_1s_2)t^{\gamma_1 + \gamma_2}$ where $s_i \in \{\pm 1\}$ are signs that multiply in the usual way.
+
+The null-ideal, $N_{\TR}$, is the set of all formal sums $\sum s_i t^{\gamma_i}$ such that if $I = \{i : \gamma_i \text{ is minimal}\}$ then $\sum_I s_i \in N_{\S}$. I.e. among the coefficients $\{s_i : i \in I\}$, there is at least one $+1$ and at least one $-1$. The tropical real idyll is described further in [@G].
+:::
+
+Similar to tropical extensions, we can define polynomial extensions over idylls and define a recursive multiplicity operator for roots of these polynomials.
+
+::: definition
+We say that $f$ factors into $(x - a)g$ if $f - (x - a)g$ belongs to the null ideal of $B[x]$. This is equivalent to saying that the degree $d$ terms of $f - (x - a)g$ belong to $x^d N_B$ for all $d$.
+:::
+
+We have the following definition of a multiplicity operator for idylls, which appears as Definition 1.5 of [@BL] for polynomials over hyperfields.
+
+::: restatable
+definitiondefmult []{#def:mult label="def:mult"} Let $B$ be an idyll, let $f \in B[x]$ be a polynomial and let $a \in B^\bullet$. The *multiplicity of $f$ at $a$* is $$
+\mult^B_a(f) = 1 + \max \mult^B_a(g),
+$$ where the maximum is taken over all factorizations of $f$ into $(x - a)g$, or $\mult^B_a(f) = 0$ if there are no such factorizations.
+:::
+
+We will define a generalization of leading coefficients and initial forms for tropical extensions. Specifically, we generalize two operators from the classical setting. First, if $c = \sum a_i t^i \in \C((t))^\times$ is a nonzero Laurent series, then $\lc^\bullet(c) = a_{i_0} \in \C$, where $i_0 = \min\{i : a_i \neq 0\}$. Second, if $f = \sum c_i x^i \in \C((t))[x]$ and $w \in \Z$, then $\In_w(f) = \sum_I \lc^\bullet(c_i) x^i \in \C[x]$, where $I = \{i : v_t(c_i) + iw \text{ is minimal}\}$ and $v_t : \C((t)) \to \Z \cup \{\infty\}$ is the $t$-adic valuation.
+
+For the main theorems, we need one more axiom. We define a *whole* idyll to be an idyll for which every pair of elements $a, b \in B^\bullet$ has at least one 'sum' $c \in B^\bullet$ for which $a + b - c \in N_B$. The class of whole idylls includes fields and hyperfields, but excludes partial-fields which are not themselves fields. Additionally, let us be clear that a "polynomial" in this chapter is not allowed to have multiple terms with the same degree, so $x + x^2 + x^5$ is a polynomial but $x + x + x$ is not.
+
+With this in mind, the main theorem for split extensions (having a splitting $\Gamma \to C^\times, \gamma \mapsto t^\gamma$) is the following.
+
+::: maintheorem
+[]{#thm:split label="thm:split"} Let $B$ be a whole idyll and let $C = B[\Gamma]$ be a split tropical extension of $\Gamma$ by $B$. Then for every polynomial $f \in C[x]$ and $a \in C^\bullet$ with valuation $\gamma$, $$
+\mult^C_a(f) = \mult^B_{\lc^\bullet(a)}(\In_{\gamma}(f)).
+$$
+:::
+
+With some slight modification to the ideas of initial forms, we extend this result to the non-split case as follows.
+
+::: restatable
+maintheoremmainthm []{#thm:main label="thm:main"} Let $B$ be a whole idyll and let $C \in \Ext^1(\Gamma, B)$ be a tropical extension of $\Gamma$ by $B$. Let $f \in C[x]$ be a polynomial and let $a \in C^\bullet$ be a root of $f$. Then $$
+\mult^C_a(f) = \mult^{B}_{\lc^\bullet(a)} (\In_a(f)).
+$$
+:::
+
+In proving this theorem, we will show the following result. Notation is the same as in the previous theorem.
+
+::: restatable
+maintheoremliftingthm []{#thm:lifting label="thm:lifting"} Any factorization of $\In_a f$ into $(x - 1)g$ can be lifted to a factorization of $f$ into $(x - a)\tilde{g}$ such that $\In_a \tilde{g} = g$.
+:::
+
+::: example
+If $f$ is a tropical polynomial, then its multiplicity at $w \in \T^\times$ is the same as the multiplicity of the initial form $\In_w f$, and we will see in [\[ex:krasner-factorization\]](#ex:krasner-factorization){reference-type="ref+label" reference="ex:krasner-factorization"} that this is the horizontal length of the edge in the Newton polygon of $f$ with slope $-w$, as described in [\[ex:first-trop\]](#ex:first-trop){reference-type="ref+label" reference="ex:first-trop"}.
+:::
+
+This example shows how one of Baker and Lorscheid's theorems [@BL Theorem D] is a special case of ours, and this will also provide an alternative proof of their theorem which we will see in [1.6](#sec:connections){reference-type="ref+label" reference="sec:connections"}.
+
+::: example
+The ordinary generating function of the Catalan numbers satisfies the equation $f(C) = 1 - C + xC^2 = 0$. This is a polynomial in $C$ with coefficients in $\R[x] \subset \R((x))$. The two initial forms of $f$ are $\In_0 f = 1 - C$ and $\In_{-1} f = -C + C^2 = -C(1 - C)$.
+
+The initial form $\In_0 f$ has one positive root, and therefore [\[thm:split\]](#thm:split){reference-type="ref+label" reference="thm:split"} tells us to expect one positive root with valuation $0$. Likewise, $\In_{-1} f = -C + C^2$ has one positive root and therefore we should also expect one positive root with valuation $-1$. This all agrees with the explicit solutions we can compute: $$
+C_1 = 1 + x + 2x^2 + 5x^3 + \cdots, C_2 = \frac1x - 1 - x - 2x^2 - \cdots. \qedhere
+$$
+:::
+
+In [1.6](#sec:connections){reference-type="ref+label" reference="sec:connections"}, we show that tropical extension preserves the property of having the sum of multiplicities be bounded by $\deg f$ for all polynomials $f \in B[x]$. This gives some partial understanding to a question asked by Baker and Lorscheid about which hyperfields have this property.
+
+::: definition
+[]{#def:degreebound label="def:degreebound"} We say that a whole idyll $B$ *satisfies the degree bound* if for every polynomial $f \in B[x]$, $$
+\sum_{b \in B^\bullet} \mult^B_b f \leq \deg f.
+$$
+:::
+
+::: restatable
+maintheoremdegreeboundthm []{#thm:degreebound label="thm:degreebound"} If $B$ satisfies the degree bound and $C \in \Ext^1(\Gamma, B)$, then $C$ satisfies the degree bound.
+:::
+
+Finally, Bowler and Su have a classification of stringent hyperfields [@BS Theorem 4.10]. A hyperfield is *stringent* if every sum $a \boxplus b$ is a singleton unless $b = -a$. Bowler and Su's classification says that a hyperfield is stringent if and only if it is a tropical extension of a field, of $\K$, or of $\S$. This gives us the following corollary.
+
+::: restatable
+maincorollarystringentcor []{#cor:stringent label="cor:stringent"} Every stringent hyperfield satisfies the degree bound.
+:::
+
+By [@BL Proposition B], a corollary of this degree bound is that if $\vf : K \to C$ is a morphism from a field $K$ to $C$, then $$
+\mult^C_c f = \sum_{a \in \vf^{-1}(c)} \mult^K_a F
+$$ for all polynomials $f \in C[x]$. In particular, this is true for every stringent hyperfield ([\[cor:degree-bound\]](#cor:degree-bound){reference-type="ref+label" reference="cor:degree-bound"}).
+
+### Relationship to other papers
+
+There are two papers which have a close relationship with this chapter. First is the author's previous paper [@G], which proves Theorems [\[thm:split\]](#thm:split){reference-type="ref" reference="thm:split"} and [\[thm:lifting\]](#thm:lifting){reference-type="ref" reference="thm:lifting"} but only for the real tropical hyperfield $\TR = \S[\R]$. The current chapter was developed in the editing and revision process for that paper and generalizes the previous paper.
+
+Specifically, here we consider tropical extensions of any rank as well as extensions of any (whole) idyll, not just the extension $\S \to \TR$. Theorems [\[thm:split\]](#thm:split){reference-type="ref" reference="thm:split"}, [\[thm:main\]](#thm:main){reference-type="ref" reference="thm:main"}, [\[thm:lifting\]](#thm:lifting){reference-type="ref" reference="thm:lifting"} generalize one of the main theorems of this previous paper [@G Theorem A]. [\[thm:degreebound\]](#thm:degreebound){reference-type="ref+label" reference="thm:degreebound"} and [\[cor:stringent\]](#cor:stringent){reference-type="ref+label" reference="cor:stringent"} are entirely new to this chapter. On the other hand, there are a few things covered in the first paper but not in the current chapter:
+
+1.  The first paper spends more time discussing properties of $\TR$ and what it means to have a morphism from a field $K$ to $\TR$ (i.e. to have a compatible valuation and total order on $K$) [@G Section 2.2.1].
+
+2.  The first paper gives a proof of the multiplicity formula for fields with a morphism to $\TR$ in the language of fields---in particular without using the result for the hyperfield $\TR$ [@G Section 3].
+
+3.  There is a weak lifting theorem given a polynomial over $\TR$ to a polynomial over the field of Hahn series $\R[[t^{\R}]]$ having the same number of roots whose leading coefficient is real and positive [@G Theorem 5.4].
+
+The second paper that has close similarities is that of Marianne Akian, Stéphane Gaubert and Hanieh Tavakolipour [@AGT]. They also consider more general tropical extensions than just $\S \to \TR$. In their paper, they work with a class of algebras introduced by Rowan, called *semiring systems* [@R]. These bear some similarities to ordered blueprints, but the translation is opaque. Akian, Gaubert and Rowan give some comments about the differences and similarities [@AGR Section 5.1], but no direct translation has yet been described. Both frameworks have interest, as well as different connections and potential future development.
+
+Within Rowan's framework, Akian, Gaubert, and Tavakolipour prove a version of Theorems [\[thm:split\]](#thm:split){reference-type="ref" reference="thm:split"} and [\[thm:main\]](#thm:main){reference-type="ref" reference="thm:main"} using similar techniques (initial forms) [@AGT Theorem 5.11]. Their paper also greatly extends the weak lifting theorem [@G Theorem 5.4] by proving that multiplicities over semiring systems analogous to the idylls $\S[\Gamma]$ can be lifted to any real closed field [@AGT Theorem 7.8] (and the roots are real rather than just having a series whose leading coefficient is real).
+
+### Acknowledgements
+
+I thank the anonymous reviewer of the previous paper for their comments. I thank Matt Baker for his suggestions and support in finishing this paper. I thank Oliver Lorscheid for corrections and other helpful comments. I thank James Maxwell for some discussion of an early draft of this paper. I thank Marianne Akian, Stéphane Gaubert and Hanieh Tavakolipour for explaining some of the literature on semirings with a symmetry and semiring systems, as well as other helpful comments.
+
+I again thank all the people who talked with me about the ideas in the previous paper and/or for suggesting edits: Matt Baker, Marcel Celaya, Tim Duff, Oliver Lorscheid, Yoav Len and Josephine Yu.
+
+## Idylls and Ordered Blueprints {#sec:idylls}
+
+Several interrelated ring-like and field-like algebraic theories have been used as a framework for $\F_1$ geometry [@LF1], matroid theory [@BB; @BL2], and polynomial multiplicities [@BL] among other uses. One such field-like algebra is a *hyperfield*, wherein the sum of two elements is a nonempty set. Hyperfields have a lot of axioms which largely mirror their classical counterparts and these are described in [@BL] as well as the author's previous paper [@G].
+
+In this chapter, we work with a generalization of fields and hyperfields called *idylls*, which also have simpler axioms than their hyperfield counterparts. To start, fix a monoid $B^\bullet$ which one can think of as generalizing the multiplicative structure of a ring.
+
+::: definition
+For us, monoids have two distinguished elements: $0$ and $1$, and the following axioms:
+
+- multiplication is commutative and associative,
+
+- $1$ is a unit: $1 \cdot x = x$ for all $x$,
+
+- $0$ is absorbing: $0 \cdot x = 0$ for all $x$.
+
+These are also called *pointed monoids* or *monoids-with-zero* in the literature.
+:::
+
+Second, we form the free semiring, $\N[B^\bullet]$, which is a quotient of the semiring of finitely supported formal sums by the ideal $\langle 0 \rangle$. I.e. $$
+\N[B^\bullet] \coloneqq \frac{\left\{\sum_{i = 1}^n x_i : x_i \in B^\bullet\right\}}{\{0, 0 + 0, 0 + 0 + 0, \dots\}}.
+$$
+
+::: remark
+[]{#rem:tract-v-idyll label="rem:tract-v-idyll"} For some purposes, it is enough to just assume that $N_B$ is closed under multiplication by elements in $B^\bullet$ rather than requiring it to be an ideal. Such algebras are called *tracts* and are used, for instance, in the work of Baker and Bowler on matroids [@BB].
+:::
+
+### Ordered Blueprints
+
+One reason to prefer the stronger notion of idylls is because these are special cases of Oliver Lorscheid's theory of ordered blueprints [@L; @LF1; @LGB1; @LGB2; @LSTT]. We can think about these null-ideals as a "1-sided relation" $0 \leqslant x_1 + \dots + x_n$ where we say which sums should be "null" (although this does not mean we are considering the quotient by $N_B$). Ordered blueprints expand this 1-sided relation by allowing any preorder on $N[B^\bullet]$ which is closed under multiplication and addition. The next definition makes this precise.
+
+::: definition
+[]{#def:ob label="def:ob"} An *ordered blueprint* $B = (B^\bullet, \leqslant)$ consists of an underlying monoid $B^\bullet$ and a preorder or *subaddition* $\leqslant$ on $N[B^\bullet]$ satisfying for all $a, b \in B^\bullet$ and $w, x, y, z \in \N[B^\bullet]$
+
+- $a \leqslant a$ (reflexive on $B^\bullet$)
+
+- $a \leqslant b$ and $b \leqslant a$ implies $a = b$ (antisymmetric on $B^\bullet$)
+
+- $x \leqslant y$ and $y \leqslant z$ implies $x \leqslant z$ (transitive)
+
+- $x \leqslant y$ implies $x + z \leqslant y + z$ (additive)
+
+- $w \leqslant x$ and $y \leqslant z$ implies $wy \le xz$ (multiplicative)
+
+- $0 \leqslant \text{(empty sum)}$ and $\text{(empty sum)} \leqslant 0$
+
+The notation $x \in B$ means $x \in \N[B^\bullet]$.
+:::
+
+::: remark
+[]{#rem:axiomatic-blueprints label="rem:axiomatic-blueprints"} The relation $\leqslant$ is only necessarily antisymmetric on $B^\bullet$. If we identify all formal sums $x, y \in \N[B^\bullet]$ such that $x \leqslant y$ and $y \leqslant x$, the quotient is a new semiring which is denoted $B^+$. The subaddition $\leqslant$ descends to a partial order (antisymmetric) on $B^+$ [@L Section 5.4].
+
+An equivalent theory of ordered blueprints can be described in terms of a partial order on a semiring $B^+$ which is generated by $B^\bullet$---meaning $B^+$ is a quotient of $\N[B^\bullet]$. In this chapter, most of our generating relations will be of the form $0 \leqslant y$ so our preorders will usually be partial orders as well.
+
+Baker and Lorscheid define idylls as a partial order on $B^+$ and take as an axiom that the quotient map $\N[B^\bullet] \to B^+$ is a bijection [@BL2 Definition 2.18]. Since idylls are the primary class of objects for us, we will work with $\N[B^\bullet]$ directly.
+:::
+
+::: definition
+We say that a preorder is *generated by* a collection $S = \{x_i \leqslant y_i : i \in I\}$ if it is the smallest preorder containing $S$.
+:::
+
+::: remark
+There is a natural embedding of the category of idylls in the category of ordered blueprints by letting $\leqslant$ be the preorder generated by $0 \leqslant \sum a_i$ for every $\sum a_i \in N_B$. We will use both ideal and preorder notation in what follows.
+:::
+
+We can also generalize idylls to a larger (but still proper) subcategory of ordered blueprints. If idylls are field-like then *idyllic* ordered blueprints are their ring-like cousins. We do not assume that idyllic ordered blueprints have additive inverses for the sole reason that it allows us to call $\F_1$---which we will define shortly---an idyllic blueprint.
+
+::: definition
+An ordered blueprint is *idyllic* if it is generated by relations of the form $0 \leqslant \sum x_i$. The *idyllic part* of an ordered blueprint $B$, is an ordered blueprint $B^\idyll$ obtained by restricting to the relation generated by relations of the form $0 \leqslant \sum x_i$ in $B$. We will sometimes drop the word "ordered" to be less wordy and simply call these "idyllic blueprints."
+
+If $B$ is idyllic, we will again call $N_B = \{\sum x_i \in \N[B^\bullet] : 0 \leqslant \sum x_i\}$ the *null-ideal* of $B$ and call $\leqslant$ a *subaddition*. This gives us a common language to talk about idylls and idyllic blueprints.
+:::
+
+::: remark
+There are other notions of positivity for ordered blueprints. In the language of a partial order on a semiring $B^+$ ([\[rem:axiomatic-blueprints\]](#rem:axiomatic-blueprints){reference-type="ref+label" reference="rem:axiomatic-blueprints"}), an ordered blueprint is *purely positive* if it is generated by relations of the form $0 \leqslant \sum x_i$ [@BL2 Definition 2.18]. In this language, an idyllic ordered blueprint is a purely positive ordered blueprint for which the map $\N[B^\bullet] \to B^+$ is a bijection.
+:::
+
+::: remark
+[]{#rem:two-embeddings label="rem:two-embeddings"} There are two ways to embed a ring or a field $R$ into the category of ordered blueprints. For both embeddings, the underlying monoid is $R^\bullet = (R, 0_R, 1_R, \cdot_R)$. First, we can embed $R$ as $R^\oblpr$ where the relation is given by $\sum x_i \leqslant \sum y_i$ if the evaluation of those sums in $R$ are equal. The second embedding is $R^\idyll = (R^\oblpr)^\idyll$, where we restrict to relations of the form $0 \leqslant \sum y_i$.
+:::
+
+In other words, there is one embedding into the category of ordered blueprints and a different embedding into the category of idyllic blueprints.
+
+::: example
+[]{#ex:F1 label="ex:F1"} The ordered blueprint $\F_1$ has $\F_1^\bullet = \{0, 1\}$ as its underlying monoid, with the usual multiplication. The relation on $\F_1$ is equality (equivalently it has an empty generating set). $\F_1$ is the initial object in the category of idyllic ordered blueprints and its null-ideal is $\{0\}$.
+:::
+
+::: example
+[]{#ex:krasner label="ex:krasner"} The *Krasner idyll* $\K$ on $\{0, 1\}$ is the idyll with null-ideal $\N[\B^\bullet] \setminus \{1\} = \{1 + 1, 1 + 1 + 1, \dots\}$. The Krasner idyll is the terminal object in the category of idylls.
+:::
+
+::: definition
+If $R$ is a ring or field and $G$ is a subgroup of $R^\times$, then there is an idyll on $G^\bullet = G \cup \{0\}$ which we call a *partial field idyll*. The null-ideal of $G$ is the set of formal sums whose image in $R$ is zero.
+:::
+
+These are called "partial" fields because the sum of two elements of $G^\bullet$ may or may not be in $G^\bullet$ as well. Therefore addition is only partially defined.
+
+::: example
+[]{#def:F1pm label="def:F1pm"} If $G = \{1, -1\} = \Z^\times$ then $N_G = \langle 1 + (-1) \rangle$. This is called the regular partial field (idyll) and is denoted either $\F_{1^2}$ or $\F_1^{\pm}$ in the literature.
+
+More generally, if $G = \mu_n \subset \C^\times$ is the group of $n$-th roots of unity, then $G$ forms an idyllic ordered blueprint called $\F_{1^n}$. This lacks additive inverses if $n$ is odd, but is still field-like.
+:::
+
+::: definition
+[]{#def:hyperfield-idyll label="def:hyperfield-idyll"} If $K$ is a field and $G$ is a subgroup of $K^\times$ then there is an idyll on $K / G$ called a *hyperfield idyll*. The null-ideal $N_{K/G}$ is the set of sums of equivalence classes $[a_1] + \dots + [a_n]$ for which there exists representatives $x_i \in [a_i], i = 1,\dots,n$ for which $x_1 + \dots + x_n = 0$ in $K$.
+:::
+
+::: remark
+[]{#ex:sumset label="ex:sumset"} Partial fields and hyperfields are also thought about in terms of the sum sets $a \boxplus b \coloneqq \{c : a + b - c \in N_B\}$. For partial fields, every sum is either empty or a singleton. For hyperfields, every sum is non-empty. Fields, therefore, are the intersection of partial fields and hyperfields.
+:::
+
+::: remark
+[]{#rem:hyperfield-not-nec-quots label="rem:hyperfield-not-nec-quots"} All of the hyperfield (idyll)s named in this chapter are quotients of some field by a multiplicative group, however there are hyperfields which are not of this form. Christos Massouros was the first to construct an example of such [@Mas]. For the purposes of this chapter, it is sufficient to think only about quotient hyperfields.
+
+For quotients, the sum sets defined in the previous remark can also be defined for an arbitrary number of summands by $$\bigboxplus_i [a_i] = \{a_i' : a_i' \in [a_i]\}.$$
+
+If the hyperfield is not a quotient, then we need to define repeated hyperaddition monadically:
+
+- identify $a$ with $\{a\}$,
+
+- flatten sums, so $$a_0 \boxplus (a_1 \boxplus \dots \boxplus a_n) = \bigcup \{ a_0 \boxplus t : t \in a_1 \boxplus \dots \boxplus a_n \}.$$
+
+Defining hyperfields as idylls ([\[def:hyperfield\]](#def:hyperfield){reference-type="ref+label" reference="def:hyperfield"}) skips having to talk about the monadic laws.
+
+The monadic laws are closely related to a *fissure rule* ([\[rem:fissure-rule\]](#rem:fissure-rule){reference-type="ref+label" reference="rem:fissure-rule"}) for pastures, which we will define later on. We will also reference the monadic laws in [1.4](#sec:hyperfields){reference-type="ref+label" reference="sec:hyperfields"} where we define hyperfields as special kinds of pastures.
+:::
+
+::: example
+As an example, the Krasner idyll $\K$ is a quotient $K/K^\times$ for any field $K$ other than $\F_2$. The idyll of signs $\S$ is the quotient $\R / \R_{> 0}$. The tropical idyll is the quotient of a valued field $K$ with value group $\R$ by the group of elements with valuation $0$.
+
+More generally, if the value group of $K$ is any ordered Abelian group $\Gamma$, then the same quotient $K / v^{-1}(0)$ gives an idyll structure on $\Gamma$ which we will see again in [\[def:OAGidyll\]](#def:OAGidyll){reference-type="ref+label" reference="def:OAGidyll"}. This is *a* tropical idyll but not *the* tropical idyll---a term reserved for $\Gamma = \R$. Instead, we will call these *OAG idylls*.
+:::
+
+::: example
+The *idyll of phases* or *phase idyll* $\P$, is the hyperfield idyll on the quotient $\C / \R_{> 0}$. A sum of phases $\sum e^{i\theta_k}$ belongs to $N_\P$ if there are magnitudes $a_k \in \R_{> 0}$ for which $\sum a_k e^{i\theta_k} = 0$. Equivalently, we can define the null-ideal using convex hulls as $$
+N_{\P} = \left\{ \sum_k e^{i\theta_k} : 0 \in \operatorname{int}\left(\conv_k\left(e^{i\theta_k}\right) \right) \right\},
+$$ where $\operatorname{int}(\conv_k(e^{i\theta_k}))$ is the interior of the convex hull relative to its dimension. E.g. if the convex hull is a line segment, then the interior is a line segment without the endpoints.
+:::
+
+::: remark
+As Bowler and Su point out in a footnote [@BS page 674], there are actually two phase idylls/hyperfields: the quotient $\P = \C / \R_{> 0}$ as defined above, and the one that Viro originally defined [@V1]. The difference is in whether you require $0$ be in the interior of $\conv_k(e^{i\theta_k})$ (our definition) or if it is allowed to lie on the boundary (Viro's definition).
+:::
+
+### Morphisms of Ordered Blueprints
+
+::: definition
+[]{#def:morphism label="def:morphism"} If $B, C$ are two ordered blueprints, a (homo)morphism $f : B \to C$ consists of a morphism of monoids $f^\bullet : B^\bullet \to C^\bullet$ such that the induced map $f : B \to C$ is order-preserving. In particular, for all $x, y, x_i, y_i \in B^\bullet$
+
+- $f^\bullet(xy) = f^\bullet(x) f^\bullet(y)$
+
+- $f^\bullet(0_B) = 0_C$
+
+- $f^\bullet(1_B) = 1_C$
+
+- if $\sum x_i \leqslant \sum y_i$ then $f(\sum x_i) \leqslant f(\sum y_i)$
+:::
+
+::: definition
+A morphism of idylls is a morphism of their corresponding ordered blueprints. I.e. it is a morphism of monoids such that $f(N_B) \subseteq N_C$.
+:::
+
+#### Valuations
+
+Classically, a (rank-$1$) valuation on a field $K$ is a map $v : K \to \R \cup \{\infty\}$ such that
+
+- $v(0) = \infty$,
+
+- $v$ restricts to a group homomorphism $F^\times \to (\R, +)$,
+
+- and for every $a, b \in F$, we have $v(a + b) \ge \min\{v(a), v(b)\}$.
+
+In our language, a valuation in this sense is simply a morphism from a field $K$ (viewed as an idyll) to the tropical idyll $\T$.
+
+We can also substitute $\R$ with any ordered Abelian group (OAG).
+
+::: definition
+An *ordered Abelian group* (OAG) is an Abelian group $(\Gamma, +)$ with a total order $\le$ for which $a \le b$ implies $a + c \le b + c$ for all $a, b, c$.
+:::
+
+::: example
+[]{#ex:lex-order label="ex:lex-order"} On $\R^n$, there is a *lexicographic* or *dictionary* order $\lex$ defined inductively by $(a_1, \dots, a_n) \lex (b_1, \dots, b_n)$ if either $a_1 < b_1$ or $a_1 = b_1$ and $(a_2, \dots, a_n) \lex (b_2, \dots, b_n)$. We will make use of this order in [1.2.2.1](#sec:higher-rank){reference-type="ref+label" reference="sec:higher-rank"}
+:::
+
+::: definition
+The *rank* of an OAG $\Gamma$, is the smallest number $n$ such that $\Gamma$ admits an order-preserving embedding in $(\R^n, \lex)$. The term "higher-rank" means any rank greater than $1$.
+:::
+
+::: definition
+[]{#def:OAGidyll label="def:OAGidyll"} The idyll $\Gamma^\idyll$ is the idyll on $\Gamma^\bullet = \Gamma \cup \{\infty\}$ where
+
+- $\infty$ is the absorbing element
+
+- $0$ is the unit element (writing things additively)
+
+- $\sum a_i \in N_\Gamma$ if and only if the minimum term appears at least twice
+
+We will call this an *OAG idyll*.
+:::
+
+::: definition
+In our framework, a *valuation* $v$ on an idyllic ordered blueprint $B$, is a morphism $v : B \to \Gamma^\idyll$ for some ordered Abelian group $\Gamma$. The letter $v$ will be reserved for a valuation of some kind and usually for the valuation $C \to \Gamma^\idyll$ which appears in the definition of a tropical extension.
+:::
+
+Now we will check that valuations as we have just defined, agree with the usual notion of a Krull valuation as well as illustrate some properties of valuations.
+
+::: proposition
+If $R$ is a ring and $v : R^\idyll \to \Gamma^\idyll$ is a valuation, then
+
+1.  []{#prop:val:monoid label="prop:val:monoid"} $v^\bullet : R^\bullet \to \Gamma^\bullet$ is a monoid homomorphism,
+
+2.  []{#prop:val:zero label="prop:val:zero"} $v^\bullet(0_R) = \infty$,
+
+3.  []{#prop:val:rootsofunity label="prop:val:rootsofunity"} if $u^n = 1_R$ for some $n \ge 1$ then $v^\bullet(u) = 0$,
+
+4.  []{#prop:val:ultrametric label="prop:val:ultrametric"} $v^\bullet(a +_R b) \ge \min\{v^\bullet(a), v^\bullet(b)\}$ for all $a, b \in R$.
+
+5.  []{#prop:val:distinct label="prop:val:distinct"} if $v^\bullet(a) \neq v^\bullet(b)$ then $v^\bullet(a +_R b) = \min\{v^\bullet(a), v^\bullet(b)\}$.
+
+Conversely, a map $v^\bullet : R^\bullet \to \Gamma^\bullet$ with these properties induces a valuation $v : R^\idyll \to \Gamma^\idyll$.
+:::
+
+::: proof
+*Proof.* Properties [\[prop:val:monoid\]](#prop:val:monoid){reference-type="ref" reference="prop:val:monoid"} and [\[prop:val:zero\]](#prop:val:zero){reference-type="ref" reference="prop:val:zero"} follow by definition and Property [\[prop:val:rootsofunity\]](#prop:val:rootsofunity){reference-type="ref" reference="prop:val:rootsofunity"} follows from Property [\[prop:val:monoid\]](#prop:val:monoid){reference-type="ref" reference="prop:val:monoid"}.
+
+For Property [\[prop:val:ultrametric\]](#prop:val:ultrametric){reference-type="ref" reference="prop:val:ultrametric"}, if $c = a +_R b$ in $R$, then $0 \leqslant_R a + b - c$ in $R^\idyll$. Therefore, $v(a + b - c) = v^\bullet(a) + v^\bullet(b) + v^\bullet(c) \in N_\Gamma$ and this, by definition, means that the minimum of $v^\bullet(a), v^\bullet(b), v^\bullet(c)$ occurs at least twice. It is impossible therefore, to have $v^\bullet(c) < \min\{v^\bullet(a), v^\bullet(b)\}$.
+
+Property [\[prop:val:distinct\]](#prop:val:distinct){reference-type="ref" reference="prop:val:distinct"} follows because if the minimum of $v^\bullet(a), v^\bullet(b), v^\bullet(a +_R b)$ needs to occur at least twice and $v^\bullet(a) \neq v^\bullet(b)$, then $v^\bullet(a +_R b)$ must be equal to the minimum of $v^\bullet(a), v^\bullet(b)$.
+
+Conversely, suppose $v^\bullet$ satisfies these properties and $0 \leqslant \sum x_i$ in $R^\idyll$---meaning $\sum_R x_i = 0_R$ in $R$ and we may assume that at least one of the $x_i$'s are nonzero or else there is nothing to show. Given this, we know that the minimum of the quantities $v^\bullet(x_i)$ occurs at least twice because otherwise $v^\bullet(\sum_R x_i) = \min v^\bullet(x_i)$ by property [\[prop:val:distinct\]](#prop:val:distinct){reference-type="ref" reference="prop:val:distinct"}. But $v^\bullet(\sum_R x_i) = v^\bullet(0_R) = \infty \neq \min \{v^\bullet(x_i)\}$. So we conclude that the minimum occurs at least twice and hence $0 \leqslant \sum v^\bullet(x_i)$ in $\Gamma^\idyll$. ◻
+:::
+
+::: remark
+A more general definition of valuations exists where the source and target can be any ordered blueprint [@LSTT Section 3], [@L Chapter 6].
+:::
+
+### Images, Equalizers and Subblueprints {#sec:cat-constructions}
+
+We will now define a few categorical constructions which are useful in our constructions---particularly for describing tropical extensions.
+
+::: definition
+[]{#def:subblueprint label="def:subblueprint"} A *subblueprint* $B$ of an ordered blueprint $C$ is a submonoid $B^\cdot \subseteq C^\bullet$, such that if $\sum x_i \leqslant \sum y_i$ in $B$ then $\sum x_i \leqslant \sum y_i$ in $C$. The subblueprint is *full* if the converse holds: if $\sum x_i$ and $\sum y_i \in B$ then $\sum x_i \leqslant \sum y_i$ in $C$ if and only if $\sum x_i \leqslant \sum y_i$ in $B$.
+:::
+
+::: remark
+A full subblueprint is determined entirely by the submonoid $B^\bullet \subseteq C^\bullet$ and we will call this an *induced* subblueprint.
+:::
+
+::: definition
+If $f : B \to C$ is a morphism of ordered blueprints, its *image* is the subblueprint $\im(f)$ on the monoid $\im(f)^\bullet = f(B^\bullet) \subseteq C^\bullet$, where $\sum f^\bullet(x_i) \leqslant \sum f^\bullet(y_i)$ in $\im(f)$ if and only if $\sum x_i \leqslant \sum y_i$ in $B$.
+:::
+
+::: definition
+Given two maps $f, g : B \to C$, their *equalizer*, $\eq(f, g)$, is the induced subblueprint of $B$ on $\eq(f,g)^\bullet = \{x \in B^\bullet : f(x) = g(x)\}$.
+:::
+
+::: definition
+If $v : C \to \Gamma^\idyll$ is a valuation on an idyll $C$, we define a morphism $1 : C \to \Gamma^\idyll$ by $1^\bullet(x) = 1_{\Gamma^\idyll}$ if $x \neq 0_C$ and $1^\bullet(0_C) = 0_{\Gamma^\idyll}$. This is a morphism because idylls have proper null-ideals, meaning if $\sum x_i \in N_C$ then there are at least two nonzero $x_i$'s, and so $1\left( \sum x_i \right) \in N_\Gamma$ since the minimum occurs at least twice.
+:::
+
+We can also describe the morphism $1$ as the composition of the sequence $C \xrightarrow{v} \Gamma^\idyll \to \K \to \Gamma^\idyll$.
+
+## Polynomial and Tropical Extensions {#sec:extensions}
+
+Let us turn our attention next to generalizing polynomial rings to polynomials over idylls. Remember that additive relations in idylls are encoded by an ideal in some free semiring. The terms in those additive relations form a monoid. This suggests the following definition.
+
+::: definition
+[]{#def:poly-ext label="def:poly-ext"} Let $B$ be an idyll with monoid $B^\bullet$ and null-ideal $N_B \subset \N[B^\bullet]$. The *polynomial extension* of $B$ is an idyllic ordered blueprint, which we call $B[x]$. Its underlying monoid is $$
+B[x]^\bullet = \{bx^n : b \in B^\bullet, n \in \N\} / \langle 0x^n \equiv 0 : n \in \N \rangle
+$$ with multiplication given by $(bx^m)(cx^n) = (bc)x^{m + n}$. The null-ideal of $B[x]$ is the ideal in $\N[B[x]^\bullet]$ which is generated by $N_B$.
+:::
+
+::: definition
+[]{#def:poly label="def:poly"} When we say a *polynomial*, we mean that which might otherwise be called a *pure polynomial*. A (pure) polynomial is an element of $\N[B[x]^\bullet]$ for which there is at most one term in each degree. E.g. $x + x^2 + x^5$ is a polynomial but $x + x + x$ is not.
+:::
+
+::: remark
+The idea to use ordered blueprints as a framework for polynomial algebras was mentioned in Baker and Lorscheid's work [@BL Appendix A]. The ordered blueprint construction rectifies some shortcomings that arise from trying to create algebras over hyperfields naïvely such as failing to be associative or free.
+:::
+
+A related construction to polynomial extensions is that of a split tropical extension.
+
+::: definition
+[]{#def:split-extension label="def:split-extension"} Let $B$ be an idyll and let $\Gamma$ be an OAG. Form the pointed group $$
+B[\Gamma]^\bullet = \{bt^\gamma : b \in B^\bullet, \gamma \in \Gamma\} / \langle 0t^\gamma \equiv 0 : \gamma \in \Gamma \rangle
+$$ with multiplication given by $(b_1t^{\gamma_1})(b_2t^{\gamma_2}) = (b_1b_2) t^{\gamma_1 \gamma_2}$.
+
+The null-ideal of $B[\Gamma]$ is the set of all formal sums $\sum a_it^{\gamma_i}$ such that if we let $I = \{i : \gamma_i \text{ is minimum}\}$ then $\sum_I a_i \in N_B$.
+:::
+
+Split tropical extensions come with a natural valuation map $v : B[\Gamma] \to \Gamma^\idyll$ given by $v^\bullet(bt^\gamma) = \gamma$. For split tropical extensions, there is a splitting $\Gamma \to B[\Gamma]^\times$ given by $\gamma \mapsto t^\gamma$.
+
+::: remark
+Going forward, we will often drop the '$t$' from the notation and simply write $b^\gamma$ instead of $bt^\gamma$ and $1^\gamma$ instead of $t^\gamma$. This helps avoid confusing $B[\Gamma]$ with a polynomial extension since $B[\Gamma]$ has some additional relations on it beyond those of just polynomials.
+:::
+
+More generally, a tropical extension is any idyll which fits into an exact sequence with $B$ and $\Gamma$ and with similar rules about the null-ideal as for split extensions.
+
+::: remark
+From [1.1.3](#sec:cat-constructions){reference-type="ref+label" reference="sec:cat-constructions"}, to say that $\im(\iota) = \eq(v, 1)$ means that $0 \leqslant \sum x_i$ in $B$ if and only if $0 \leqslant \sum \iota^\bullet(x_i)$ in $\eq(v, 1) \subseteq C$. I.e. $\im(\iota)$ is a full subblueprint of $C$. Because of this, we can safely make the assumption that $B^\bullet \subseteq C^\bullet$ and $\iota$ is the identity.
+:::
+
+::: remark
+Tropical extensions of idylls are closely related to tropical extensions for semiring with a symmetry [@AGG] or for semiring systems [@R; @AGT]. For hypergroups and (skew) hyperfields, tropical extensions appear as a semidirect product in the work of Bowler and Su [@BS].
+:::
+
+::: remark
+Tropical extensions have "levels" $B^\gamma = \{c \in C : v^\bullet(c) = \gamma\}$, which are not-necessarily-canonically isomorphic to $B^\times$, and $B^0$ which *is* canonically isomorphic to $B^\times$. The relations on $B^\gamma$ are uniquely determined by the torsor action $B^0 \times B^\gamma \to B^\gamma$. (See also [1.2.2.2](#sec:non-split-case){reference-type="ref+label" reference="sec:non-split-case"}.)
+
+Additionally, to say that a relation $\sum a_i \in N_C$ holds if and only if it holds among the minimal valuation terms, means that if we have a sum like $a - a \in N_C$ then $a - a + b \in N_C$ for any element $b$ of larger valuation. In other words, the sum set $a \boxplus (-a)$ from [\[ex:sumset\]](#ex:sumset){reference-type="ref+label" reference="ex:sumset"} contains every element whose valuation is strictly larger than $v^\bullet(a)$.
+
+These properties about levels and sum sets are the basis for how Bowler and Su describe their semidirect product. We will give a formal proof of this equivalence in [1.4](#sec:hyperfields){reference-type="ref+label" reference="sec:hyperfields"}.
+:::
+
+::: remark
+By Bowler and Su's classification [@BS Theorem 4.17], if $B$ is either $\K$ or $\S$ then every tropical extension by $B$ is split.
+:::
+
+::: example
+The tropical idyll $\T = \K[\R]$ is a split tropical extension of $\R$ by $\K$. The only caveat is a slight change of notation: we defined elements of $\T^\times$ as real numbers but we defined elements of $\K[\R]^\times$ as being of the form $1^\gamma$ where $\gamma$ is a real number.
+
+For instance, the sum $0 + 0 + 1$ in $N_\T$ corresponds to $1^0 + 1^0 + 1^1$ in $\K[\R]$. This is in $N_{\K[\R]}$ because if we take the sum of the coefficients of the minimum terms, we get $1 + 1 \in N_\K$.
+:::
+
+::: example
+Every OAG idyll is a tropical extension in a natural way: $\Gamma^\idyll = \K[\Gamma]$ (again with a change of notation). For example, we have higher-rank tropical idylls such as $\T_n \coloneqq (\R^n, \lex)^\idyll = \K[\R^n]$. Moreover, there is a natural isomorphism $\T_m[\R^n] = \T_{m + n}$ ([\[ex:tropext-firstexamples\]](#ex:tropext-firstexamples){reference-type="ref+label" reference="ex:tropext-firstexamples"}).
+:::
+
+::: example
+[]{#ex:trop-reals label="ex:trop-reals"} Extensions by $\S$ give signed tropical extensions. For instance, $\TR = \S[\R]$ is the tropical real idyll/hyperfield which was first introduced by Oleg Viro [@V2].
+
+The null-ideal of $\TR$ is given by sums where the minimum terms appear at least twice and with at least one positive and one negative term among them. E.g. $t + (-1)t + t^2$ has one positive minimum term, $t$, and one negative minimum term, $(-1)t$.
+:::
+
+::: example
+Extensions by $\P$ give phased tropical extensions. For example, $\TP = \TC = \P[\R]$ is the tropical phase idyll or tropical complex idyll. This was also introduced as a hyperfield by Viro (*ibid.*).
+:::
+
+:::: remark
+[]{#rem:not-pullback label="rem:not-pullback"} For the tropical reals, there is a map $\operatorname{sign} : \TR \to \S$ which gives the sign of the leading coefficient. It is tempting to think that $\TR$ is isomorphic to the pullback
+
+::: center
+:::
+
+but this is not the case. In $\S \times_\K \T$, we have the relation $0 \leqslant 1^0 + 1^0 + (-1)^1$ because its images in $\S$ and $\T$ are relations. However, this is not a relation in $\TR$ since among the terms of minimal valuation, they are all positive.
+
+See [@L Section 5.5] for a discussion of various (co)limits in the category of ordered blueprints.
+::::
+
+### Newton Polygons and Initial forms
+
+#### Newton Polygons {#sec:newt-poly}
+
+Associated to polynomials over a tropical extension or over a valued field, is an object called the Newton polygon. To define this, we require a rank-$1$ valuation $v : B \to \T$.
+
+::: definition
+We define a *lower inequality* on $\R^2$ to be an inequality of the form $\langle u, x \rangle \ge c$ for some $c \in \R$ and some $u$ is in the upper half plane: $u \in \{ (u_1, u_2) : u_2 \ge 0 \}$. Every lower inequality creates a halfspace $H(u, c) = \{x : \langle u, x \rangle \ge c\}$.
+
+Given a set of points $S \subset \R^2$, its *Lower Convex Hull* is defined as the intersection of the halfspaces containing $S$, where $u = (u_1, u_2)$ is in the upper half plane: $$
+\LCH(S) = \bigcap \{ H(u, c) : S \subseteq H(u, c), u_2 \ge 0 \}.
+$$
+:::
+
+::: definition
+Let $v : B \to \T$ be a valuation on $B$ and let $f \in B[x], f = \sum_I b_i x^i$ be a polynomial. The *Newton polygon* of $f$ is $$
+\newt(f) = \LCH\left( \{(i, v^\bullet(b_i)) : i \in I \} \right).
+$$ Additionally, by an *edge* of the Newton polygon, we will always mean a bounded edge.
+:::
+
+::: example
+[]{#ex:newt-poly label="ex:newt-poly"} Consider the polynomial $f = 2 + 1x + 0x^2 + 0x^3 + 2x^4 + 1x^5 \in \T[x]$, where $v : \T \to \T$ is the identity. The Newton polygon of $f$ is shown in [1.3](#fig:newt-poly){reference-type="ref+label" reference="fig:newt-poly"}.
+:::
+
+```latex
+\begin{figure}[htbp]
+    \centering
+
+    \begin{tikzpicture}
+        \filldraw [fill=black!10, draw=black] (0,2.5) -- (0,2) -- (2,0) -- (3,0) -- (5,1) -- (5,2.5);
+        \foreach \x/\y in {0/2, 1/1, 2/0, 3/0, 4/2, 5/1}
+            \filldraw (\x,\y) circle (0.5mm);
+    \end{tikzpicture}
+
+    \caption{Newton polygon of $f$ in \autoref{ex:newt-poly}}
+    \label{fig:newt-poly}
+\end{figure}
+```
+
+### Initial Forms
+
+Now we will define a "leading coefficient" and initial form operator for tropical extensions. First, for split extensions, we take the following definition.
+
+::: definition
+[]{#def:split-lc-in label="def:split-lc-in"} For the split extension $B[\Gamma]$, define $\lc^\bullet : B[\Gamma]^\bullet \to B^\bullet$ by $\lc^\bullet(b^\gamma) = b$. This does not induce a morphism of ordered blueprints (c.f. [\[rem:not-pullback\]](#rem:not-pullback){reference-type="ref+label" reference="rem:not-pullback"}).
+
+If $\gamma \in \Gamma$, define $\In_\gamma : B[\Gamma][x] \to B[x]$ by $$
+\In_\gamma\left( \sum b_i^{\gamma_i} x^i \right) = \sum_I \lc^\bullet(b_i^{\gamma_i}) x^i
+$$ where $I = \{i : \gamma_i + i\gamma \text{ is minimal}\}$.
+:::
+
+::: example
+[]{#ex:initial-form label="ex:initial-form"} Consider the polynomial $f = 2 + 1x + 0x^2 + 0x^3 + 2x^4 + 1x^5 \in \T[x]$ from [\[ex:newt-poly\]](#ex:newt-poly){reference-type="ref+label" reference="ex:newt-poly"}, whose Newton polygon is shown in [1.3](#fig:newt-poly){reference-type="ref+label" reference="fig:newt-poly"}.
+
+The Newton polygon of $f$ has edges of slope $-1, 0, \frac12$ and the corresponding initial forms are $\In_1 f = 1 + x + x^2, \In_0 f = x^2 + x^3$ and $\In_{-1/2} f = x^3 + x^6 \in \K[x]$. All other initial forms of $f$ are monomials.
+:::
+
+#### Newton Polygons for Higher-Rank {#sec:higher-rank}
+
+Consider a polynomial $f = \sum b_ix^i$ with coefficients in $\T_n = \K[\R^n] = (\R^n, \lex)^\idyll$, where $\lex$ is the lexicographic order from [\[ex:lex-order\]](#ex:lex-order){reference-type="ref+label" reference="ex:lex-order"}. Or, more generally, we could have coefficients in $B$, where $B$ is equipped with a valuation $v : B \to \T_n$. In the previous section, we gave a definition of an initial form $\In_{\gamma}(f)$ which covers this, but the connection to Newton polygons is less clear. To figure out how to define this, we are going to consider a sequence of rank-$1$ valuations using the natural identity $\T_n = \T_{n-1}[\R]$.
+
+Define $v_n : \T_n \to \T$ as the valuation on $\T_{n-1}[\R]$. Explicitly, given $\gamma = (\gamma_1, \dots, \gamma_n) \in (\R^n, \lex)$, we have $v_n(\gamma) = \gamma_1$. Let $\In^{v}_\gamma$ denote the initial form operator with respect to an extension $B[\Gamma] \xrightarrow{v} \Gamma$. So, for example, $\In^{v_n}_{\gamma_1}$ means we are considering $\T_n$ as an extension of $\R$ by $\T_{n-1}$ rather than as an extension of $\R^n$ by $\T_0 = \K$. With this, we have the following lemma.
+
+::: lemma
+[]{#lem:inductive-in label="lem:inductive-in"} With the notation as above, we have $$
+\In^v_\gamma(f) = \In^{v_1}_{\gamma_n}( \cdots \In^{v_{n-1}}_{\gamma_2}(\In^{v_n}_{\gamma_1}(f))).
+$$
+:::
+
+Therefore, when we consider a higher-rank valuation, we are thinking about a sequence of Newton polygons rather than one Newton polytope.
+
+::: proof
+*Proof.* This is an inductive statement, so to simplify notation, we will use $n = 2$ to illustrate.
+
+Let $f = \sum (a_i, b_i)x^i \in \T_2[x]$ and let $\gamma = (\lambda, \mu) \in \T_2^\times$. Let $I = \{i : (a_i, b_i) + i(\lambda, \mu) \text{ is minimal}\}$ and let that minimal value be $(\lambda_0, \mu_0)$. Next, let $I_1 = \{i : a_i + i\lambda \text{ is minimal}\}$ and let that minimal value be $\lambda_0'$. First, we claim that $\lambda_0' = \lambda_0$.
+
+If not, then we must have $\lambda_0' < \lambda_0$ or else $\lambda_0$ would be minimal minimal for $I_1$ as well. Now if $(\lambda_0, \mu_0) = (a_{i_0}, b_{i_0}) + i_0(\lambda, \mu)$ and $\lambda_0' = a_{i_1} + i_1\lambda$, then by definition ([\[ex:lex-order\]](#ex:lex-order){reference-type="ref+label" reference="ex:lex-order"}), it must be that $\lambda_0' \ge \lambda_0$ or else $(a_{i_1}, b_{i_1}) + i_1(\lambda,\mu) <_{\rm lex} (\lambda_0, \mu_0)$ and this contradicts minimality.
+
+Now define $I_2 = \{i \in I_1 : b_i + i\mu \text{ is minimal}\}$, and we have likewise that this minimal value is $\mu_0$. I.e. we have $I_2 = I$. Putting this together, we have $$
+\In^v_{(\lambda, \mu)} f = \sum_I x^i = \In^{v_2}_\mu\left( \sum_{I_1} b_ix^i \right) = \In^{v_2}_\mu (\In^{v_1}_{\lambda}(f)). \qedhere
+$$ ◻
+:::
+
+If the coefficients were in $B[\R^n]$ rather than $\T_n = \K[\R^n]$, then everything works the same by changing notation from $\sum \gamma_i x^i = \sum (1_{\K})^{\gamma_i} x^i$ to $\sum c_i^{\gamma_i} x^i$.
+
+::: remark
+[\[lem:inductive-in\]](#lem:inductive-in){reference-type="ref+label" reference="lem:inductive-in"} demonstrates that we can apply [\[thm:split\]](#thm:split){reference-type="ref+label" reference="thm:split"} inductively by considering a sequence of rank-1 extensions.
+:::
+
+#### The Non-Split Case {#sec:non-split-case}
+
+If $C \in \Ext^1(\Gamma, B)$ is a non-split extension, then the leading coefficient map is no longer well defined because we can no longer simply divide by $t^\gamma$. Instead, for every fixed element $c_0 \in C^\times$ with $v^\bullet(c) = \gamma$, we get a map $\{c \in C^\times : v^\bullet(c) = \gamma\} \to B^\times$ by dividing by $c_0$ and this map depends on the choice of $c_0$, i.e. this is a torsor for $B^\times$.
+
+::: definition
+[]{#def:torsors label="def:torsors"} Let $C \in \Ext^1(\Gamma, B)$ be a tropical extension. Because the sequence $B^\times \to C^\times \to \Gamma$ is exact, there is a natural identification of $B^\times$ with the group $B^0 \coloneqq \{c \in C^\times : v^\bullet(c) = 0\}$. More generally, let us define $B^\gamma = \{c \in C^\times : v^\bullet(c) = \gamma\}$ and $B^\infty = \{0_C\}$. This gives a grading $C^\bullet = \bigcup_{\gamma \in \Gamma^\bullet} B^\gamma$ where multiplication is graded: $\cdot : B^{\gamma} \times B^{\gamma'} \to B^{\gamma + \gamma'}$. In particular, the pairing $B^0 \times B^\gamma \to B^\gamma$ makes $B^\gamma$ into a $B^0$-torsor.
+
+We will define the leading coefficient map $\lc^\bullet : C^\bullet \to \bigcup_{\gamma \in \Gamma^\bullet} B^\gamma$ which literally is the identity, but we give a name to this to keep the notation consistent. This also helps remind us that the output is in a specific torsor for $B$.
+:::
+
+So now, instead of having initial forms with coefficients in $B$, the coefficients will be in one of these torsors.
+
+::: definition
+[]{#def:nonsplit-in label="def:nonsplit-in"} Let $C \in \Ext^1(\Gamma, B)$ be a tropical extension and let $f = \sum c_ix^i \in C[x]$ be a polynomial. Let $a \in C$ be a root of $f$ with valuation $\gamma_1$ and let $\gamma_0 = \min\{v^\bullet(c_i) + i\gamma_1\}$. We will say that $a$ *corresponds to the line* $\ell = \{\gamma_0 - i \gamma_1 : i \in \N\}$.
+
+Let $I = \{i : v^\bullet(c_i) = \gamma_0 - i \gamma_1 \}$. We define the initial form with respect to $a$ (rather than with respect to $\gamma_1$) as $$
+\In_a(f) = \sum_{i \in I} \lc^\bullet(c_i)(ax)^i \in B^{\gamma_0}[x].
+$$
+:::
+
+::: remark
+[]{#rem:initial-forms-identity label="rem:initial-forms-identity"} For split extensions, we have two initial forms. First, we have $\In_\gamma f \in B[x]$ from [\[def:split-lc-in\]](#def:split-lc-in){reference-type="ref+label" reference="def:split-lc-in"}. Second, we have $\In_{a} f \in B^{\gamma_0}[x]$ from [\[def:nonsplit-in\]](#def:nonsplit-in){reference-type="ref+label" reference="def:nonsplit-in"}. These two polynomials are related via the natural identification $B^\times = B^0$ and the identity $$
+\In_\gamma f = 1^{-\gamma_0} \In_{1^\gamma} f.
+$$
+
+Additionally, if $a = b^\gamma$, then $$
+\In_{b^\gamma} f(x) = \In_{1^\gamma} f(bx).
+$$
+:::
+
+## Factoring Polynomials and Multiplicities over Idylls {#sec:factoring}
+
+We now investigate factoring and multiplicities. First, we will do this for $B[x]$ and show that these notions are an extension to idylls of the Baker-Lorscheid multiplicity operator for hyperfields. Second, we will define this for $B^{\gamma_0}[x]$ and we will see that all the ways to identify $B^{\gamma_0} \cong B$ lead to the same multiplicities and factors.
+
+### Roots of Polynomials
+
+There are two serviceable definitions of what it means for a polynomial to have a root. Classically, we can say that $f(x)$ has a root $a$ if $f(a) = 0$ or if $(x - a) \mid f(x)$. For idylls, we will take the latter as the definition and explain in which context the two definitions agree.
+
+::: definition
+[]{#def:root label="def:root"} Let $f(x) = \sum_{i = 0}^n c_ix^i$ be a polynomial over an idyll $B$ and let $a \in B^\bullet$. We will say that $a$ is a *root* of $f$ if there exists a *factorization* $0 \leqslant f(x) - (x - a)g(x)$ for some polynomial $g(x) = \sum d_i x^i$. I.e. if $0 \leqslant c_i - d_{i - 1} + ad_i$ for all $i$ (treating the coefficients as infinite sequences with a finite support).
+:::
+
+::: definition
+[]{#def:curlyeq label="def:curlyeq"} It will be convenient to define a relation $\preccurlyeq$ by $x \preccurlyeq y$ if $0 \leqslant -x + y$. So we will write factorizations as $f(x) \preccurlyeq (x - a)g(x)$ and $c_i \preccurlyeq d_{i - 1} - ad_i$.
+:::
+
+There is a context in which [\[def:root\]](#def:root){reference-type="ref+label" reference="def:root"} is equivalent to $0 \leqslant f(a)$, called *pastures*. There are a few equivalent definitions of pastures in the literature, we give one of them here.
+
+::: definition
+An ordered blueprint is *reversible* if it contains an element $\epsilon = \epsilon_B$ such that $\epsilon^2 = 1$, we have the relation $0 \leqslant 1 + \epsilon$, and such that if $a, b \in B^\bullet, x \in \N[B^\bullet]$ then $a \leqslant b + x$ implies $\epsilon b \leqslant \epsilon a + x$. By [@L Lemma 5.6.34], $\epsilon$ is unique and so is any additive inverse of $a$ for any $a \in B^\bullet$. As with idylls, we will write $-1$ and $-a$ instead of $\epsilon$ and $\epsilon a$.
+
+A *pasture* is a reversible ordered blueprint generated by relations of the form $a \leqslant b + c$ with $a, b, c \in B^\times$ as well as the relation $0 \leqslant 1 + (-1)$.
+:::
+
+::: remark
+If $B$ is a pasture, its idyllic part $B^\idyll$ satisfies an axiom known as *fusion* where if $a \in B^\bullet$ and $x, y \in \N[B^\bullet]$ then $0 \leqslant x + a$ and $0 \leqslant y - a$ implies $0 \leqslant x + y$.
+:::
+
+::: proof
+*Proof.* By reversibility, $0 \leqslant x + a$ implies $-a \leqslant x$ and $0 \leqslant y - a$ implies $a \leqslant y$. Adding these together, we have $$
+0 \leqslant (-a) + a \leqslant x + y. \qedhere
+$$ ◻
+:::
+
+::: remark
+The fusion rule is discussed in detail in a paper of Baker and Zhang [@BZ]. It is possible to define a pasture as an idyll generated by three-term relations $0 \leqslant a + b + c$ and fusion (the idyllic part of what we have just defined). Just looking at idylls generated by three-term relations but without the fusion axiom gives a *nonequivalent* definition of pasture such as [@BL2 Definition 6.19].
+:::
+
+::: remark
+[]{#rem:fissure-rule label="rem:fissure-rule"} If $B$ is a pasture, then we can break apart longer relations into three-term relations inductively. This procedure is known as *fissure*. If $a_i \in B^\bullet$ and $a_0 \leqslant a_1 + \dots + a_n$ then there exists a $t \in B^\bullet$ for which $a_0 \leqslant a_1 + t$ and $t \leqslant a_2 + \dots + a_n$. A consequence of fissure is that $0 \leqslant a + b + c$ if and only if $-a \leqslant b + c$. A consequence of that consequence is that we can recover a pasture from its idyllic part.
+
+Because of this, we can also view pastures as a subcategory of idylls. Moreover, the relation $\preccurlyeq$ is the same as $\leqslant$ for pastures.
+:::
+
+For pastures, the two definitions of "$a$ is a root of $f$" are equivalent. The proof of this is a translation of Lemma A in [@BL] to the language of pastures.
+
+::: proposition
+[]{#prop:pasture-equivalence label="prop:pasture-equivalence"} If $B$ is a pasture and $f \in B[x]$ is a polynomial, then for any $a \in B^\bullet$, $0 \leqslant f(a)$ if and only if there exists a polynomial $g \in B[x]$ for which $f(x) \leqslant (x - a)g(x)$.
+:::
+
+::: proof
+*Proof.* First, if $a = 0$ then $f(0) = a_0$ and we have $f(0) = a_0 \geqslant 0$ if and only if each term in $f(x)$ is a multiple of $x$ and we can factor $f(x) = xg(x)$.
+
+Second, if $a \neq 0$, then by [\[rem:fissure-rule\]](#rem:fissure-rule){reference-type="ref+label" reference="rem:fissure-rule"}, $f(a) \geqslant 0$ means that there exists a sequence $t_1, t_2, \dots, t_n$ where $t_n = a^n$ and $$\begin{equation}
+ \label{eq:factor-coef-equations}
+        0 \leqslant b_0 + t_1 \text{ and } t_i \leqslant b_ia^i + t_{i + 1}, \text{ for } i = 1,\dots,n-1.
+\end{equation}$$ In particular, we have the following sequence of inequalities: $$\begin{equation}
+ \label{eq:ev-is-zero}
+        0 \leqslant b_0 + t_1 \leqslant b_0 + b_1a + t_2 \leqslant \cdots \leqslant b_0 + b_1a + \dots + b_{n-1}a^{n-1} + a^n.
+\end{equation}$$
+
+Now, let us define a sequence $c_0, \dots, c_{n-1}$ by the equations $-a^ic_i = t_{i + 1}$ for $i = 0, \dots, n - 1$. Then the inequalities in [\[eq:factor-coef-equations\]](#eq:factor-coef-equations){reference-type="eqref" reference="eq:factor-coef-equations"} say $$
+0 \leqslant b_0 - c_0, \text{ and } -a^{i-1}c_{i-1} \leqslant b_ia^i - a^ic_i \iff b_i \leqslant c_i - ac_{i - 1}.
+$$ These are exactly the inequalities which say that $f(x) \leqslant (x - a)g(x)$ where $g(x) = \sum c_ix^i$.
+
+Conversely, if we know that $f(x) \leqslant (x - a)g(x)$, then we can go backwards and construct a sequence $t_i$ such that the chain of inequalities in [\[eq:ev-is-zero\]](#eq:ev-is-zero){reference-type="eqref" reference="eq:ev-is-zero"} hold. ◻
+:::
+
+### Multiplicities
+
+Let us return back to idylls and recall the definition of multiplicities.
+
+Examples of factorizations are given in [\[sec:factorization\]](#sec:factorization){reference-type="ref+label" reference="sec:factorization"}.
+
+#### Morphisms and multiplicities
+
+The next task is to show that morphisms preserve factorizations and hence multiplicities cannot decrease after applying a morphism. Additionally, we will verify that under isomorphism, multiplicities are the same, and we will apply this to define multiplicities for initial forms.
+
+::: proposition
+[]{#prop:mult-morph label="prop:mult-morph"} Let $\vf : B \to B'$ be a morphism between two idylls. Let $f = \sum b_i x^i \in B[x]$ be a polynomial, let $a \in B^\bullet$ and let $a' = \vf(a), b_i' = \vf(b_i)$. Then $$
+\mult^B_a(f) \le \mult^{B'}_{a'}(\vf(f)),
+$$ where $\vf(f) = \sum b_i'x^i \in B'[x]$.
+:::
+
+::: lemma
+A morphism $\vf : B \to B'$ induces a morphism $\vf : B[x] \to B'[x]$ which is multiplicative. I.e. if $f \preccurlyeq gh$ then $\vf(f) \preccurlyeq \vf(g)\vf(h)$.
+:::
+
+::: proof
+*Proof.* Let us use the notation $a'$ for $\vf(a)$. It is a simple exercise to verify that $(ax^n)' \coloneqq a'x^n$ is a morphism between the two polynomial extensions $B[x]$ and $B'[x]$.
+
+To see that this morphism is multiplicative, first break apart the relation on $B[x]$ into a collection of relations on $B$ as follows: $$
+\sum a_kx^k \preccurlyeq \left( \sum b_i x^i \right)\left( \sum c_jx^j \right) \iff a_k \preccurlyeq \sum_{i + j = k} b_ic_j \text{ for all } k.
+$$ Now apply $\vf$ everywhere to obtain $$
+a_k' \preccurlyeq \sum_{i + j = k} b_i'c_j' \text{ for all } k \implies \sum a_k'x^k \preccurlyeq \left( \sum b_i' x^i \right)\left( \sum c_j'x^j \right). \qedhere
+$$ ◻
+:::
+
+This result was first stated for hyperfields in [@G Lemma 3.1]. [\[prop:mult-morph\]](#prop:mult-morph){reference-type="ref+label" reference="prop:mult-morph"} follows by applying this lemma to a sequence of factorizations of $f$ of maximal length.
+
+Next, we look at how monomial transformations interact with multiplicities.
+
+::: lemma
+[]{#lem:monomial-trans-mult label="lem:monomial-trans-mult"} Let $\vf : B[x] \to B[x]$ be a monomial transformation given by $x \mapsto cx$. Then for any polynomial $f \in B[x]$ and $a \in B$, $$
+\mult^B_a (\vf(f)) = \mult^B_{ac} (f).
+$$
+:::
+
+::: proof
+*Proof.* The proof of this lemma is similar to the proof of [\[prop:mult-morph\]](#prop:mult-morph){reference-type="ref+label" reference="prop:mult-morph"}. First, we see that a factorization $f(x) \preccurlyeq (x - ca) g(x)$ yields a factorization $$
+f(cx) \preccurlyeq (cx - ca) g(cx) = (x - a) [cg(cx)].
+$$ Then, we apply induction to obtain $\mult^B_{ac} (f) \leq \mult^B_{c} (\vf(f))$. The opposite inequality follows by considering the inverse transformation $x \mapsto c^{-1}x$. ◻
+:::
+
+::: definition
+[]{#def:nonsplit-in-mult label="def:nonsplit-in-mult"} Let $C \in \Ext^1(\Gamma, B)$, let $f \in C[x]$ be a polynomial, and let $a \in C^\bullet$ be a root of $f$ with valuation $\gamma_1$ and corresponding to the line $\ell = \{ \gamma_0 - i\gamma_1 : i \in \N\}$.
+
+We have $\In_a f \in B^{\gamma_0}[x]$ and by [\[lem:monomial-trans-mult\]](#lem:monomial-trans-mult){reference-type="ref+label" reference="lem:monomial-trans-mult"}, the monomial substitution $x \mapsto ax$ in the definition of $\In_a f$ ([\[def:nonsplit-in\]](#def:nonsplit-in){reference-type="ref" reference="def:nonsplit-in"}) does not affect the multiplicity. Additionally, for any $c \in B^{\gamma_0}$, multiplication by $c^{-1}$ gives an isomorphism $B^{\gamma_0} \to B^0 = B^\times$ which again preserves multiplicity. Therefore, the quantity $$
+\mult^B_{\lc^\bullet(a)}(\In_a f) \coloneqq \mult^{C}_1(c^{-1} \In_a f)
+$$ is well-defined. We take this as the general definition of a multiplicity for an initial form.
+:::
+
+For split extensions, this multiplicity agrees with the multiplicity of the initial form defined in [\[def:split-lc-in\]](#def:split-lc-in){reference-type="ref" reference="def:split-lc-in"}. This extends [\[rem:initial-forms-identity\]](#rem:initial-forms-identity){reference-type="ref+label" reference="rem:initial-forms-identity"}.
+
+::: proposition
+[]{#prop:equivalent label="prop:equivalent"} If $C = B[\Gamma]$ is a split extension, and $a \in C^\bullet$ has valuation $\gamma$, then $\mult^B_{\lc^\bullet(a)}(\In_a f)$ as defined in [\[def:nonsplit-in-mult\]](#def:nonsplit-in-mult){reference-type="ref" reference="def:nonsplit-in-mult"} is equal to $\mult^B_{\lc^\bullet(a)}(\In_\gamma f)$ as defined in [\[def:mult\]](#def:mult){reference-type="ref" reference="def:mult"}.
+:::
+
+::: proof
+*Proof.* From [\[rem:initial-forms-identity\]](#rem:initial-forms-identity){reference-type="ref+label" reference="rem:initial-forms-identity"}, if $a = b^\gamma$, then $$
+\In_a f(x) = \In_{1^\gamma} f(bx) = 1^{\gamma_0} \In_{\gamma} f(bx).
+$$ Next, from [\[def:nonsplit-in-mult\]](#def:nonsplit-in-mult){reference-type="ref+label" reference="def:nonsplit-in-mult"}, we defined $$
+\mult^B_{\lc^\bullet(a)} (\In_a f) = \mult^{B[\Gamma]}_1 \left(1^{-\gamma} \In_{1^\gamma} f(bx) \right) = \mult^{B[\Gamma]}_1 \left(\In_{\gamma} f(bx) \right).
+$$ We want to check that computing this multiplicity in $B[\Gamma][x]$ rather than in $B[x]$ makes no difference.
+
+First, since $B$ embeds in $B[\Gamma]$, we have an inequality $$
+\mult^{B}_1 \left(\In_{\gamma} f(bx) \right) \le \mult^{B[\Gamma]}_1 \left(\In_{\gamma} f(bx) \right)
+$$ by [\[prop:mult-morph\]](#prop:mult-morph){reference-type="ref+label" reference="prop:mult-morph"}.
+
+Second, suppose we have some factorization $\In_{\gamma} f(bx) \leqslant (x - 1)g(x)$ in $B[\Gamma][x]$. And now remember that by definition of $N_{B[\Gamma]}$ ([\[def:split-extension\]](#def:split-extension){reference-type="ref" reference="def:split-extension"}), a relation holds if and only if it holds among just the terms of smallest valuation. I.e. if we let $\tilde g(x)$ be obtained from $g(x)$ by throwing out any higher order terms, then we have the relation $\In_{\gamma} f(bx) \preccurlyeq (x - 1)\tilde g(x)$ in $B[x]$. Therefore, by induction, we have $$
+\mult^{B}_1 \left(\In_{\gamma} f(bx) \right) = \mult^{B[\Gamma]}_1 \left(\In_{\gamma} f(bx) \right).
+$$
+
+We finish by observing that $$
+\mult^{B}_1 (\In_{\gamma} f(bx) ) = \mult^{B}_{b} (\In_{\gamma} f(x) ) = \mult^{B}_{\lc^\bullet(a)} (\In_{\gamma} f ). \qedhere
+$$ ◻
+:::
+
+## Hyperfields {#sec:hyperfields}
+
+We defined hyperfields as idylls in [\[def:hyperfield-idyll\]](#def:hyperfield-idyll){reference-type="ref+label" reference="def:hyperfield-idyll"}. Or, more specifically, we defined idylls of *quotient* hyperfields. In this section, we make use of the language of pastures from the previous section to describe hyperfields in more detail. Then we will explain how our definition of tropical extension generalizes the semidirect product of Bowler and Su [@BS].
+
+::: definition
+[]{#def:hyperfield label="def:hyperfield"} A hyperfield is a pasture $H$, such that the *hypersum* $a \boxplus b \coloneqq \{c : c \leqslant a + b\}$ is always nonempty and the operation $\boxplus$ is associative: $$
+(a \boxplus b) \boxplus c = \bigcup_{t \in a \boxplus b} t \boxplus c = \bigcup_{t \in b \boxplus c} a \boxplus t = a \boxplus (b \boxplus c).
+$$ Here we are using the monadic laws discussed in ([\[rem:hyperfield-not-nec-quots\]](#rem:hyperfield-not-nec-quots){reference-type="ref+label" reference="rem:hyperfield-not-nec-quots"}).
+:::
+
+::: example
+The tropical hyperfield is the hyperfield on $\R \cup \{\infty\}$ where $a \in b \boxplus c$ if the minimum of $a, b, c$ occurs at least twice. The tropical idyll is the idyllic part of this pasture.
+:::
+
+::: example
+The sign hyperfield is the hyperfield on $\S^\bullet = \{0, 1, -1\}$ and where addition is defined by $$
+\begin{array}{r|rcc}
+            \boxplus & 0 & 1 & -1 \\\hline
+            0 & 0 & 1 & -1 \\
+            1 & 1 & 1 & \S^\bullet \\
+            -1 & -1 & \S^\bullet & -1
+        \end{array}
+$$ The sign idyll is the idyllic part of this pasture.
+:::
+
+::: definition
+A hypergroup $H$ is a set $H$ together with a distinguished element $0$ and hypersum operation $\boxplus$ from $H \times H$ to the powerset of $H$ such that for all $x, y, z \in H$:
+
+- $\boxplus$ is commutative and associative,
+
+- $0 \boxplus x = \{x\}$,
+
+- there exists a unique element $-x$ such that $0 \in x \boxplus (-x)$,
+
+- $x \in y \boxplus z$ if and only if $-y \in (-x) \boxplus z$.
+:::
+
+::: remark
+Another definition (the standard one) of a hyperfield is that it is a hypergroup with a multiplication which distributes over hypersums and which has multiplicative inverses. I.e. hyperfields are monoids in the category of hypergroups.
+:::
+
+We now describe Bowler and Su's semidirect product construction in a slightly-modified language. Because we work in a commutative setting, we can simplify some conditions required by non-commutativity.
+
+::: definition
+Let $B$ be a hyperfield, let $H = (H, 1, \cdot)$ be an Abelian group written multiplicatively, and let $\Gamma$ be an OAG. Suppose we have an exact sequence $$\begin{equation}
+ \label{eq:BS-SES}
+        1 \to B^\times \xrightarrow{\iota} H \xrightarrow{v} \Gamma \to 1,
+\end{equation}$$ and we will assume that $\iota$ is the identity.
+
+Define $H^\bullet = H \cup \{0\}$ to be the monoid obtained by formally adding an absorbing element $0$ to $H$. Next, for each $\gamma \in \Gamma$, let $B^\gamma = v^{-1}(\gamma)$ as in [\[def:torsors\]](#def:torsors){reference-type="ref+label" reference="def:torsors"}.
+
+If $x, y \in B^\gamma \cup \{0\}$ and $c \in B^\gamma$, we can define $x \boxplus_\gamma y = \{z \in B^\gamma \cup \{0\} : (c^{-1}z) \in (c^{-1}x) \boxplus (c^{-1}y) \text{ in } B\}$. This hypersum is independent of $c$, because if $c_1, c_2 \in B^\gamma$ then multiplication by $c_1c_2^{-1}$ is an automorphism of $B$. This defines a hypersum on $B_\gamma \coloneqq B^\gamma \cup \{0\}$ and makes $B_\gamma$ into a hypergroup.
+
+The *$\Gamma$-layering* $B \rtimes_{H, v} \Gamma$ of $B$ along this short exact sequence is a hyperfield whose underlying monoid is $H^\bullet$ and where $y \boxplus z$ is
+
+1.  []{#BS:y label="BS:y"} $\{y\}$ if $v(y) < v(z)$,
+
+2.  []{#BS:z label="BS:z"} $\{z\}$ if $v(z) < v(y)$,
+
+3.  []{#BS:equal label="BS:equal"} $y \boxplus_\gamma z$ if $v(y) = v(z) \eqqcolon \gamma$ and $0 \notin y \boxplus_\gamma z$,
+
+4.  []{#BS:x label="BS:x"} $y \boxplus_\gamma z \cup \{x : v(x) > \gamma\}$ if $0 \in y \boxplus_\gamma z$.
+:::
+
+::: proposition
+[]{#prop:BS-equiv label="prop:BS-equiv"} The Bowler-Su semidirect product $C \coloneqq B \rtimes_{H, v} \Gamma$ is a tropical extension in the sense of [\[def:tropext\]](#def:tropext){reference-type="ref+label" reference="def:tropext"}.
+:::
+
+::: proof
+*Proof.* Since the underlying monoid of $C$ is $H^\bullet$, the short exact sequence in equation [\[eq:BS-SES\]](#eq:BS-SES){reference-type="eqref" reference="eq:BS-SES"} is the same as $$
+1 \to B^\times \xrightarrow{\iota} C^\times \xrightarrow{v} \Gamma \to 1
+$$ in [\[def:tropext\]](#def:tropext){reference-type="ref+label" reference="def:tropext"}.
+
+Next, let us check that $\im(\iota) = \eq(v, 1)$, i.e. that $B$ is a full subblueprint of $C$. By construction, we have $B^\bullet = \eq(v, 1)^\bullet$ as monoids. We need to check relations. If $x, y, z \in B^\bullet$, then we can take $c = 1_C$ in the definition of $\boxplus_0$ to see that $x \in y \boxplus z$ in $B$ if and only if $x \in y \boxplus_0 z$ in $C$ if and only if $x \in y \boxplus z$ in $C$ (compare [\[BS:equal\]](#BS:equal){reference-type="ref" reference="BS:equal"}). Therefore $\im(\iota)$ is a full subblueprint and hence equal to $\eq(v, 1)$.
+
+Finally, we need to check that $x \in y \boxplus z$ if and only if this holds when looking at just the terms of minimal valuation.
+
+- If $v(x) = v(y) < v(z)$ then $x \in y \boxplus z$ if and only if $x \in y \boxplus 0$ by [\[BS:y\]](#BS:y){reference-type="ref" reference="BS:y"}.
+
+- If $v(x) = v(z) < v(y)$ then $x \in y \boxplus z$ if and only if $x \in 0 \boxplus z$ by [\[BS:z\]](#BS:z){reference-type="ref" reference="BS:z"}.
+
+- If $v(y) = v(z) < v(x)$ then $x \in y \boxplus z$ if and only if $0 \in y \boxplus z$ by [\[BS:x\]](#BS:x){reference-type="ref" reference="BS:x"}.
+
+- If the minimum valuation does not occur at least twice, then vacuously there are no $x, y, z$ such that $x \in y \boxplus z$ and neither do we have any the relations $0 \in y \boxplus 0, 0 \in 0 \boxplus z$ or $x \in 0 \boxplus 0$.
+
+So we conclude that $C$ is a tropical extension. ◻
+:::
+
+## Lifting Theorem for Multiplicities {#sec:lifting-thm}
+
+We have defined tropical extensions, initial forms and multiplicities and seen that our definitions agree with each other. Now we are ready to prove the main theorem, and we will do this over the course of this section. First, let us recall the definition of *wholeness* from the introduction.
+
+::: definition
+An idyll $B$ is *whole* if for every pair of elements $a, b \in B^\bullet$, there exists at least one element $c$ such that $c \preccurlyeq a + b$.
+:::
+
+Recall that in language of hyperfields or partial fields, we have a notion of sum sets: $a \boxplus b = \{c : c \preccurlyeq a + b\}$ ([\[ex:sumset\]](#ex:sumset){reference-type="ref+label" reference="ex:sumset"}). A pasture is whole if every sum is non-empty. So hyperfields and fields are always whole, but partial fields are only whole if they are fields. Whole idylls are closely related therefore to hyperfields.
+
+::: remark
+If $B$ is whole, then any tropical extension by $B$ is also whole. We have two cases. First, if $v^\bullet(a) = v^\bullet(b)$, then both $a$ and $b$ live in some torsor $B^\gamma$. Now take $c \in B^\gamma$ and consider $c^{-1}a, c^{-1}b \in B^0 = B^\times$. Since $B$ is whole, we can find an element $c'$ such that $c' \preccurlyeq c^{-1}a + c^{-1}b$ and then multiply both sides by $c$ to get $cc' \preccurlyeq a + b$.
+
+Otherwise, if $v^\bullet(a) < v^\bullet(b)$, say, then $a \preccurlyeq a + b$ because this relation is true among the minimum valuation terms.
+:::
+
+This brings us to the main theorem. Let us recall.
+
+[\[thm:split\]](#thm:split){reference-type="ref+label" reference="thm:split"}, which describes the split case, is a direct corollary of this theorem in light of [\[prop:equivalent\]](#prop:equivalent){reference-type="ref+label" reference="prop:equivalent"}.
+
+::: lemma
+[]{#lem:ev label="lem:ev"} Let $C \in \Ext^1(\Gamma, B)$ and define the idyllic subblueprint $\OC$ of $C$ to be the induced subblueprint corresponding to the submonoid $\{c \in C^\bullet : v^\bullet(c) \ge 0\}$. Let $\ev_0 : \OC \to B$ be the map which "evaluates $t$ at $0$" meaning $$
+\ev_0^\bullet(c) =
+        \begin{cases}
+            c & \text{if } c \in B^0, \\
+            0 & \text{if } c \in B^\gamma, \gamma > 0.
+        \end{cases}
+$$ Then $\ev_0$ is a morphism.
+:::
+
+The language of "evaluating $t$ at $0$" comes from the split case, wherein $\ev_0^\bullet(bt^\gamma) = b0^\gamma$ with the usual convention that $0^0 = 1$.
+
+::: proof
+*Proof.* Simple case checking shows that $\ev_0 : \OC^\bullet \to B^\bullet$ is a morphism. It is left then to check that $\ev_0(N_{\OC}) \subseteq N_B$.
+
+Given $\sum c_i \in N_{\OC}$, there are two cases. First, if every $c_i$ has a positive valuation, then $\ev_0(\sum c_i) = 0_B \in N_B$. Second, suppose that $I = \{i : v^\bullet(c_i) = 0\}$ is non-empty. Then by definition of $N_C$, we must have $\sum_I c_i \in N_{\OC} \subset N_C$ since $0$ is the minimum valuation. But $\sum_I c_i$ also lives in $B^0 = B^\times$, so we get $\sum_I c_i = \ev_0(\sum c_i) \in N_B$. ◻
+:::
+
+::: lemma
+[]{#lem:main-first-ineq label="lem:main-first-ineq"} $\mult^C_a(f) \le \mult^{B}_{\lc^\bullet(a)} (\In_a(f))$.
+:::
+
+::: proof
+*Proof.* Recall that the initial form of a polynomial $f = \sum c_ix^i \in C[x]$ is defined as $$
+\In_a(f) = \sum_{I} \lc^\bullet(c_i)(ax)^i \in B^{\gamma_0}[x],
+$$ where $I = \{i : v^\bullet(c_ia^i) \text{ is minimal}\}$ and $\gamma_0$ is that minimum value. In other words, this initial form is obtained from the polynomial $g(x) = f(ax)$ by restricting the sum to $I$. Observe that by [\[lem:monomial-trans-mult\]](#lem:monomial-trans-mult){reference-type="ref+label" reference="lem:monomial-trans-mult"}, we have $\mult^C_1 g = \mult^C_a f$.
+
+Next, choose any $c \in B^{\gamma_0}$. By [\[prop:mult-morph\]](#prop:mult-morph){reference-type="ref+label" reference="prop:mult-morph"}, and the fact that multiplication by $c$ is invertible, we have $\mult^C_1 c^{-1} g = \mult^C_1 g$, independent of the choice of $c$.
+
+Now observe that $c^{-1} g \in \OC[x]$ and $\ev_0(c^{-1} g) = c^{-1} \In_a(f)$. So because $\ev_0$ is a morphism ([\[lem:ev\]](#lem:ev){reference-type="ref+label" reference="lem:ev"}), we must have $$
+\mult^C_1 c^{-1} g  \le \mult_1^B c^{-1} \In_a(f).
+$$ By what we have said, the left side of this inequality is $\mult^C_a(f)$ and the right side is $\mult^{B}_{\lc^\bullet(a)} (\In_a(f))$. ◻
+:::
+
+::: lemma
+[]{#lem:assume-gamma-is-R label="lem:assume-gamma-is-R"} In proving [\[thm:main\]](#thm:main){reference-type="ref+label" reference="thm:main"}, we may assume that $\Gamma = \R$.
+:::
+
+::: proof
+*Proof.* We would like to appeal to [\[lem:inductive-in\]](#lem:inductive-in){reference-type="ref+label" reference="lem:inductive-in"} and induction, but in order to do so, we need a finite-rank hypothesis. We can get this by considering the subgroup generated by the coefficients.
+
+Specifically, let $f \preccurlyeq (x - a)g_0$ and $g_k \preccurlyeq (x - a)g_{k + 1}$ be a sequence of factorizations of maximal length. Let $\Gamma'$ be the subgroup generated by the coefficients of $f, g_0, g_1, \dots$. If we define $C' = \bigcup_{\gamma \in \Gamma'} B^\gamma$, then $\mult^C_a f = \mult^{C'}_a f$ and $\operatorname{rank} \Gamma' < \infty$. ◻
+:::
+
+We now have everything in hand to prove the lifting theorem.
+
+::::::: proof
+*Proof.* First, by making monomial substitutions $x \mapsto ax$ or $x \mapsto a^{-1}x$ in the appropriate places, we are going to assume that $a = 1$. Also, by multiplying by $c$ or $c^{-1}$ for some $c \in B^{\gamma_0}$, we are going to assume that the minimal valuation of the terms in $f$ or $\In_1 f$ is exactly $0$. As a consequence, we now have the identity $\In_1 f = \ev_0 f \in B[x]$, and by the last half of the proof of [\[prop:equivalent\]](#prop:equivalent){reference-type="ref+label" reference="prop:equivalent"} regarding factorization in $B$ versus in $B[\Gamma]$, there is no loss of generality treating this as a polynomial over $B$ rather than over $C$.
+
+From [\[lem:assume-gamma-is-R\]](#lem:assume-gamma-is-R){reference-type="ref+label" reference="lem:assume-gamma-is-R"}, we can assume that $\Gamma = \R$, and this will allow us to consider the Newton polygon as defined in [1.2.1.1](#sec:newt-poly){reference-type="ref+label" reference="sec:newt-poly"}. We will break up the polynomial's support into three intervals. Let $i_0 = \min\{i : v^\bullet(c_i) = 0\}$ and $i_1 = \max\{i : v^\bullet(c_i) = 0\}$. Let $I_L = \{i : i < i_0\}$ be the *left* interval, let $I_M = \{i : i_0 \le i \le i_1\}$ be the *middle* interval, let $I_R = \{i : i > i_1\}$ be the *right* interval, and as always, we define $I = \{i : v^\bullet(c_i) = 0\}$. See [1.4](#fig:construction){reference-type="ref+label" reference="fig:construction"} for a visual.
+
+So suppose we have $\In_1 f \preccurlyeq (x - 1) g$, where $f = \sum c_ix^i$ and $g = \sum d_i x^i$. In what follows, we will treat the coefficients as infinite sequences by defining the terms not appearing in the sum to be $0$. Then, we will modify the coefficients of $g$ by redefining them in such a way that if $\tilde{g}$ is obtained from $g$ by redefining some $d_i$'s then $\In_1 \tilde{g} = \ev_0 \tilde{g} = g$. In particular, if $d_i$ is non-zero then we do not touch it and if $d_i = 0$ then it might be redefined to another element of positive valuation.
+
+::: claim
+[]{#claim:support label="claim:support"} The support of $g$ is contained in $i_0, \dots, i_1 - 1$ and $d_{i_0} \neq 0$ and $d_{i_1 - 1} \neq 0$.
+:::
+
+These facts are the same as for polynomials over a field. For instance, we know that $\deg g = \deg(\In_1 f) - 1$ because there are no zero-divisors in an idyll. For the smallest non-zero coefficient, we can write $f = x^{d_0}f_0$ and $g = x^kg_0$ where $k$ is maximal. If $k \neq d_0$ then we can divide both sides of $\In_1 f \preccurlyeq (x - 1) g$ by $x^{\min\{k, d_0\}}$ and set $x = 0$ (i.e. consider the relation in degree $0$) to get a contradiction.
+
+Next, let us describe how to lift $g$ on each of the left, middle and right parts of the Newton polygon. We will start with the middle since $\In_1 f$ is supported there.
+
+::: claim
+We have $\sum_{I_M} c_i x^i \preccurlyeq (x - 1) g$ (with no changes to $g$).
+:::
+
+To say that $\In_1 f \preccurlyeq (x - 1) g$ means that $c_i \preccurlyeq d_{i - 1} - d_i$ for $i \in I$. But it also means that $0 \leqslant d_{i - 1} - d_i$ for $i \in I_M \setminus I$. Now, if $c \in C^\bullet$ has a positive valuation, then we also have $c \preccurlyeq d_{i - 1} - d_i$, since by definition of $N_C$, a relation holds in $C$ if and only if it holds among just the terms of minimal valuation. Therefore $c_i \preccurlyeq d_{i - 1} - d_i$ for all $i \in I_M$.
+
+```latex
+\begin{figure}[tbp]
+        \centering
+
+        \begin{tikzpicture}[scale=0.5]
+            \draw[line width=0.3mm, blue] (0, 5) -- (3, 5) -- (3, 2) -- (5, 2) -- (5,0);
+
+            \draw[line width=0.3mm, mypink] (15, 0) -- (15, 2) -- (17, 2) -- (17, 4) -- (19, 4) -- (19, 5) -- (20, 5);
+
+            \draw[line width=0.7mm] (0, 5) -- (5, 0) -- (15, 0) -- (20, 5);
+
+            \draw (2.5, 0) node[below=10] {left};
+            \draw (10, 0) node[below=10] {middle};
+            \draw (17.5, 0) node[below=10] {right};
+
+            \draw (5, 0) node[below] {$i_0$};
+            \draw (15, 0) node[below] {$i_1$};
+
+            \foreach \x/\y in {0/5, 1/5, 2/6, 3/2, 4/4, 5/0,
+            8/0, 9/0, 10/2, 11/0, 12/1, 13/0, 15/0, 20/5,
+            16/3, 17/2, 18/4, 19/4}
+                \filldraw[mypurple] (\x,\y) circle (1.5mm);
+
+        \end{tikzpicture}
+
+        \caption{Newton polygon describing the construction}
+        \label{fig:construction}
+    \end{figure}
+```
+
+Next we look at $I_L$. Here, we will begin by redefining $d_0 = -c_0$. After that, there are three kinds of points in the Newton polygon/indices $i$. First, there are the points where $v^\bullet(c_i) < \min\{v^\bullet(c_k) : k < i\}$ (in the diagram these are where the [blue staircase]{style="color: blue"} on the left descends). Second, there are points where $v^\bullet(c_i) = \min\{v^\bullet(c_k) : k < i\}$ (points along the flats of the staircase). Then finally, there are points where $v^\bullet(c_i) > \min\{v^\bullet(c_k) : k < i\}$ (points above the staircase).
+
+For the points where the staircase descends, we define $d_i = -c_i$. For the points on or above the flats of the staircase, inductively define $d_i$ to be any element for which $d_i \preccurlyeq d_{i - 1} - c_i$ (making use of the wholeness axiom). Note that because $v$ is a valuation, $v^\bullet(d_i) \ge \min\{v^\bullet(d_{i - 1}), v^\bullet(c_i)\}$ and so these have a positive valuation if $i < i_0$. We make these redefinitions for all $i \in I_L$.
+
+::: claim
+[]{#claim:left label="claim:left"} We have $\In_1 \tilde{g} = g$ and $\sum_{I_L \cup I_M} c_i x^i \preccurlyeq (x - 1)\tilde{g}$.
+:::
+
+For the first part of the claim, we note that based on how we have redefined $d_i$, any time we changed a value, it was a zero value becoming a value with a positive valuation.
+
+We need to check that $c_i \preccurlyeq d_{i - 1} - d_i$ for $i = 1, \dots, i_0 - 1$. We have already verified this for $i = i_0, \dots, i_1$ with the exception that now for $i_0$, we have $d_{i_0 - 1} \neq 0$, this change is handled below in Case 1.
+
+To start, the relation $c_0 \preccurlyeq 0 - d_0$ holds by definition. From there, we proceed by induction.
+
+Case 1: if we are at a point where the staircase descends, then we have $v^\bullet(c_i) = v^\bullet(d_i) < v^\bullet(d_{i - 1})$. Here the relation $c_i \preccurlyeq d_{i - 1} - d_i$ holds because it holds among the minimal valuation terms: $c_i \preccurlyeq -d_i$.
+
+Case 2: if we are on or above one of the flats, then the definition $d_i \preccurlyeq d_{i - 1} - c_i$ is equivalent to $c_i \preccurlyeq d_{i - 1} - d_i$.
+
+Lastly, we need to define $d_i$ for $i \in I_R$ and also $d_{i_1}$. We will start by defining another staircase function: $j(i) = \min\{k : v^\bullet(c_k) \text{ is minimal and } k > i \}$. In the diagram, $j(i)$ is the next $x$-coordinate along the [pink staircase]{style="color: mypink"} on the right. When $j(i - 1) \neq j(i)$, we will define $d_{i - 1} = c_i$. Otherwise, we let $d_i$ be any element satisfying $d_i \preccurlyeq d_{i - 1} + c_{i+1}$.
+
+::: claim
+[]{#claim:right label="claim:right"} We have $\In_1 \tilde{g} = g$ and $\sum c_i x^i \preccurlyeq (x - 1)\tilde{g}$.
+:::
+
+As with the last claim, the first part just comes down to verifying that any time we have redefined a zero-valued $d_i$, the new value has a positive valuation. This is true here because $v^\bullet(c_i) > 0$ for any $i > i_1$ by definition of $i_1$.
+
+Now we need to check that $c_i \preccurlyeq d_{i - 1} - d_i$ for $i = i_1 - 1, i_1, i_1 + 1, \dots$. The indices in $I_L \cup I_M$ have already been checked except for $i_1$, since we have given a new value to $d_{i_1}$. Again we have two cases:
+
+Case 1: if $j(i - 1) \neq j(i)$ then that is because $v^\bullet(c_i) < v^\bullet(c_k)$ for any $k > i$. Here we have $d_{i - 1} = c_i$ and $v^\bullet(d_i) > v^\bullet(d_{i - 1})$. Thus $c_i \preccurlyeq d_{i - 1} - d_i$ because the minimal valuation part of this relation is $c_i \preccurlyeq d_{i - 1}$.
+
+Case 2: if $j(i - 1) = j(i)$ then we proceed by induction. The sequence $j(i)$ is non-decreasing and as a base case, we know that $c_i \preccurlyeq d_{i - 1} - d_i$ every time $j(i - 1) < j(i)$. Given $c_i \preccurlyeq d_{i - 1} - d_i$ and $j(i - 1) = j(i)$, we will check that $c_{i + 1} \preccurlyeq d_{i} - d_{i + 1}$. Indeed, this is exactly how we defined $d_{i + 1}$, so that this relation would hold. ◻
+:::::::
+
+Finally, we finish the proof of [\[thm:main\]](#thm:main){reference-type="ref+label" reference="thm:main"}. We do what we have done before: take a factorization sequence of $\In_1 f$ of maximal length and lift it to a factorization sequence of $f$. That gives us $$
+\mult^C_a(f) \ge \mult^B_{\lc^\bullet(a)} (\In_a f).
+$$ Combining this with [\[lem:main-first-ineq\]](#lem:main-first-ineq){reference-type="ref+label" reference="lem:main-first-ineq"}, we obtain [\[thm:main\]](#thm:main){reference-type="ref+label" reference="thm:main"}.
+
+## Examples and Connections {#sec:connections}
+
+Theorems [\[thm:split\]](#thm:split){reference-type="ref" reference="thm:split"} and [\[thm:main\]](#thm:main){reference-type="ref" reference="thm:main"} imply some results of previous papers. First of all, it gives a new proof of Theorem D from Baker and Lorscheid's paper [@BL].
+
+::: corollary
+Let $f \in \T[x]$ and for $a \in \R$, define $v_a(f)$ to be $j - i$ if the edge in the Newton polygon of $f$ with slope $-a$ has endpoints $(i, c_i)$ and $(j, c_j)$. If there is no such edge, define $v_a(f) = 0$.
+
+Given this, we have $\mult^\T_a(f) = v_a(f)$.
+:::
+
+::: proof
+*Proof.* By [\[thm:split\]](#thm:split){reference-type="ref+label" reference="thm:split"}, we have $\mult^\T_a(f) = \mult^\K_1(\In_a f)$ and $\In_a f$ is the sum of $x^k$ over all $k$ such that $(k, c_k)$ is in the edge of slope $-a$. And for the Krasner idyll, we have $\mult^\K_1(x^i + \dots + x^j) = j - i$ ([\[ex:krasner-factorization\]](#ex:krasner-factorization){reference-type="ref+label" reference="ex:krasner-factorization"}). ◻
+:::
+
+Next, let us have a look at the extension $\TR = \S[\R] \in \Ext^1(\R, \S)$ which was the main focus of [@G].
+
+::: corollary
+Let $f \in \TR[x]$ and $a = (+1)^\gamma \in \TR^\bullet$. Then $\mult^\TR_a f$ equals the number of sign changes among the coefficients corresponding to points in $\newt f$ inside the edge of slope $-\gamma$.
+:::
+
+::: proof
+*Proof.* By [\[thm:split\]](#thm:split){reference-type="ref+label" reference="thm:split"}, we have $\mult^\TR_a f = \mult^\S_{+1} \In_\gamma f$, where with the notation we have been using, $\In_\gamma f = \sum_I \lc^\bullet(c_i)x^i$ and $I$ is the set of all $i$ such that $(i, v^\bullet(c_i))$ is contained in the edge of $\newt f$ with slope $-\gamma$.
+
+Next, by [@BL Theorem C], $\mult^\S_{+1} \In_\gamma f$ is equal to the number of sign changes in the sequence $(\lc^\bullet(c_i) : i \in I)$---ignoring zeroes. ◻
+:::
+
+::: remark
+[]{#rem:phase-example label="rem:phase-example"} The next place to look would be at multiplicities over $\TC$. We still have that $\mult^\TC_a f = \mult^\P_{\lc^\bullet(a)} \In_{v^\bullet(a)} f$ but there is no existing simple description of $\mult^\P$. In fact, polynomials over $\P$ have some pathologies as pointed out by Philipp Jell [@BL Remark 1.10]: the polynomial $x^2 + x + 1 \in \P[x]$ has a root at $e^{i\theta}$ for all $\pi/2 < \theta < 3\pi/2$. In contrast, polynomials over $\K$ or $\S$ or tropical extensions thereby, can only have finitely many roots.
+:::
+
+### Higher rank
+
+Combining [\[lem:inductive-in\]](#lem:inductive-in){reference-type="ref+label" reference="lem:inductive-in"} with the main theorem, tells us how to compute multiplicities of polynomials in the context of a higher-rank valuation.
+
+::: example
+[]{#ex:higher-rank label="ex:higher-rank"} Consider the following polynomial over $\C(s,t)$ with valuation $v^\bullet(s^mt^n) = (m, n) \in (\R^2, \lex)$: $$\begin{align*}
+        f&= (x - t)(x - s)(x - st)(x - 2st) \\
+        &= x^4 \\
+        &\quad - (t + s + 3st)x^3 \\
+        &\quad + (st + 3st^2 + 3s^2t + 2s^2t^2)x^2 \\
+        &\quad - (3s^2t^2 + 2s^2t^3 + 2s^3t^2)x \\
+        &\quad + 2s^3t^3.
+\end{align*}$$
+
+Suppose we want to know how many roots of $f$ have valuation $(1,1)$. I.e. what is $\mult^{\T_2}_{(1,1)} \operatorname{trop}(f)$ where $$
+\operatorname{trop}(f) = (3,{\color{blue}3}) + (2,{\color{blue}2})x + (1,{\color{blue}1})x^2 + (0,{\color{blue}1})x^3 + x^4 \in \T_2[x]?
+$$
+
+```latex
+\begin{figure}[htbp]
+        \centering
+
+        \begin{tikzpicture}
+            \draw[line width=0.35mm] (0, 3) -- (3, 0) -- (4, 0);
+
+            \foreach \x/\y in {0/3, 1/2, 2/1, 3/0, 4/0}
+                \filldraw[mypurple] (\x,\y) circle (0.75mm);
+        \end{tikzpicture}
+
+        \caption{Newton polygon of $f$ with respect to $v_s$ in \autoref{ex:higher-rank}}
+        \label{fig:s-val}
+    \end{figure}
+```
+
+By [\[lem:inductive-in\]](#lem:inductive-in){reference-type="ref+label" reference="lem:inductive-in"}, we start by considering the $s$-valuation $v_s(s^mt^n) = m$ and draw a Newton polygon based on the first coordinate of each coefficient ([1.5](#fig:s-val){reference-type="ref+label" reference="fig:s-val"}). Then, we pick out the line segment of slope $-1$ to create the initial form $$
+\In_1 \operatorname{trop}(f) = {\color{blue}3} + {\color{blue}2}x + {\color{blue}1}x^2 + {\color{blue}1}x^3 \in \T[x].
+$$
+
+```latex
+\begin{figure}[htbp]
+        \centering
+
+        \begin{tikzpicture}
+            \draw[line width=0.35mm] (0, 3) -- (2, 1) -- (3, 1);
+
+            \foreach \x/\y in {0/3, 1/2, 2/1, 3/1}
+                \filldraw[mypurple] (\x,\y) circle (0.75mm);
+        \end{tikzpicture}
+
+        \caption{Newton polygon of $\In_1 \operatorname{trop}(f)$ in \autoref{ex:higher-rank}}
+        \label{fig:t-val}
+    \end{figure}
+```
+
+Next, we draw the Newton polygon of this initial form with respect to the $t$-valuation ([1.6](#fig:t-val){reference-type="ref+label" reference="fig:t-val"}). Here we can take another initial form to get $\In_1(\In_1 \operatorname{trop}(f)) = 1 + x + x^2 \in \K[x]$. So $\mult^{\T_2}_{(1,1)} \operatorname{trop}(f) = 2$.
+:::
+
+### Connection to polynomials over fields
+
+Let us summarize what is know about a question which has been discussed before in [@BL] and [@G]: given a morphism $\vf$ from a field $K$ to an idyll $B$, and a polynomial $F \in K[x]$ lying over $f \in B[x]$, what can we say about multiplicities in $K$ compared to in $B$?
+
+There are two questions here: local and global. Locally, we have the following inequality [@BL Proposition B]: $$\begin{equation}
+ \label{eq:prop-b-ineq}
+    \mult^B_b f \ge \sum_{a \in \vf^{-1}(b)} \mult^K_a F.
+\end{equation}$$
+
+Globally, we know that the sum of the multiplicities in $B$ might be infinite ([\[rem:phase-example\]](#rem:phase-example){reference-type="ref+label" reference="rem:phase-example"}).
+
+Here we will give a partial answer to the question that Baker and Lorscheid asked about when a hyperfield satisfies the degree bound, which in [\[def:degreebound\]](#def:degreebound){reference-type="ref+label" reference="def:degreebound"} we defined as: $$
+\sum_{b \in B} \mult^B_b f \le \deg f
+$$ for all polynomials $f \in B[x]$. By their Proposition B, a corollary of this bound is that [\[eq:prop-b-ineq\]](#eq:prop-b-ineq){reference-type="eqref" reference="eq:prop-b-ineq"} becomes an equality.
+
+::: proof
+*Proof.* Let $f \in C[x]$ be a polynomial. Since any one polynomial only requires a finite-rank value group to define, we are going to again assume that $\Gamma = \R$, use induction to extend to any finite-rank value group, and then use the fact that any polynomial lives in a finite-rank sub-extension.
+
+With this reduction, consider the polynomial $v(f) \in \T[x]$ via the morphism $v : C \to \T$. The Newton polygon will have a finite number of edges and hence a finite number of non-monomial initial forms, say $\In_{\gamma_k} v(f)$ for $k = 1,\dots,d$. Now, let $a_k \in B^{\gamma_k} \subseteq C$ be a representative of $\gamma_k$. Each initial form is not-necessarily-canonically isomorphic to a polynomial in $B[x]$, and we are going to use the degree bound in $B$ to get a bound in $C$.
+
+First of all, we partition the roots of $f$ by valuation so $$
+\sum_{a \in C} \mult^C_a f = \mult^C_0 f + \sum_{k = 1}^d \sum_{a \in B^{\gamma_k}} \mult^C_a f.
+$$ Next, we will show that $$\begin{equation}
+ \label{eq:degree-bound-in}
+        \sum_{a \in B^{\gamma_k}} \mult^C_a f \le \deg \In_{a_k} f - \mult^C_0 \In_{a_k} f.
+\end{equation}$$ This will suffice to prove the theorem, because $$
+\sum_{k = 1}^d \left( \deg \In_{a_k} f - \mult^C_0 \In_{a_k} f \right) = \deg f + \mult^C_0 f.
+$$ This holds because the width of the Newton polygon is equal to the sum of the widths of each edge in the polygon.
+
+To show [\[eq:degree-bound-in\]](#eq:degree-bound-in){reference-type="eqref" reference="eq:degree-bound-in"}, apply some transformation $c_k^{-1}f(a_kx)$ to get a polynomial in $\OC[x]$. Then apply $\ev_0$ to get a polynomial in $B[x]$. By [\[thm:main\]](#thm:main){reference-type="ref+label" reference="thm:main"} and [\[thm:lifting\]](#thm:lifting){reference-type="ref+label" reference="thm:lifting"}, there is a equality between multiplicities of valuation $0$ roots of $c_k^{-1}f(a_kx)$ and non-zero roots of $\ev_0(c_k^{-1}f(a_kx)) \in B[x]$. This shows [\[eq:degree-bound-in\]](#eq:degree-bound-in){reference-type="eqref" reference="eq:degree-bound-in"}. ◻
+:::
+
+Since we know that the Krasner and sign hyperfields satisfy the degree bound, we have the following corollary.
+
+::: corollary
+[]{#cor:degree-bound label="cor:degree-bound"} If $B$ is either a field or $\K$ or $\S$, and $C \in \Ext^1(\Gamma, B)$ then $C$ satisfies the degree bound. For example, this applies to $C = \K, \S, \T, \TR$ and the higher-rank versions $\T_n = \K[\R^n]$ and $\S[\R^n]$.
+:::
+
+::: proof
+*Proof.* Combine [\[thm:degreebound\]](#thm:degreebound){reference-type="ref+label" reference="thm:degreebound"} with [@BL Proposition B]. ◻
+:::
+
+Based on a classification of Bowler and Su, we can conclude that so-called *stringent* hyperfields satisfy the degree bound.
+
+::: definition
+A hyperfield (idyll) is *stringent* if the sum-set $a \boxplus b = \{c : c \curlyeqprec a + b\}$ is a singleton whenever $a \neq b$.
+:::
+
+::: proof
+*Proof.* Combine [\[cor:degree-bound\]](#cor:degree-bound){reference-type="ref+label" reference="cor:degree-bound"} with Bowler and Su's classification of stringent hyperfields [@BS Theorem 4.10]. ◻
+:::
+
+#### Some open questions
+
+[\[cor:stringent\]](#cor:stringent){reference-type="ref+label" reference="cor:stringent"} leads to several interesting questions.
+
+::: question
+Is there a more direct proof of [\[cor:stringent\]](#cor:stringent){reference-type="ref+label" reference="cor:stringent"} which does not rely on Bowler and Su's classification?
+:::
+
+::: question
+Is the converse of [\[cor:stringent\]](#cor:stringent){reference-type="ref+label" reference="cor:stringent"} true? I.e. if a hyperfield satisfies the degree bound, is it necessarily stringent?
+:::
+
+::: question
+Baker and Zhang show that a hyperfield is stringent if and only if its associated idyll satisfies a "strong-fusion axiom" [@BZ Proposition 2.4]. If the previous question has a positive answer, can we extend that to pastures or idylls with an additional axiom like strong-fusion?
+:::
+
+[^1]: The term "algebra" is used in this chapter in the broad sense of a set with some distinguished elements, operations and relations.

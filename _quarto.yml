@@ -13,6 +13,7 @@ book:
         - chapters/fully-faithful-tropicalization.qmd
     - part: "Multiplicities over Hyperfields"
       chapters:
+        - chapters/BL-extensions.qmd
         - chapters/appendix.qmd
   page-footer:
     left: "© 2023, 2026 Sera Gunn"
