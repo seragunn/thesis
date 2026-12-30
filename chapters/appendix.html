@@ -8,7 +8,7 @@
 
 <meta name="author" content="Sera Gunn">
 
-<title>4&nbsp; Factorization Rules – Divisors and multiplicities under tropical and signed shadows</title>
+<title>5&nbsp; Factorization Rules – Divisors and multiplicities under tropical and signed shadows</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -56,7 +56,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../chapters/fully-faithful-tropicalization.html" rel="prev">
+<link href="../chapters/BL-extensions.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -67,7 +67,7 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-a53ebbc01a46f4bb1b396c6871cc4861.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7e43dcb708eda98c58741d03eb49f542.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -260,7 +260,7 @@ window.Quarto = {
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <a class="flex-grow-1 no-decor" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-          <h1 class="quarto-secondary-nav-title"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Factorization Rules</span></h1>
+          <h1 class="quarto-secondary-nav-title"><span id="sec-factorization" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Factorization Rules</span></span></h1>
         </a>     
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -318,8 +318,14 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/BL-extensions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Tropical extensions and Baker-Lorscheid multiplicities for idylls</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../chapters/appendix.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Factorization Rules</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Factorization Rules</span></span></a>
   </div>
 </li>
       </ul>
@@ -337,7 +343,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title d-none d-lg-block"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Factorization Rules</span></h1>
+<h1 class="title d-none d-lg-block"><span id="sec-factorization" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Factorization Rules</span></span></h1>
 </div>
 
 
@@ -362,14 +368,14 @@ window.Quarto = {
 
 <p>Within Baker and Lorscheid’s paper <span class="citation" data-cites="BL">(<a href="#ref-BL" role="doc-biblioref">Baker and Lorscheid 2021</a>)</span>, the author’s previous paper <span class="citation" data-cites="G">(<a href="#ref-G" role="doc-biblioref">Gunn 2022</a>)</span>, and a paper of Agudelo and Lorscheid <span class="citation" data-cites="AL">(<a href="#ref-AL" role="doc-biblioref">Agudelo and Lorscheid 2021</a>)</span> are descriptions of various division algorithms. Agudelo and Lorscheid spell out these algorithms explicitly, while in the other two papers the algorithms are hidden inside the proofs. In this section, we describe these algorithms and explain where and how they appear in each of the aforementioned papers.</p>
 <div id="exm-krasner-factorization" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4.1</strong></span> Over the Krasner hyperfield, with <span class="math inline">\(m &lt; n\)</span>, we have the following factorization: <span class="math display">\[
+<p><span class="theorem-title"><strong>Example 5.1</strong></span> Over the Krasner hyperfield, with <span class="math inline">\(m &lt; n\)</span>, we have the following factorization: <span class="math display">\[
 x^m + \text{any intermediate terms} + x^n \preccurlyeq (x + 1)(x^m + x^{m + 1} + x^{m + 2} + \dots + x^{n - 1}).
 \]</span></p>
 <p>Moreover, this factorization is optimal (the multiplicity of the quotient is exactly <span class="math inline">\(1\)</span> less). Therefore <span class="math inline">\(\mult^\K_1 f = n - m\)</span> for any polynomial with highest term <span class="math inline">\(x^n\)</span> and lowest term <span class="math inline">\(x^m\)</span>.</p>
 </div>
 <p>The existence of this rule was alluded to in <span class="citation" data-cites="BL">(<a href="#ref-BL" role="doc-biblioref">Baker and Lorscheid 2021</a>)</span> but not spelled out. This rule is easy to verify; verification is left to the reader.</p>
 <div id="exm-negative-root-factorization" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4.2</strong></span> Let <span class="math inline">\(f = \sum s_ix^i\)</span> be a polynomial over the sign hyperfield with no intermediate zeroes between the lowest and highest term. Let <span class="math inline">\(i_0\)</span> be the smallest index for which <span class="math inline">\(s_i = s_{i+1}\)</span>. Define a new sequence of signs by “squishing together” <span class="math inline">\(s_{i_0}\)</span> and <span class="math inline">\(s_{i_0 + 1}\)</span>, so <span class="math display">\[
+<p><span class="theorem-title"><strong>Example 5.2</strong></span> Let <span class="math inline">\(f = \sum s_ix^i\)</span> be a polynomial over the sign hyperfield with no intermediate zeroes between the lowest and highest term. Let <span class="math inline">\(i_0\)</span> be the smallest index for which <span class="math inline">\(s_i = s_{i+1}\)</span>. Define a new sequence of signs by “squishing together” <span class="math inline">\(s_{i_0}\)</span> and <span class="math inline">\(s_{i_0 + 1}\)</span>, so <span class="math display">\[
 \tilde{s_i} = \begin{cases}
     s_i &amp;\text{if } i \le i_0, \\
     s_{i + 1} &amp;\text{if } i &gt; i_0.
@@ -380,7 +386,7 @@ x^m + \text{any intermediate terms} + x^n \preccurlyeq (x + 1)(x^m + x^{m + 1} +
 \]</span></p>
 </div>
 <div id="exm-positive-root-factorization" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4.3</strong></span> If we apply the previous rule to factoring out <span class="math inline">\((x - 1)\)</span> by making the substitution <span class="math inline">\(x \mapsto -x\)</span> before and after, we get this rule: <span class="math display">\[
+<p><span class="theorem-title"><strong>Example 5.3</strong></span> If we apply the previous rule to factoring out <span class="math inline">\((x - 1)\)</span> by making the substitution <span class="math inline">\(x \mapsto -x\)</span> before and after, we get this rule: <span class="math display">\[
 \tilde{s_i} = \begin{cases}
     -s_i &amp;\text{if } i \le i_0, \\
     s_{i + 1} &amp;\text{if } i &gt; i_0
@@ -393,7 +399,7 @@ x^m + \text{any intermediate terms} + x^n \preccurlyeq (x + 1)(x^m + x^{m + 1} +
 </div>
 <p>The negative-root and positive-root examples follow from a more general description which we will see next.</p>
 <div id="exm-sign-factorization" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4.4</strong></span> Let <span class="math inline">\(f = \sum s_ix^i\)</span> be a polynomial over the sign hyperfield, which for simplicity we assume has a nonzero constant term (otherwise factor out a monomial). Then, as in the positive-root example, let <span class="math inline">\(i_0\)</span> be the smallest index <span class="math inline">\(i\)</span> such that <span class="math inline">\(s_i \neq s_{i_0}\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 5.4</strong></span> Let <span class="math inline">\(f = \sum s_ix^i\)</span> be a polynomial over the sign hyperfield, which for simplicity we assume has a nonzero constant term (otherwise factor out a monomial). Then, as in the positive-root example, let <span class="math inline">\(i_0\)</span> be the smallest index <span class="math inline">\(i\)</span> such that <span class="math inline">\(s_i \neq s_{i_0}\)</span>.</p>
 <p>Then, from left to right, define <span class="math display">\[
 \tilde{s}_i = -s_i = -s_0 \text{ for } i \le i_0
 \]</span> and for <span class="math inline">\(i &gt; i_0\)</span>, let <span class="math inline">\(\tilde{s}_i = s_{j(i)}\)</span> where <span class="math inline">\(j(i) = \min\{j : j &gt; i \text{ and } s_j \neq 0\}\)</span> (that is, the next nonzero coefficient after <span class="math inline">\(s_i\)</span>). Then <span class="math inline">\(g = \sum \tilde{s_i}x^i\)</span> is a quotient of <span class="math inline">\(f\)</span> by <span class="math inline">\(x - 1\)</span> and <span class="math inline">\(g\)</span> has exactly one fewer sign change, equivalently one fewer positive root.</p>
@@ -401,7 +407,7 @@ x^m + \text{any intermediate terms} + x^n \preccurlyeq (x + 1)(x^m + x^{m + 1} +
 <p>This rule first appeared in Baker and Lorscheid’s paper <span class="citation" data-cites="BL">(<a href="#ref-BL" role="doc-biblioref">Baker and Lorscheid 2021</a>, proof of Theorem C)</span>. In the author’s previous paper, this rule is extended to the tropical real hyperfield <span class="citation" data-cites="G">(<a href="#ref-G" role="doc-biblioref">Gunn 2022</a>, proof of Theorem A)</span>. In Agudelo and Lorscheid’s paper, the rule is adapted to apply to both factoring out <span class="math inline">\(x - 1\)</span> and <span class="math inline">\(x + 1\)</span>.</p>
 <p>In the context of this paper, the rule is obtained from the proof of Theorem lifting in the paragraphs before Claims left and right, where we interpret <span class="math inline">\(i_0, i_0 + 1\)</span> as the “middle.” For instance, the function <span class="math inline">\(j(i)\)</span> defined in the previous example is a sibling of the function <span class="math inline">\(j(i)\)</span> defined before Claim right. For the left portion, the rule we gave was <span class="math inline">\(\tilde{s}_i \preccurlyeq \tilde{s}_{i - 1} - s_i\)</span>, which is certainly true if we define <span class="math inline">\(\tilde{s}_i = -s_0 = -s_1 = -s_2 = \cdots = -s_{i_0}\)</span> for all <span class="math inline">\(i \le i_0\)</span>.</p>
 <div id="exm-tropical-factorization" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4.5</strong></span> Let <span class="math inline">\(f\)</span> be a polynomial over the tropical hyperfield and let <span class="math inline">\(a \in \T^\times\)</span> be a root of <span class="math inline">\(f\)</span>. Then, to get a quotient of <span class="math inline">\(f\)</span> by <span class="math inline">\((x + a)\)</span>, first replace <span class="math inline">\(f\)</span> by <span class="math inline">\(f(ax)\)</span>. Then apply the Krasner-factorization example to factor the initial form <span class="math inline">\(\In_0 f\)</span>. Then lift that factorization to a factorization of <span class="math inline">\(f\)</span> by using the staircase rules illustrated in the construction figure and described in the proof of Theorem lifting.</p>
+<p><span class="theorem-title"><strong>Example 5.5</strong></span> Let <span class="math inline">\(f\)</span> be a polynomial over the tropical hyperfield and let <span class="math inline">\(a \in \T^\times\)</span> be a root of <span class="math inline">\(f\)</span>. Then, to get a quotient of <span class="math inline">\(f\)</span> by <span class="math inline">\((x + a)\)</span>, first replace <span class="math inline">\(f\)</span> by <span class="math inline">\(f(ax)\)</span>. Then apply the Krasner-factorization example to factor the initial form <span class="math inline">\(\In_0 f\)</span>. Then lift that factorization to a factorization of <span class="math inline">\(f\)</span> by using the staircase rules illustrated in the construction figure and described in the proof of Theorem lifting.</p>
 <p>Specifically, on the left, let <span class="math inline">\(d_i = \min\{d_{i - 1}, c_i\}\)</span> and on the right, let <span class="math inline">\(d_i = c_{j(i)}\)</span> where <span class="math inline">\(j(i) = \min\{j : j &gt; i \text{ and } c_j \text{ is minimal}\}\)</span>.</p>
 </div>
 <p>This rule is also described in <span class="citation" data-cites="AL">(<a href="#ref-AL" role="doc-biblioref">Agudelo and Lorscheid 2021</a>)</span> without first making the substitution <span class="math inline">\(f \mapsto f(ax)\)</span>. In <span class="citation" data-cites="BL">(<a href="#ref-BL" role="doc-biblioref">Baker and Lorscheid 2021</a>)</span>, an entirely different approach is given to tropical polynomials via looking at polynomial functions.</p>
@@ -898,8 +904,8 @@ Gunn, Sera. 2022. <em>A Newton Polygon Rule for Formally-Real Valued Fields and 
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../chapters/fully-faithful-tropicalization.html" class="pagination-link" aria-label="Construction of fully faithful tropicalizations for curves in ambient dimension 3">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Construction of fully faithful tropicalizations for curves in ambient dimension 3</span></span>
+      <a href="../chapters/BL-extensions.html" class="pagination-link" aria-label="Tropical extensions and Baker-Lorscheid multiplicities for idylls">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Tropical extensions and Baker-Lorscheid multiplicities for idylls</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
